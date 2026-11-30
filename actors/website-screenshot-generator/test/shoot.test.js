@@ -117,3 +117,10 @@ test('isTransient', async () => {
     assert.equal(isTransient('HTTP 404'), false);
     assert.equal(isTransient('Domain does not resolve (DNS error)'), false);
 });
+
+test('within returns the fallback for slow or failing promises', async () => {
+    const { within } = await import('../src/shoot.js');
+    assert.equal(await within(new Promise(() => {}), 20, 'late'), 'late');
+    assert.equal(await within(Promise.reject(new Error('x')), 1000, 'failed'), 'failed');
+    assert.equal(await within(Promise.resolve(5), 1000, 0), 5);
+});

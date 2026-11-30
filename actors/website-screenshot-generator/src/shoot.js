@@ -23,6 +23,13 @@ export function cleanError(err) {
     return msg.slice(0, 300);
 }
 
+/** Resolves to `fallback` if `promise` takes longer than `ms` (a busy page can block page.evaluate forever). */
+export function within(promise, ms, fallback) {
+    let timer;
+    const late = new Promise((resolve) => { timer = setTimeout(() => resolve(fallback), ms); });
+    return Promise.race([Promise.resolve(promise).catch(() => fallback), late]).finally(() => clearTimeout(timer));
+}
+
 /** Errors worth one retry: the network or the page process failed, not the site. */
 export function isTransient(error) {
     return /ERR_NETWORK_CHANGED|ERR_INTERNET_DISCONNECTED|ERR_CONNECTION_RESET|Connection closed by the server|Page crashed|Target (page, context or browser )?(has been )?closed|browser has disconnected/i.test(String(error));
@@ -95,12 +102,12 @@ export async function shoot(browser, url, device, input, { save, namer, now = ()
         }
 
         const statusCode = response?.status() ?? null;
-        const title = (await page.title().catch(() => '')).trim();
+        const title = String(await within(page.title(), 5000, '')).trim();
         const finalUrl = page.url();
         if (statusCode >= 400 && !input.captureErrorPages) {
             return fail(`HTTP ${statusCode}`, { statusCode, finalUrl });
         }
-        if (CHALLENGE_TITLE.test(title) || await page.locator(CHALLENGE_SELECTOR).count().catch(() => 0)) {
+        if (CHALLENGE_TITLE.test(title) || await within(page.locator(CHALLENGE_SELECTOR).count(), 5000, 0)) {
             return fail('Blocked by the site\'s bot protection (not bypassed)', { statusCode, finalUrl });
         }
 
@@ -111,9 +118,9 @@ export async function shoot(browser, url, device, input, { save, namer, now = ()
                 return fail(`"${input.waitForSelector}" did not appear on the page`, { statusCode, finalUrl });
             }
         }
-        if (input.fullPage && input.scrollToBottom && input.format !== 'pdf') await scrollPage(page, input.maxHeight).catch(() => {});
+        if (input.fullPage && input.scrollToBottom && input.format !== 'pdf') await within(scrollPage(page, input.maxHeight), 12000);
         if (input.delayMs) await page.waitForTimeout(Math.min(input.delayMs, left()));
-        if (input.hideCookieBanners) await page.evaluate(hideConsentLayers).catch(() => 0);
+        if (input.hideCookieBanners) await within(page.evaluate(hideConsentLayers), 5000, 0);
 
         const css = pageCss(input);
         const viewport = page.viewportSize();
@@ -130,11 +137,11 @@ export async function shoot(browser, url, device, input, { save, namer, now = ()
             if (raw === 'jpeg') options.quality = input.quality;
             if (input.elementSelector) {
                 const el = page.locator(input.elementSelector).first();
-                if (!(await el.count())) return fail(`"${input.elementSelector}" was not found on the page`, { statusCode, finalUrl });
+                if (!(await within(el.count(), 5000, 0))) return fail(`"${input.elementSelector}" was not found on the page`, { statusCode, finalUrl });
                 buffer = await el.screenshot(options);
             } else {
                 if (input.fullPage) {
-                    fullHeight = await pageHeight(page);
+                    fullHeight = await within(pageHeight(page), 5000, viewport.height);
                     options.fullPage = true;
                     // WebP images stop at 16,383 px, so on high-density presets the page is cut earlier.
                     const scale = DEVICES[device].deviceScaleFactor;

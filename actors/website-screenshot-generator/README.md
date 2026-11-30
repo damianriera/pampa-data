@@ -2,7 +2,7 @@
 
 **Take screenshots of websites in bulk.** Paste a list of URLs and get a **PNG, JPEG, WebP or PDF** of each page on
 **desktop, laptop, tablet or phone**, either the visible window or the **full scrolling page**, with a **download link**
-for every file. Cookie and consent banners are **hidden automatically**. Pay **$1.50 per 1,000 screenshots**; pages that
+for every file. Cookie and consent banners are **hidden automatically**. Pay **$3 per 1,000 screenshots**; pages that
 fail are free.
 
 It runs a real Chromium browser (Playwright), so pages look the way your visitors see them: web fonts, images, lazy
@@ -111,8 +111,8 @@ Example output row:
 
 ### Pricing
 
-**$1.50 per 1,000 screenshots** ($0.0015 each), pay per result. One screenshot is one URL on one device, so 100 URLs on
-desktop and phone are 200 screenshots ($0.30). There is no start fee. Pages that fail (DNS errors, timeouts, HTTP
+**$3 per 1,000 screenshots** ($0.003 each), pay per result. One screenshot is one URL on one device, so 100 URLs on
+desktop and phone are 200 screenshots ($0.60). There is no start fee. Pages that fail (DNS errors, timeouts, HTTP
 errors, bot protection, a missing selector) are free. You can set a maximum cost per run in the run options; the
 Actor stops cleanly when it is reached.
 
