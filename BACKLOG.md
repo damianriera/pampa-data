@@ -1,7 +1,7 @@
 # Actor backlog
 
 The Builder routine takes the first item under **Approved** that has no open PR, builds it, and moves it to **Built**.
-The Niche Scout routine adds scored ideas under **Proposed** every Monday. To approve one, move it under **Approved**
+The Niche Scout routine adds scored ideas under **Proposed** every Monday and Thursday. To approve one, move it under **Approved**
 (edit this file on GitHub or tell Claude in the project chat).
 
 Rules for every idea: public data only, no logins, no personal data, no bypassing a site's bot blocking or terms.
@@ -101,6 +101,97 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
 - Suggested price: $0.006 per audit. Expected users: 20 to 35 per month.
 
 ## Proposed
+
+_Niche Scout 2026-11-30. Numbered 28 to 32, after the 2026-11-26 batch (23 to 27). Competitor numbers are 30-day users
+from the Apify Store API on 2026-11-30 (about 75 keyword searches plus the top 4,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Also checked and dropped: Telegram channel posts (leader automation-lab 360 users, but telegram.org/tos says Telegram
+"prohibits data scraping" for all third-party services), email verifiers (leader 3,137 users, but emails are personal
+data and SMTP checks need port 25, which cloud hosts block), video frame extractors and transcribers (demand rests on
+YouTube/TikTok links; CPU cost per minute too high), eBay sold listings (eBay terms), Amazon bestsellers (Amazon
+Conditions of Use), Arbeitsagentur jobs (five Actors already, leader $0.00079 per job), EU VAT/VIES validator and UK
+Companies House (leaders under 50 users), Google Trends Trending Now (our Google Trends Scraper already has that mode).
+Note on idea 25: lukaskrivka/dedup-datasets-limited-permissions (free) now has 619 users, so that niche is harder than
+it looked on 2026-11-26._
+
+### 28. ATS Jobs Search (keyword search across company career sites)
+- What: one search box over thousands of company career sites on Greenhouse, Lever, Ashby, Workable, SmartRecruiters
+  and Recruitee: keyword, location, remote, department, posted since, company or domain, with one row per job (title,
+  company, location, remote flag, department, salary when published, posted date, apply URL, ATS). Built on our Company
+  Jobs Scraper code. A scheduled run on our account refreshes a shared index (named dataset/key-value store) twice a
+  day, so a user's search reads the index instead of crawling every board. Cross-sells with Company Jobs Scraper.
+- Scores: demand 5, competition 3, access 3, legal 4, cost 4.
+- Main competitor: fantastic-jobs/career-site-job-listing-api, 1,598 users, 4.11 (14 reviews), $0.012 per job +
+  $0.01 start, updated daily. jobo.world/ats-jobs-api has 269 users, 4.58 (3 reviews), $0.004 per job;
+  factpipe/ats-jobs-feed 191 users, no reviews, $0.007 per job + $0.01 per run; jtpalms/ats-jobs-index 94 users, $0.003.
+- Access: the board APIs are public and made for embedding (boards-api.greenhouse.io answered 200, as in our Company
+  Jobs Scraper). The hard part is the company list: the boards have no public sitemap (Greenhouse, Lever and Ashby
+  sitemaps answered 404), and the Common Crawl index gave 502s and timeouts today. The Builder seeds the list offline
+  (Common Crawl index, retried, plus companies users already pass to Company Jobs Scraper) and ships it with the Actor.
+  We do not use jobs.workable.com's search endpoint (an aggregator; same lesson as idea 3), only each company's own board.
+- Legal note: job posts are company data. No recruiter names or emails in the output.
+- Index cost: about 15,000 small JSON requests twice a day, roughly $1.5 per month on our account.
+- Suggested price: $0.0015 per job, no start fee (8x cheaper than the leader). Expected users: 30 to 60 per month.
+
+### 29. Website to Markdown Crawler (LLM-ready)
+- What: crawl a website (same domain, depth and page limits, include/exclude URL patterns, sitemap mode reusing idea 7)
+  or fetch a URL list, and return clean main content per page as Markdown, plain text and cleaned HTML, with title,
+  description, language, canonical URL, headings outline, word count and token estimate. Optional: one combined
+  `llms-full.txt` style file in the key-value store and chunking by heading for RAG. Plain HTTP only (no browser), so it
+  is fast and cheap; pages that need JavaScript are reported, not charged. Covers and replaces idea 22 (Article Text
+  Extractor), which should be dropped if this is approved.
+- Scores: demand 5, competition 2, access 4, legal 4, cost 5.
+- Main competitor: apify/website-content-crawler, 11,731 users, 4.59 (235 reviews), free (users pay compute), and
+  apify/web-fetch, 36,980 users, 5.0 (4 reviews), $0.0015 per URL fetch (single URLs, no crawl). Paid crawlers are
+  small: pumpkinapi/website-content-crawler 328 users, no reviews, $0.003 per page; 6sigmag/fast-website-content-crawler
+  112 users, 4.9 (7 reviews), $0.003 + $0.0015 start, last updated 2026-02-12; topapi 32 users, $0.0012 per page.
+- Access: the user's own sites; same fetch code as SEO On-Page Audit (plain GETs returned 200). Respects robots.txt for
+  the crawl. Sites behind bot protection are reported as failed and not charged (no bypassing).
+- Legal note: the user picks the sites; README says the text is for their own analysis or RAG and to respect copyright.
+- Suggested price: $0.0008 per page, no start fee (half of Apify's web-fetch). Expected users: 20 to 40 per month.
+
+### 30. Google Play Apps Scraper (app details, no reviews)
+- What: Android app details by app ID or Play URL, by developer page, or from category/top-chart pages: name,
+  developer, category, rating, rating count, installs bucket, price and in-app purchases, content rating, last updated,
+  version, Android version, size when shown, release date, ads flag, short description, screenshots and icon URLs,
+  developer website. The Android twin of our Apple App Store Scraper, with the same output schema where possible so
+  the two can be merged. No reviews (reviewer names are personal data).
+- Scores: demand 4, competition 3, access 4, legal 4, cost 5.
+- Main competitor: automation-lab/google-play-scraper, 305 users, 5.0 (3 reviews), $0.0007 per app + $0.001 start.
+  solidcode/google-play-apps-scraper has 187 users, no reviews, $0.0006 + $0.01 start; curious_coder/google-play-scraper
+  128 users, 4.65 (12 reviews), $0.0003, last updated 2026-07-27; epctex 57 users, 5.0 (11 reviews), $0.001 per app.
+- Access: a details page returned 200 to a plain request with `ratingValue`, `ratingCount` and the installs bucket in
+  the HTML. robots.txt disallows `/store/search`, `/store/apps/datasafety` and `/store/xhr`, so we never use search,
+  only details, developer and category pages. Google's terms ban automated access that ignores robots.txt; we follow
+  it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
+- Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
+
+### 31. Impressum and Legal Notice Extractor (company level)
+- What: for a list of company websites (mainly Germany, Austria, Switzerland, also EU "mentions légales" and "aviso
+  legal" pages), find the legal notice page and return the company's legal name, legal form, registered address,
+  commercial register court and number, VAT ID (with an optional live check against the EU VIES service, which returned
+  200 with company name and address), general phone and role email (info@ and similar), and the page URL. Names of
+  managing directors are left out on purpose, so we stay inside our "no personal data" rule. Pairs with idea 23.
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitor: winningsolutions/german-imprint-scraper, 68 users, 5.0 (5 reviews), $0.005 per result + $0.04
+  start. haketa/impressum-legal-notice-extractor has 35 users, no reviews, $0.0025; lergassy/impressum-scraper 18 users
+  ($0.0035 + $0.00175 per VAT check); codescraper 13 users ($0.001 + $0.007 per extraction).
+- Access: plain GETs; otto.de, hornbach.de and dm.de impressum pages returned 200, zalando.de answered 403 (reported
+  as failed, not charged). VIES has an official public REST API.
+- Suggested price: $0.0015 per website, VAT check included. Expected users: 10 to 20 per month.
+
+### 32. App Store Keyword Rank Tracker (ASO)
+- What: for keywords and countries, the ranked list of App Store apps (top 10 to 200) with app ID, name, developer,
+  rating and rating count, plus the rank of the user's own and competitor apps for each keyword, and Apple's search
+  suggestions for the keyword. Schedulable daily so users can chart rank changes. Cross-sells with our App Store Scraper.
+- Scores: demand 3, competition 4, access 4, legal 5, cost 5.
+- Main competitor: petersutarik/aso-keyword-intel, 119 users, 5.0 (1 review), $0.002 per ranking row + $0.02 per
+  metrics row, last updated 2026-10-28. slothtechlabs/aso-keyword-rank-tracker has 19 users, no reviews, $0.001, not
+  updated since 2026-05-07.
+- Access: the iTunes Search API we already use returned 171 ranked apps for "photo editor" (US); Apple's search hints
+  endpoint returned 200. Caveat: the API order is close to, but not exactly, the order in the App Store app; the README
+  must say so.
+- Suggested price: $0.001 per keyword and country (all ranks in one row). Expected users: 10 to 15 per month.
 
 _Niche Scout 2026-11-26. Numbered 23 to 27, after the 2026-11-23 batch (18 to 22). Ideas 23 and 24 were approved on 2026-11-26 and moved to **Approved**. Competitor numbers are 30-day users
 from the Apify Store API on 2026-11-26 (about 65 keyword searches plus the top 3,000 Actors by popularity). Ranked by
