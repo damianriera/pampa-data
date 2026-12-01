@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "image-ocr-text-extractor",
+    "title": "Image OCR: Extract Text from Images in Bulk (26 Languages)",
+    "description": "Bulk OCR: extract text from images (JPG, PNG, WebP, AVIF, GIF, TIFF) by URL. Full text plus lines and words with confidence and bounding boxes, 26 languages incl. Spanish, Portuguese, Chinese and Arabic. Images without text are not charged. $2 per 1,000 images.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "output": "./output_schema.json"
+}

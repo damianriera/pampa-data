@@ -27,7 +27,8 @@ Idea 13 (PDF Text and Metadata Extractor) was built on 2026-11-25 and idea 14 (I
   failed and not charged.
 - Suggested price: $0.0008 per website. Expected users: 15 to 25 per month.
 
-_Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order._
+_Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order.
+Idea 19 (Image OCR Text Extractor) was built on 2026-12-01; see **Built**._
 
 ### 18. Website Screenshot Generator
 - What: screenshots of a list of URLs with Playwright: viewport or full page, device presets (desktop, tablet, phone),
@@ -41,19 +42,6 @@ _Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), b
   protection fail and are not charged. Estimated cost about $0.0002 per screenshot at 1 GB.
 - Suggested price: $0.0015 per screenshot (cheaper than everyone except cheapapi, with more options).
   Expected users: 25 to 40 per month.
-
-### 19. Image OCR Text Extractor
-- What: text from images (URLs or key-value store files): full text, per-line text with confidence and bounding boxes,
-  language selection (English, Spanish, Portuguese, French, German, Italian and more), optional PDF pages later via
-  idea 13. Images with no text are reported and not charged. For receipts, screenshots, scanned forms and memes.
-- Scores: demand 4, competition 4, access 5, legal 5, cost 3.
-- Main competitor: steadydata/image-ocr-text, 191 users, no reviews, $0.003 per image + $0.0005 start.
-  zenomastro/image-ocr-text-extractor has 129 users, no reviews, $0.005 per image; the Google Lens OCR Actors
-  (getascraper 73, zen-studio 58 users) depend on Google pages and are not an option for us.
-- Access: the user's images; OCR with `tesseract.js` (Apache-2.0), language data bundled in the image so nothing is
-  downloaded at run time. Local test: 0.7 s per 1000x700 screenshot on one core, about 3 s at 1 GB, about
-  $0.00025 per image.
-- Suggested price: $0.002 per image. Expected users: 20 to 35 per month.
 
 ### 20. Bulk File Downloader
 - What: download a list of file URLs (or URLs found in another Actor's dataset field) into the key-value store or a
@@ -293,6 +281,7 @@ monthly users. Scores as above (5 is best)._
 | RSS Feed Reader and Atom Parser (with Feed Finder) | `actors/rss-feed-reader` | 2026-11-24 | https://apify.com/pampa-data/rss-feed-reader (private until published) |
 | PDF Text Extractor: PDF to Text, Markdown and Metadata | `actors/pdf-text-extractor` | 2026-11-25 | https://apify.com/pampa-data/pdf-text-extractor (private until published) |
 | Image Converter and Resizer (WebP, AVIF, JPEG, PNG) | `actors/image-converter` | 2026-11-26 | https://apify.com/pampa-data/image-converter (private until published) |
+| Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor (private until published) |
 
 ## Rejected
 
