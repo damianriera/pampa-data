@@ -124,3 +124,50 @@ icons3["image-converter"] = photo(60, 70, 190, 150, 16) + photo(196, 196, 256, 2
 '''
 for k, v in icons3.items():
     open(f"{k}.svg", "w").write(HEAD + v + TAIL)
+
+# Added 2026-12-02
+def browser(x, y, w, h, sw, bar=56):
+    return (f'    <rect x="{x}" y="{y}" width="{w}" height="{h}" rx="28" fill="{W}" stroke="{N}" stroke-width="{sw}"/>\n'
+            f'    <line x1="{x+sw/2}" y1="{y+bar}" x2="{x+w-sw/2}" y2="{y+bar}" stroke="{N}" stroke-width="{sw*0.8:.0f}"/>\n'
+            f'    <circle cx="{x+34}" cy="{y+bar/2+1}" r="9" fill="{Y}"/><circle cx="{x+62}" cy="{y+bar/2+1}" r="9" fill="{S}"/><circle cx="{x+90}" cy="{y+bar/2+1}" r="9" fill="{G}"/>\n')
+icons4 = {}
+icons4["favicon-logo-extractor"] = browser(56, 70, 320, 250, 18) + f'''
+    <rect x="168" y="88" width="34" height="34" rx="8" fill="{N}"/>
+    <polygon points="185,93 190,103 200,104 192,111 195,121 185,115 175,121 178,111 170,104 180,103" fill="{Y}"/>
+    <rect x="214" y="98" width="110" height="14" rx="7" fill="{S}"/>
+    <rect x="90" y="166" width="150" height="18" rx="9" fill="{N}"/>
+    <rect x="90" y="204" width="200" height="14" rx="7" fill="{S}"/>
+    <rect x="90" y="236" width="170" height="14" rx="7" fill="{S}"/>
+    <rect x="90" y="268" width="120" height="14" rx="7" fill="{S}"/>
+    <path d="M196 142 Q190 300 250 340" fill="none" stroke="{Y}" stroke-width="20" stroke-linecap="round"/>
+    <polygon points="236,312 282,354 228,370" fill="{Y}" stroke="{Y}" stroke-width="8" stroke-linejoin="round"/>
+    <rect x="290" y="250" width="166" height="166" rx="38" fill="{N}" stroke="{W}" stroke-width="12"/>
+    <polygon points="373,276 391,314 433,318 401,346 410,388 373,366 336,388 345,346 313,318 355,314" fill="{Y}" stroke="{Y}" stroke-width="8" stroke-linejoin="round"/>
+'''
+icons4["website-screenshot-generator"] = browser(56, 66, 360, 290, 18) + f'''
+    <rect x="86" y="140" width="300" height="92" rx="14" fill="#D6EAF8"/>
+    <circle cx="140" cy="186" r="22" fill="{Y}"/>
+    <polygon points="190,232 250,170 300,214 330,190 386,232" fill="{G}"/>
+    <rect x="86" y="254" width="180" height="16" rx="8" fill="{N}"/>
+    <rect x="86" y="288" width="240" height="14" rx="7" fill="{S}"/>
+    <rect x="316" y="272" width="72" height="40" rx="12" fill="{N}" stroke="{W}" stroke-width="12"/>
+    <rect x="270" y="296" width="190" height="136" rx="30" fill="{N}" stroke="{W}" stroke-width="12"/>
+    <rect x="322" y="290" width="60" height="20" fill="{N}"/>
+    <circle cx="365" cy="364" r="46" fill="{W}"/>
+    <circle cx="365" cy="364" r="32" fill="{Y}" stroke="{N}" stroke-width="10"/>
+    <circle cx="354" cy="353" r="8" fill="{W}"/>
+    <circle cx="428" cy="322" r="7" fill="{Y}"/>
+'''
+icons4["image-ocr-text-extractor"] = f'''
+    <path d="M70 160 V100 Q70 70 100 70 H160 M352 70 H412 Q442 70 442 100 V160 M442 330 V390 Q442 420 412 420 H352 M160 420 H100 Q70 420 70 390 V330" fill="none" stroke="{N}" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="114" y="112" width="284" height="266" rx="24" fill="{W}" stroke="{N}" stroke-width="16"/>
+    <text x="152" y="222" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="96" fill="{N}">Aa</text>
+    <rect x="296" y="160" width="74" height="16" rx="8" fill="{S}"/>
+    <rect x="296" y="192" width="54" height="16" rx="8" fill="{S}"/>
+    <rect x="148" y="290" width="216" height="16" rx="8" fill="{N}"/>
+    <rect x="148" y="324" width="160" height="16" rx="8" fill="{S}"/>
+    <rect x="52" y="244" width="408" height="14" rx="7" fill="{Y}"/>
+    <rect x="52" y="244" width="408" height="14" rx="7" fill="none" stroke="{N}" stroke-width="4" opacity="0.35"/>
+'''
+for k, v in icons4.items():
+    open(f"{k}.svg", "w").write(HEAD + v + TAIL)
