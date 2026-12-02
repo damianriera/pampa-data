@@ -16,20 +16,7 @@ _Approved by Damián on 2026-11-22 (ideas 13 to 15 from the 2026-11-19 Scout), b
 Idea 13 (PDF Text and Metadata Extractor) was built on 2026-11-25, idea 14 (Image Converter and Resizer) on 2026-11-26 and idea 15 (Website Favicon and Logo Extractor) on 2026-11-27; see **Built**._
 
 _Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order.
-Idea 18 (Website Screenshot Generator) was built on 2026-11-30; see **Built**._
-
-### 19. Image OCR Text Extractor
-- What: text from images (URLs or key-value store files): full text, per-line text with confidence and bounding boxes,
-  language selection (English, Spanish, Portuguese, French, German, Italian and more), optional PDF pages later via
-  idea 13. Images with no text are reported and not charged. For receipts, screenshots, scanned forms and memes.
-- Scores: demand 4, competition 4, access 5, legal 5, cost 3.
-- Main competitor: steadydata/image-ocr-text, 191 users, no reviews, $0.003 per image + $0.0005 start.
-  zenomastro/image-ocr-text-extractor has 129 users, no reviews, $0.005 per image; the Google Lens OCR Actors
-  (getascraper 73, zen-studio 58 users) depend on Google pages and are not an option for us.
-- Access: the user's images; OCR with `tesseract.js` (Apache-2.0), language data bundled in the image so nothing is
-  downloaded at run time. Local test: 0.7 s per 1000x700 screenshot on one core, about 3 s at 1 GB, about
-  $0.00025 per image.
-- Suggested price: $0.002 per image. Expected users: 20 to 35 per month.
+Idea 18 (Website Screenshot Generator) was built on 2026-11-30 and idea 19 (Image OCR Text Extractor) on 2026-12-01; see **Built**._
 
 ### 20. Bulk File Downloader
 - What: download a list of file URLs (or URLs found in another Actor's dataset field) into the key-value store or a
@@ -271,6 +258,7 @@ monthly users. Scores as above (5 is best)._
 | Image Converter and Resizer (WebP, AVIF, JPEG, PNG) | `actors/image-converter` | 2026-11-26 | https://apify.com/pampa-data/image-converter (private until published) |
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor (private until published) |
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator (private until published) |
+| Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor (private until published) |
 
 ## Rejected
 

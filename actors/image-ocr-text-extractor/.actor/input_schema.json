@@ -1,0 +1,165 @@
+{
+    "title": "Image OCR Text Extractor input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Image URLs",
+            "type": "array",
+            "editor": "stringList",
+            "description": "Links to images (JPG, PNG, WebP, AVIF, GIF, TIFF). Files in your own Apify key-value stores work too (api.apify.com record URLs). Up to 10,000 per run.",
+            "prefill": [
+                "https://tesseract.projectnaptha.com/img/eng_bw.png",
+                "https://raw.githubusercontent.com/naptha/tesseract.js/master/tests/assets/images/bill.png"
+            ]
+        },
+        "languages": {
+            "title": "Languages",
+            "type": "array",
+            "editor": "select",
+            "description": "Languages of the text, up to 5. The first language is included in the price; each extra one costs $0.001 per image with text, because OCR runs one more model. Pick only the languages you need. Only one of Chinese, Japanese and Korean per run.",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "eng",
+                    "spa",
+                    "por",
+                    "fra",
+                    "deu",
+                    "ita",
+                    "nld",
+                    "pol",
+                    "swe",
+                    "dan",
+                    "nor",
+                    "fin",
+                    "tur",
+                    "rus",
+                    "ukr",
+                    "ces",
+                    "ron",
+                    "hun",
+                    "vie",
+                    "ind",
+                    "chi_sim",
+                    "chi_tra",
+                    "jpn",
+                    "kor",
+                    "ara",
+                    "hin"
+                ],
+                "enumTitles": [
+                    "English",
+                    "Spanish",
+                    "Portuguese",
+                    "French",
+                    "German",
+                    "Italian",
+                    "Dutch",
+                    "Polish",
+                    "Swedish",
+                    "Danish",
+                    "Norwegian",
+                    "Finnish",
+                    "Turkish",
+                    "Russian",
+                    "Ukrainian",
+                    "Czech",
+                    "Romanian",
+                    "Hungarian",
+                    "Vietnamese",
+                    "Indonesian",
+                    "Chinese (Simplified)",
+                    "Chinese (Traditional)",
+                    "Japanese",
+                    "Korean",
+                    "Arabic",
+                    "Hindi"
+                ]
+            },
+            "default": [
+                "eng"
+            ]
+        },
+        "layout": {
+            "title": "Layout",
+            "type": "string",
+            "editor": "select",
+            "description": "How the text is arranged. Auto suits documents and screenshots; Sparse finds scattered text (signs, memes, product photos); Single line for one-line crops like captions or codes.",
+            "enum": [
+                "auto",
+                "singleColumn",
+                "singleBlock",
+                "singleLine",
+                "sparse"
+            ],
+            "enumTitles": [
+                "Auto (pages, screenshots)",
+                "Single column",
+                "Single block of text",
+                "Single line",
+                "Sparse text (photos, signs, memes)"
+            ],
+            "default": "auto"
+        },
+        "minLineConfidence": {
+            "title": "Minimum line confidence (%)",
+            "type": "integer",
+            "editor": "number",
+            "minimum": 0,
+            "maximum": 100,
+            "description": "Lines that OCR is less sure about are dropped (that is where noise from photos and drawings ends up). Use 0 to keep everything.",
+            "default": 50,
+            "sectionCaption": "Output"
+        },
+        "includeLines": {
+            "title": "Include lines with bounding boxes",
+            "type": "boolean",
+            "description": "Each line's text, confidence and box (x0, y0, x1, y1 in original image pixels).",
+            "default": true
+        },
+        "includeWords": {
+            "title": "Include words with bounding boxes",
+            "type": "boolean",
+            "description": "Each word's text, confidence and box. Makes the output much larger.",
+            "default": false
+        },
+        "upscaleSmallImages": {
+            "title": "Enlarge small images",
+            "type": "boolean",
+            "description": "Images under 800 px are doubled before OCR, which reads small text much better.",
+            "default": true,
+            "sectionCaption": "Advanced"
+        },
+        "maxFileSizeMb": {
+            "title": "Max file size (MB)",
+            "type": "integer",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Larger files are skipped and not charged.",
+            "default": 20
+        },
+        "maxMegapixels": {
+            "title": "Max image size (megapixels)",
+            "type": "integer",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 100,
+            "description": "Larger images are skipped and not charged. Images over 5,000 px are shrunk before OCR.",
+            "default": 40
+        },
+        "maxConcurrency": {
+            "title": "Parallel downloads",
+            "type": "integer",
+            "editor": "number",
+            "minimum": 1,
+            "maximum": 10,
+            "description": "Images downloaded ahead of the OCR workers. At most 2 at a time per site.",
+            "default": 4
+        }
+    },
+    "required": [
+        "urls"
+    ]
+}

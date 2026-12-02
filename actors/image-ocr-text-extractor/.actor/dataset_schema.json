@@ -1,0 +1,63 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "url",
+                    "text",
+                    "confidence",
+                    "lineCount",
+                    "wordCount",
+                    "languages",
+                    "imageFormat",
+                    "imageWidth",
+                    "imageHeight"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": {
+                        "label": "Image",
+                        "format": "image"
+                    },
+                    "text": {
+                        "label": "Text",
+                        "format": "text"
+                    },
+                    "confidence": {
+                        "label": "Confidence %",
+                        "format": "number"
+                    },
+                    "lineCount": {
+                        "label": "Lines",
+                        "format": "number"
+                    },
+                    "wordCount": {
+                        "label": "Words",
+                        "format": "number"
+                    },
+                    "languages": {
+                        "label": "Languages",
+                        "format": "array"
+                    },
+                    "imageFormat": {
+                        "label": "Format",
+                        "format": "text"
+                    },
+                    "imageWidth": {
+                        "label": "Width",
+                        "format": "number"
+                    },
+                    "imageHeight": {
+                        "label": "Height",
+                        "format": "number"
+                    }
+                }
+            }
+        }
+    }
+}
