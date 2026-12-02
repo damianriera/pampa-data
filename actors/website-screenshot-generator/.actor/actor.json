@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "website-screenshot-generator",
+    "title": "Website Screenshot Generator: Full Page, Mobile, PDF",
+    "description": "Bulk website screenshots of any list of URLs with real Chromium: desktop, laptop, tablet and phone, viewport or full page, PNG, JPEG, WebP or PDF. Cookie banners hidden, dark mode, wait for a selector, one element only. Each file gets a download link. $3 per 1,000 screenshots.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 2048,
+    "output": "./output_schema.json"
+}

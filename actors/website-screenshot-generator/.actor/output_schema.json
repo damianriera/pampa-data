@@ -1,0 +1,29 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website Screenshot Generator output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Screenshots",
+            "description": "One row per URL and device with the screenshot link, page title, HTTP status and size.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "files": {
+            "type": "string",
+            "title": "Screenshot files",
+            "description": "The image and PDF files in the run's key-value store.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Pages that could not be captured",
+            "description": "Unreachable, HTTP errors, bot protection, timeouts or a missing selector (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

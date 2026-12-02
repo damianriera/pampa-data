@@ -1,0 +1,179 @@
+{
+    "title": "Website Screenshot Generator",
+    "type": "object",
+    "schemaVersion": 1,
+    "required": ["urls"],
+    "properties": {
+        "urls": {
+            "title": "Web page URLs",
+            "type": "array",
+            "description": "Pages to capture, one per line. \"example.com\" works too (https is added). Up to 5,000 per run. Each URL is captured once per device you pick.",
+            "editor": "stringList",
+            "prefill": ["https://apify.com", "https://en.wikipedia.org/wiki/Screenshot"]
+        },
+        "devices": {
+            "title": "Devices",
+            "type": "array",
+            "description": "Capture each URL on one or more devices. Desktop 1920x1080, Laptop 1366x768, Tablet (iPad) 820x1180 at 2x, Phone (iPhone) 390x844 at 2x, Phone (Android) 412x915 at 2x. Phone and tablet send a mobile User-Agent so sites serve their mobile layout. Each device is one screenshot (one result).",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["desktop", "laptop", "tablet", "phone", "android"],
+                "enumTitles": ["Desktop 1920x1080", "Laptop 1366x768", "Tablet (iPad)", "Phone (iPhone)", "Phone (Android)"]
+            },
+            "default": ["desktop"],
+            "prefill": ["desktop", "phone"]
+        },
+        "fullPage": {
+            "title": "Full page",
+            "type": "boolean",
+            "description": "Capture the whole scrolling page instead of only the visible window. The page is scrolled first so lazy-loaded images appear.",
+            "default": false,
+            "prefill": true
+        },
+        "format": {
+            "title": "File format",
+            "type": "string",
+            "description": "PNG is lossless (biggest files). JPEG and WebP are much smaller; WebP images stop at 16,383 px tall, so very long pages on 2x devices are cut there. PDF saves a printable A4 document of the page (screen styles, backgrounds kept).",
+            "editor": "select",
+            "enum": ["png", "jpeg", "webp", "pdf"],
+            "enumTitles": ["PNG", "JPEG", "WebP", "PDF"],
+            "default": "png"
+        },
+        "quality": {
+            "title": "Quality (JPEG and WebP)",
+            "type": "integer",
+            "description": "1 to 100. 80 is a good balance of size and sharpness.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 80
+        },
+        "outputWidth": {
+            "title": "Resize to width (px)",
+            "type": "integer",
+            "description": "Scale the image down to this width, keeping the aspect ratio. Good for thumbnails and previews. Leave empty to keep the full resolution.",
+            "minimum": 50,
+            "maximum": 3840
+        },
+        "hideCookieBanners": {
+            "title": "Hide cookie banners",
+            "type": "boolean",
+            "description": "Hide cookie and consent banners (OneTrust, Cookiebot, Usercentrics, Didomi, Sourcepoint, Quantcast, CookieYes, Complianz and custom ones) and their dark overlays in the screenshot. Nothing is clicked or accepted.",
+            "default": true
+        },
+        "hideSelectors": {
+            "title": "Hide these elements (CSS selectors)",
+            "type": "array",
+            "description": "Extra elements to hide, for example chat widgets or newsletter pop-ups: \"#intercom-container\", \".newsletter-modal\".",
+            "editor": "stringList"
+        },
+        "waitUntil": {
+            "title": "Wait until",
+            "type": "string",
+            "description": "When the page counts as loaded. Load (default) waits for images and styles; Network idle also waits until no requests run for 0.5 s (best for single-page apps, slower); DOM ready is fastest. The wait is capped (10 s for Load, 20 s for Network idle) because ads and trackers can hold it for minutes; after that the page is captured as it is and the row says loadTimedOut.",
+            "editor": "select",
+            "enum": ["load", "networkidle", "domcontentloaded"],
+            "enumTitles": ["Load", "Network idle", "DOM ready"],
+            "default": "load"
+        },
+        "delayMs": {
+            "title": "Extra delay (ms)",
+            "type": "integer",
+            "description": "Wait this long after loading, for animations and late content.",
+            "minimum": 0,
+            "maximum": 30000,
+            "default": 500
+        },
+        "waitForSelector": {
+            "title": "Wait for element (CSS selector)",
+            "type": "string",
+            "description": "Wait until this element is visible before taking the screenshot. If it never appears, the URL is reported as failed and not charged.",
+            "editor": "textfield"
+        },
+        "elementSelector": {
+            "title": "Capture only this element (CSS selector)",
+            "type": "string",
+            "description": "Screenshot just the first element that matches, for example \"header\", \"#pricing\" or \".product-card\". Leave empty for the page.",
+            "editor": "textfield"
+        },
+        "darkMode": {
+            "title": "Dark mode",
+            "type": "boolean",
+            "description": "Tell the site the device prefers a dark color scheme (sites that support prefers-color-scheme switch to their dark theme).",
+            "default": false
+        },
+        "viewportWidth": {
+            "title": "Custom viewport width (px)",
+            "type": "integer",
+            "description": "Override the device's window width, for example 1440. Leave empty to use the device preset.",
+            "minimum": 200,
+            "maximum": 3840
+        },
+        "viewportHeight": {
+            "title": "Custom viewport height (px)",
+            "type": "integer",
+            "description": "Override the device's window height, for example 900.",
+            "minimum": 200,
+            "maximum": 2160
+        },
+        "maxHeight": {
+            "title": "Maximum page height (px)",
+            "type": "integer",
+            "description": "Full-page screenshots stop at this height (in CSS pixels) so endless feeds do not make giant files. The row says when a page was cut.",
+            "minimum": 500,
+            "maximum": 30000,
+            "default": 15000
+        },
+        "scrollToBottom": {
+            "title": "Scroll first to load lazy images",
+            "type": "boolean",
+            "description": "For full-page screenshots, scroll down the page before capturing so lazy-loaded images and sections show up.",
+            "default": true
+        },
+        "blockAds": {
+            "title": "Block ads and trackers",
+            "type": "boolean",
+            "description": "Block requests to common ad, analytics and tracking networks (DoubleClick, Google Analytics and Tag Manager, Taboola, Criteo, Hotjar and others). Pages load faster and look cleaner; ad slots stay empty. Turn off to capture pages exactly as a visitor sees them, ads included.",
+            "default": true
+        },
+        "blockVideos": {
+            "title": "Do not load videos",
+            "type": "boolean",
+            "description": "Skip video and audio files. Background videos show their poster image (or stay empty) instead of a random frame, and pages load much faster.",
+            "default": true
+        },
+        "customCss": {
+            "title": "Custom CSS",
+            "type": "string",
+            "description": "CSS added to the page before the screenshot, for example to hide a sticky header in full-page shots.",
+            "editor": "textarea"
+        },
+        "captureErrorPages": {
+            "title": "Also capture error pages",
+            "type": "boolean",
+            "description": "By default pages that answer with an HTTP error (404, 500, 403) are reported as failed and not charged. Turn on to screenshot them anyway (and be charged for them).",
+            "default": false
+        },
+        "keyPrefix": {
+            "title": "File name prefix",
+            "type": "string",
+            "description": "Optional text put in front of every file name, for example \"2026-12-01-\". Files are named after the URL and device, like example.com-pricing-phone.png.",
+            "editor": "textfield"
+        },
+        "timeoutSecs": {
+            "title": "Timeout per page (seconds)",
+            "type": "integer",
+            "description": "Time allowed for loading and capturing one page.",
+            "minimum": 5,
+            "maximum": 180,
+            "default": 30
+        },
+        "maxConcurrency": {
+            "title": "Pages at the same time",
+            "type": "integer",
+            "description": "Leave empty to pick automatically from the run's memory (one page per 2 GB: 1 at the default 2 GB, 4 at 8 GB). More memory means faster runs.",
+            "minimum": 1,
+            "maximum": 10
+        }
+    }
+}
