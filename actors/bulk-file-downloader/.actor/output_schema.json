@@ -1,0 +1,29 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Bulk File Downloader output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Downloaded files",
+            "description": "One row per file with its download link, type, size and SHA-256.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "files": {
+            "type": "string",
+            "title": "Files and ZIP",
+            "description": "The downloaded files (and the ZIP, if you chose it) in the run's key-value store.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Links that could not be downloaded",
+            "description": "Unreachable, web pages, filtered types or too large (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}
