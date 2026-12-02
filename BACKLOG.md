@@ -15,20 +15,8 @@ the Builder; see **Rejected**._
 _Approved by Damián on 2026-11-22 (ideas 13 to 15 from the 2026-11-19 Scout), built after 8 and 9 in this order.
 Idea 13 (PDF Text and Metadata Extractor) was built on 2026-11-25, idea 14 (Image Converter and Resizer) on 2026-11-26 and idea 15 (Website Favicon and Logo Extractor) on 2026-11-27; see **Built**._
 
-_Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order._
-
-### 18. Website Screenshot Generator
-- What: screenshots of a list of URLs with Playwright: viewport or full page, device presets (desktop, tablet, phone),
-  PNG/JPEG/WebP, quality, wait for selector or delay, hide cookie banners with a CSS list, dark mode, optional PDF.
-  Each file saved to the key-value store with a public link; the dataset row has URL, final URL, status, title, size.
-- Scores: demand 5, competition 3, access 4, legal 5, cost 3.
-- Main competitor: apify/screenshot-url, 1,993 users, 3.88 (20 reviews), free (users pay compute), last updated
-  2026-01-29. cheapapi/website-screenshot-api has 315 users, 5.0 (1 review), $0.00089 per screenshot;
-  moonweil/url-screenshot-api 143 users, no reviews, $0.004 + $0.001 start; i-scraper 60 users, $0.006.
-- Access: the user's URLs. Local test: one Chromium, 5 sites, 0.5 to 4.5 s each (2.2 s average). Pages behind bot
-  protection fail and are not charged. Estimated cost about $0.0002 per screenshot at 1 GB.
-- Suggested price: $0.0015 per screenshot (cheaper than everyone except cheapapi, with more options).
-  Expected users: 25 to 40 per month.
+_Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order.
+Idea 18 (Website Screenshot Generator) was built on 2026-11-30; see **Built**._
 
 ### 19. Image OCR Text Extractor
 - What: text from images (URLs or key-value store files): full text, per-line text with confidence and bounding boxes,
@@ -282,6 +270,7 @@ monthly users. Scores as above (5 is best)._
 | PDF Text Extractor: PDF to Text, Markdown and Metadata | `actors/pdf-text-extractor` | 2026-11-25 | https://apify.com/pampa-data/pdf-text-extractor (private until published) |
 | Image Converter and Resizer (WebP, AVIF, JPEG, PNG) | `actors/image-converter` | 2026-11-26 | https://apify.com/pampa-data/image-converter (private until published) |
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor (private until published) |
+| Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator (private until published) |
 
 ## Rejected
 
