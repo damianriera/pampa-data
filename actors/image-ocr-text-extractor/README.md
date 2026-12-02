@@ -134,3 +134,4 @@ the two Actors in an Apify task or integration.
 - [Image Converter and Resizer](https://apify.com/pampa-data/image-converter): convert and resize the same images to WebP, AVIF, JPEG or PNG.
 - [Apple App Store Scraper](https://apify.com/pampa-data/app-store-scraper): app screenshots to read text from.
 - [SEO On-Page Audit and Meta Tag Checker](https://apify.com/pampa-data/seo-on-page-audit): audit the pages where your images live.
+- [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): capture web pages, then read their text here.

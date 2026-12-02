@@ -108,3 +108,4 @@ You pay per page audited: **$2 per 1,000 pages** ($0.002 per page). Pages that a
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): CMS, analytics, CDN and frameworks of the sites you audit.
 - [Keyword Suggestions Scraper](https://apify.com/pampa-data/keyword-suggestions-scraper): Google, YouTube and Bing autocomplete ideas for the titles and headings you write.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): interest over time for the keywords your pages target.
+- [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): screenshots of the pages you audit, desktop and phone.

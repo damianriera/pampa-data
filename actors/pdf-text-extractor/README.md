@@ -110,3 +110,4 @@ You pay per PDF read: **$2 per 1,000 PDFs** ($0.002 per PDF), no start fee and n
 - [Company Jobs Scraper](https://apify.com/pampa-data/company-jobs-scraper): open jobs from company career boards.
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): which CMS and tools a website uses.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): interest over time for the topics in your documents.
+- [Image OCR Text Extractor](https://apify.com/pampa-data/image-ocr-text-extractor): OCR for images and scans in 26 languages, for content without a text layer.

@@ -129,3 +129,6 @@ You pay per converted image: **$1 per 1,000 images** ($0.001 per image), no star
 - [SEO On-Page Audit and Meta Tag Checker](https://apify.com/pampa-data/seo-on-page-audit): audit the pages where your images live.
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): see which CDN and image tools a site already uses.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): rank and traffic trend of the sites you work on.
+- [Favicon and Logo Extractor](https://apify.com/pampa-data/favicon-logo-extractor): icons and logos of websites to convert.
+- [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): website screenshots to convert or resize.
+- [Image OCR Text Extractor](https://apify.com/pampa-data/image-ocr-text-extractor): read the text in the same images.

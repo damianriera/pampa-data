@@ -147,3 +147,5 @@ selector. Failed URLs are not charged.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): rank and traffic trend of the sites in your list.
 - [Image Converter and Resizer](https://apify.com/pampa-data/image-converter): convert and resize the screenshots further (AVIF, exact sizes).
 - [PDF Text Extractor](https://apify.com/pampa-data/pdf-text-extractor): text and metadata of PDFs from URLs.
+- [Image OCR Text Extractor](https://apify.com/pampa-data/image-ocr-text-extractor): read the text in your screenshots.
+- [Favicon and Logo Extractor](https://apify.com/pampa-data/favicon-logo-extractor): favicon and logo of each site.

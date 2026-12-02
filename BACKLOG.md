@@ -346,13 +346,13 @@ monthly users. Scores as above (5 is best)._
 | Keyword Suggestions Scraper (Google, YouTube, Bing) | `actors/keyword-suggestions-scraper` | 2026-11-12 | https://apify.com/pampa-data/keyword-suggestions-scraper |
 | Website Tech Stack Detector | `actors/website-tech-stack-detector` | 2026-11-19 | https://apify.com/pampa-data/website-tech-stack-detector |
 | Apple App Store Scraper (iTunes Search API) | `actors/app-store-scraper` | 2026-11-20 | https://apify.com/pampa-data/app-store-scraper |
-| SEO On-Page Audit and Meta Tag Checker | `actors/seo-on-page-audit` | 2026-11-23 | https://apify.com/pampa-data/seo-on-page-audit (private until published) |
-| RSS Feed Reader and Atom Parser (with Feed Finder) | `actors/rss-feed-reader` | 2026-11-24 | https://apify.com/pampa-data/rss-feed-reader (private until published) |
-| PDF Text Extractor: PDF to Text, Markdown and Metadata | `actors/pdf-text-extractor` | 2026-11-25 | https://apify.com/pampa-data/pdf-text-extractor (private until published) |
-| Image Converter and Resizer (WebP, AVIF, JPEG, PNG) | `actors/image-converter` | 2026-11-26 | https://apify.com/pampa-data/image-converter (private until published) |
-| Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor (private until published) |
-| Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator (private until published) |
-| Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor (private until published) |
+| SEO On-Page Audit and Meta Tag Checker | `actors/seo-on-page-audit` | 2026-11-23 | https://apify.com/pampa-data/seo-on-page-audit |
+| RSS Feed Reader and Atom Parser (with Feed Finder) | `actors/rss-feed-reader` | 2026-11-24 | https://apify.com/pampa-data/rss-feed-reader |
+| PDF Text Extractor: PDF to Text, Markdown and Metadata | `actors/pdf-text-extractor` | 2026-11-25 | https://apify.com/pampa-data/pdf-text-extractor |
+| Image Converter and Resizer (WebP, AVIF, JPEG, PNG) | `actors/image-converter` | 2026-11-26 | https://apify.com/pampa-data/image-converter |
+| Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor |
+| Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
+| Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
 
 ## Rejected
 

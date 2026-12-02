@@ -76,3 +76,4 @@ You pay per website with at least one icon or logo found: **$0.80 per 1,000 webs
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco top 1M rank and trend for the same domains, to sort your list by size.
 - [Image Converter and Resizer](https://apify.com/pampa-data/image-converter): turn the downloaded icons and logos into WebP, PNG or JPEG at the size you need.
 - [SEO On-Page Audit and Meta Tag Checker](https://apify.com/pampa-data/seo-on-page-audit): titles, meta descriptions, Open Graph, structured data and issues for a list of pages.
+- [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): a screenshot of each homepage.
