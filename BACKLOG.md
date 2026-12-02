@@ -100,19 +100,8 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
   $0.0015 to $0.005 per audit at 1 to 2 GB; cap the run time per URL at 90 s and do not charge timeouts.
 - Suggested price: $0.006 per audit. Expected users: 20 to 35 per month.
 
-## Proposed
-
-_Niche Scout 2026-11-30. Numbered 28 to 32, after the 2026-11-26 batch (23 to 27). Competitor numbers are 30-day users
-from the Apify Store API on 2026-11-30 (about 75 keyword searches plus the top 4,000 Actors by popularity). Ranked by
-expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
-Also checked and dropped: Telegram channel posts (leader automation-lab 360 users, but telegram.org/tos says Telegram
-"prohibits data scraping" for all third-party services), email verifiers (leader 3,137 users, but emails are personal
-data and SMTP checks need port 25, which cloud hosts block), video frame extractors and transcribers (demand rests on
-YouTube/TikTok links; CPU cost per minute too high), eBay sold listings (eBay terms), Amazon bestsellers (Amazon
-Conditions of Use), Arbeitsagentur jobs (five Actors already, leader $0.00079 per job), EU VAT/VIES validator and UK
-Companies House (leaders under 50 users), Google Trends Trending Now (our Google Trends Scraper already has that mode).
-Note on idea 25: lukaskrivka/dedup-datasets-limited-permissions (free) now has 619 users, so that niche is harder than
-it looked on 2026-11-26._
+_Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
+If 29 is built, idea 22 (Article Text Extractor) is covered by it._
 
 ### 28. ATS Jobs Search (keyword search across company career sites)
 - What: one search box over thousands of company career sites on Greenhouse, Lever, Ashby, Workable, SmartRecruiters
@@ -165,6 +154,20 @@ it looked on 2026-11-26._
   only details, developer and category pages. Google's terms ban automated access that ignores robots.txt; we follow
   it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
 - Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
+
+## Proposed
+
+_Niche Scout 2026-11-30. Numbered 28 to 32, after the 2026-11-26 batch (23 to 27). Ideas 28 to 30 were approved on 2026-12-02 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-11-30 (about 75 keyword searches plus the top 4,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Also checked and dropped: Telegram channel posts (leader automation-lab 360 users, but telegram.org/tos says Telegram
+"prohibits data scraping" for all third-party services), email verifiers (leader 3,137 users, but emails are personal
+data and SMTP checks need port 25, which cloud hosts block), video frame extractors and transcribers (demand rests on
+YouTube/TikTok links; CPU cost per minute too high), eBay sold listings (eBay terms), Amazon bestsellers (Amazon
+Conditions of Use), Arbeitsagentur jobs (five Actors already, leader $0.00079 per job), EU VAT/VIES validator and UK
+Companies House (leaders under 50 users), Google Trends Trending Now (our Google Trends Scraper already has that mode).
+Note on idea 25: lukaskrivka/dedup-datasets-limited-permissions (free) now has 619 users, so that niche is harder than
+it looked on 2026-11-26._
 
 ### 31. Impressum and Legal Notice Extractor (company level)
 - What: for a list of company websites (mainly Germany, Austria, Switzerland, also EU "mentions légales" and "aviso
