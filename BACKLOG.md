@@ -30,24 +30,8 @@ Idea 18 (Website Screenshot Generator) was built on 2026-11-30 and idea 19 (Imag
   for the files; we skip HTML pages and cap the file size and count per run.
 - Suggested price: $0.001 per file + $0.0005 per 10 MB. Expected users: 15 to 25 per month.
 
-_Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order._
-
-### 23. Website Contact and Social Links Finder (company level)
-- What: for a list of company domains, read the homepage plus the contact, about and imprint pages (same domain, at
-  most about 5 pages) and return one row per website: company social profiles (LinkedIn company page, X, Facebook,
-  Instagram, YouTube, TikTok, GitHub, Pinterest), contact page URL, role-based emails only (info@, sales@, support@,
-  hello@ and similar), phone numbers and address from `tel:` links and schema.org `Organization`/`LocalBusiness`,
-  company name and logo from JSON-LD. Addresses that look like a person's name (john.smith@) are dropped, so we do not
-  sell personal data. Cross-sells with Tech Stack Detector, Website Popularity Rank and the Favicon/Logo Extractor.
-- Scores: demand 5, competition 3, access 4, legal 3, cost 5.
-- Main competitor: vdrmota/contact-info-scraper, 3,827 users, 4.23 (93 reviews), $0.002 per page plus extra events.
-  automation-lab/website-contact-finder has 246 users, no reviews, $0.033 start fee plus $0.0009 per page;
-  emastra/website-contact-scraper 80 users ($0.004 per site); betterdevsscrape 53 users ($0.001 per page).
-- Access: plain GETs of the user's domains, same fetch code as the Tech Stack Detector. Sites behind bot protection
-  are reported as failed and not charged (no bypassing).
-- Legal note: legal score is 3 because this is lead-gen territory. Keeping only company-level data (role emails,
-  company pages, switchboard phones) is what keeps it inside our "no personal data" rule; the README must say so.
-- Suggested price: $0.002 per website (one flat price, no start fee). Expected users: 30 to 50 per month.
+_Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order.
+Idea 23 (Website Contact and Social Links Finder) was built on 2026-12-03; see **Built**._
 
 ### 24. Bulk Lighthouse and Core Web Vitals Audit
 - What: run Google Lighthouse (Apache-2.0) on a list of URLs, mobile or desktop: performance, accessibility, best
@@ -353,6 +337,7 @@ monthly users. Scores as above (5 is best)._
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor |
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
 | Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
+| Website Contact and Social Links Finder (company level) | `actors/contact-social-links-finder` | 2026-12-03 | https://apify.com/pampa-data/contact-social-links-finder (private until published) |
 
 ## Rejected
 
