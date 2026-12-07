@@ -1,0 +1,21 @@
+{
+  "name": "ats-jobs-search",
+  "version": "0.1.0",
+  "description": "Search open jobs across thousands of company career sites on Greenhouse, Lever, Ashby and Workable by keyword, location, remote and date.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "LIVE=1 node --test test/live.test.js"
+  },
+  "author": "pampa-data",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.7.2"
+  }
+}
