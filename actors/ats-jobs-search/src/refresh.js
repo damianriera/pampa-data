@@ -14,7 +14,7 @@ export const CRAWL = {
     greenhouse: { workers: 4, intervalMs: 0 },
     ashby: { workers: 3, intervalMs: 0 },
     // Workable rate-limits datacenter IPs hard, so each daily run refreshes a slice of its boards.
-    workable: { workers: 2, intervalMs: 1000, maxBoardsPerRun: 600 },
+    workable: { workers: 2, intervalMs: 1000, maxBoardsPerRun: 1500 },
     lever: { workers: 3, intervalMs: 1000 },
 };
 

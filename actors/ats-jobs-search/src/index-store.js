@@ -1,7 +1,7 @@
 import { Actor } from 'apify';
 
 import { fetchJson, HttpError } from './http.js';
-import { decodeShard, encodeShard, META_KEY, SHARD_SIZE, shardKey } from './index-format.js';
+import { decodeShard, encodeShard, META_KEY, scanShardStream, SHARD_SIZE, shardKey } from './index-format.js';
 
 /** Named key-value store on the pampa-data account that holds the shared index (readable by anyone with its id). */
 export const INDEX_STORE_NAME = 'ats-jobs-index';
@@ -15,12 +15,21 @@ export function openIndexReader({ remote = Actor.isAtHome() || process.env.ATS_I
         const base = `https://api.apify.com/v2/key-value-stores/${storeId}/records`;
         return {
             getMeta: () => fetchJson(`${base}/${META_KEY}`),
-            async getShard(key) {
+            async scanShard(key, onRow) {
                 for (let attempt = 0; ; attempt++) {
-                    const res = await fetch(`${base}/${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(120000) }).catch((e) => e);
-                    if (res instanceof Response && res.ok) return decodeShard(Buffer.from(await res.arrayBuffer()));
-                    if (attempt >= 4) throw res instanceof Error ? res : new HttpError(res.status, key);
-                    await sleep(1000 * 2 ** attempt);
+                    let count = 0;
+                    try {
+                        const res = await fetch(`${base}/${encodeURIComponent(key)}`, { signal: AbortSignal.timeout(120000) });
+                        if (!res.ok) throw new HttpError(res.status, key);
+                        // Rows are only handed over once the whole shard has been read, so a retry never repeats any.
+                        const rows = [];
+                        count = await scanShardStream(res.body, (r) => rows.push(r));
+                        for (const r of rows) onRow(r);
+                        return count;
+                    } catch (err) {
+                        if (attempt >= 4 || (err.status && err.status < 500 && err.status !== 429)) throw err;
+                        await sleep(1000 * 2 ** attempt);
+                    }
                 }
             },
         };
@@ -29,7 +38,11 @@ export function openIndexReader({ remote = Actor.isAtHome() || process.env.ATS_I
     const open = async () => (store ??= await Actor.openKeyValueStore(INDEX_STORE_NAME));
     return {
         getMeta: async () => (await open()).getValue(META_KEY),
-        getShard: async (key) => decodeShard(await (await open()).getValue(key)),
+        async scanShard(key, onRow) {
+            const rows = decodeShard(await (await open()).getValue(key));
+            rows.forEach(onRow);
+            return rows.length;
+        },
     };
 }
 

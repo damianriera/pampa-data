@@ -91,7 +91,11 @@ test('searchIndex reads every shard and returns the newest matches', async () =>
     const shards = { s1: [row({ jobId: 'a', postedAt: '2026-12-01T00:00:00Z' }), row({ jobId: 'b', title: 'Sales' })], s2: [row({ jobId: 'c', postedAt: '2026-12-05T00:00:00Z' })] };
     const reader = {
         getMeta: async () => ({ updatedAt: '2026-12-07T06:00:00Z', jobs: 3, shards: [{ key: 's1' }, { key: 's2' }] }),
-        getShard: async (k) => decodeShard(encodeShard(shards[k])),
+        scanShard: async (k, onRow) => {
+            const rows = decodeShard(encodeShard(shards[k]));
+            rows.forEach(onRow);
+            return rows.length;
+        },
     };
     const r = await searchIndex(normalizeInput({ keywords: ['engineer'], maxResults: 10 }), reader, { now: NOW });
     assert.equal(r.scanned, 3);
@@ -138,4 +142,12 @@ test('keepPrevious: keeps recent jobs of boards not answered this run', () => {
     assert.equal(keepPrevious(row({ ats: 'workable', boardSlug: 'b', seenAt: '2026-11-20T00:00:00Z' }), opts), false);
     assert.equal(keepPrevious(row({ ats: 'workable', boardSlug: 'gone', seenAt: '2026-12-05T00:00:00Z' }), opts), false);
     assert.equal(keepPrevious(row({ ats: 'workable', boardSlug: 'b' }), opts), false);
+});
+
+test('scanShardStream reads a gzipped shard line by line', async () => {
+    const { scanShardStream } = await import('../src/index-format.js');
+    const body = new Blob([encodeShard([row({ jobId: 'a' }), row({ jobId: 'b' })])]).stream();
+    const seen = [];
+    assert.equal(await scanShardStream(body, (r) => seen.push(r.jobId)), 2);
+    assert.deepEqual(seen, ['a', 'b']);
 });

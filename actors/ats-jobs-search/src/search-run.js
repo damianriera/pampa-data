@@ -12,10 +12,10 @@ export async function searchIndex(input, reader, { now = Date.now(), log } = {})
     const best = new NewestFirst(input.maxResults);
     let scanned = 0;
     for (const shard of meta.shards) {
-        const rows = await reader.getShard(shard.key);
-        for (const row of rows) if (matches(row)) best.add(row);
-        scanned += rows.length;
-        log?.info(`Searched ${scanned} of ${meta.jobs} jobs, ${best.matched} match so far.`);
+        scanned += await reader.scanShard(shard.key, (row) => {
+            if (matches(row)) best.add(row);
+        });
+        if (shard === meta.shards.at(-1) || scanned % 50000 < shard.jobs) log?.info(`Searched ${scanned} of ${meta.jobs} jobs, ${best.matched} match so far.`);
     }
     return { meta, scanned, matched: best.matched, rows: best.result() };
 }
