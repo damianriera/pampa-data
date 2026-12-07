@@ -120,6 +120,90 @@ If 29 is built, idea 22 (Article Text Extractor) is covered by it._
 
 ## Proposed
 
+_Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-07 (about 110 keyword searches plus the top 6,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Our website and domain niche is now mostly covered (ideas 8, 16, 23, 24, 29, 33, 36, 37), so this batch also looks at
+files and public-sector data. Also checked and dropped: keyword search volume and CPC (about 4,000 users across nine
+Actors, the leaders charge $0.0006 to $0.25 per keyword; the only clean source is DataForSEO at about $0.00006 per
+keyword, but DataForSEO's legal FAQ says its standard terms give no resale or redistribution right and a public endpoint
+needs a separate written agreement, so only with that agreement), a universal e-commerce product page extractor
+(apify/e-commerce-scraping-tool 714 users at $0.006, but 11 of 15 test shops answered 403 or 429 to plain requests from
+our cloud), EUIPO TMview trademarks (about 140 users, the search API answers "Request Rejected"), 10times trade shows
+(403, robots.txt disallows `/json/` and `/search/`), ESPN scores and sports injury reports (Disney terms forbid automated
+access), Fiverr gigs and Naukri, SEEK and Wellfound jobs (site terms), Yahoo Finance (terms), Shopify and WooCommerce
+store lead lists (need a web-scale crawl index and sell emails), URL unshorteners (leaders under 15 users)._
+
+### 38. PageSpeed Insights and Core Web Vitals Bulk Checker (official Google API)
+- What: for a list of URLs, the Google PageSpeed Insights result for mobile and/or desktop: Lighthouse performance, SEO,
+  accessibility and best-practices scores, lab metrics (LCP, CLS, TBT, FCP, Speed Index), the top opportunities with
+  estimated savings, and the real-user Core Web Vitals from the Chrome UX Report (field LCP, INP, CLS, pass or fail,
+  for the URL and for the whole origin). One row per URL and device. Schedulable to track scores over time.
+- Why next to idea 24: our Bulk Lighthouse Audit runs Chrome on Apify ($0.012 per audit, ~$0.010 cost). Google runs
+  this one on its own servers, so it is about 10 times cheaper, faster, and adds real-user field data. The two READMEs
+  link to each other (local runs for pages Google cannot reach, PSI for bulk).
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitor: josh99smith/pagespeed-insights-audit, 179 users, no reviews, $0.004 per page, last updated
+  2026-09-24. neverempty 44 users ($0.03), nerolabs 39 ($0.005), rod_analytics 39 ($0.0015), all without reviews.
+- Access: official PageSpeed Insights API v5 and CrUX API. Without a key our shared quota answered 429, so Damián must
+  create a free Google Cloud API key (25,000 PSI queries a day) and store it as an Actor secret; the CrUX API needs the
+  same key. Each PSI call takes 10 to 30 s, so the Actor runs 10 to 20 calls in parallel at 256 MB.
+- Suggested price: $0.0015 per URL and device. Expected users: 15 to 25 per month.
+
+### 39. AI Image Upscaler (2x and 4x, CPU)
+- What: for image URLs or an Apify dataset, upscale photos, product shots, logos or anime art 2x or 4x with a small
+  open Real-ESRGAN model (realesr-general-x4v3, BSD-3 licence) through ONNX Runtime, with optional denoise, output as
+  PNG, JPEG or WebP to the key-value store with a public link. One row per image with input and output size and the link.
+  Fits our image family (Image Converter, Image OCR, Bulk File Downloader) and reuses their download and output code.
+- Scores: demand 3, competition 4, access 5, legal 5, cost 2.
+- Main competitor: danitn11/pisa-sr-image-upscaler, 313 users, no reviews, $0.02 per image. sherwood (11 users, $0.012)
+  and kantolabs (9 users, $0.01) are far behind.
+- Access: user-supplied images only, no scraping. Cost is the risk: on Apify, 4 GB gives 1 CPU, and a 512 px image at 4x
+  should take roughly 5 to 15 s, about $0.002 to $0.005. The Builder must measure this first and cap input size (for
+  example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
+- Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
+
+### 40. Site-wide SEO Audit Crawler (whole site, 0 to 100 score)
+- What: crawl a website from its home page or sitemap (up to a page limit), run our SEO On-Page Audit checks on every
+  page, and add site-level checks a single-page audit cannot do: duplicate titles and meta descriptions, broken internal
+  links and redirect chains, orphan pages in the sitemap, pages blocked by robots.txt or noindex, missing hreflang
+  returns, thin pages, crawl depth. Output: one row per page with its issues, plus a `SUMMARY` record with the 0 to 100
+  site score and the issue counts. Reuses `actors/seo-on-page-audit` code; cross-sells with ideas 16 and 24.
+- Scores: demand 2, competition 4, access 5, legal 5, cost 4.
+- Main competitor: smart-digital/complete-seo-audit-tool, 75 users, 5.0 (4 reviews), $0.04 per page on the free tier,
+  updated 2026-12-05. tidytools/seo-audit-crawler 17 users ($0.005), fayoussef/seo-geo-aeo-audit 22 users ($0.0045).
+- Access: plain GETs on the user's own or chosen site with polite concurrency; same as idea 8.
+- Suggested price: $0.002 per page crawled. Expected users: 8 to 15 per month.
+
+### 41. US Federal Contract Opportunities and Awards (SAM.gov and USAspending)
+- What: search open US federal contract opportunities (solicitations, pre-solicitations, sources sought, awards) by
+  keyword, NAICS, set-aside, agency and dates, with title, notice ID, type, agency hierarchy, posted and response dates,
+  place of performance, description and link; plus optional past awards for the same keywords or NAICS from USAspending
+  (recipient company, amount, dates, agency). Schedulable as a daily "new bids for my NAICS" feed. Personal contact
+  names, emails and phones of contracting officers are left out; the contracting office is kept.
+- Scores: demand 2, competition 4, access 4, legal 4, cost 5.
+- Main competitor: fortuitous_pirate/sam-gov-scraper, 39 users, no reviews, $0.003 per result + $0.005 per start.
+  scrapesage (24, $0.0025), talcoe (24, $0.006), pink_comic (10, $0.002); none has reviews.
+- Access: the official SAM.gov Opportunities API needs a free API key from a SAM.gov account (Damián creates it);
+  SAM.gov's public search JSON answered 200 with 2,360 matches for "software", and robots.txt does not block `/api/`.
+  The USAspending API is open and returned 200 without a key. US federal data is public domain.
+- Suggested price: $0.002 per notice or award. Expected users: 5 to 10 per month.
+
+### 42. Audio and Video Converter and Compressor (FFmpeg)
+- What: for direct file URLs (MP4, MOV, WebM, MKV, MP3, WAV, M4A, OGG) convert video to MP4/WebM, compress to a target
+  size or bitrate, resize, trim, extract the audio track to MP3/WAV/M4A, make a GIF from a time range, or pull
+  thumbnails. Output files go to the key-value store with public links, one row per file with duration, size before
+  and after and the codec. Uses the download code from the Bulk File Downloader. No YouTube, TikTok or other platform
+  links (their terms forbid downloading).
+- Scores: demand 2, competition 4, access 5, legal 4, cost 3.
+- Main competitor: gazidev/media-converter, 55 users, no reviews, $0.003 per audio minute, $0.01 per SD video minute,
+  $0.04 HD, $0.08 Full HD, $0.015 per GIF.
+- Access: user-supplied files only. Cost: audio and SD video are cheap with `-preset veryfast`; HD and Full HD video
+  need 2 to 4 GB (1 CPU per 4 GB), so the Builder measures the cost per minute first and prices each tier at least 3
+  times the cost.
+- Suggested price: $0.002 per audio minute, $0.006 per SD video minute, $0.02 HD, $0.04 Full HD, $0.01 per GIF.
+  Expected users: 5 to 10 per month.
+
 _Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-03 (about 90 keyword searches plus the top 5,000 Actors by popularity). Ranked by
 expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
