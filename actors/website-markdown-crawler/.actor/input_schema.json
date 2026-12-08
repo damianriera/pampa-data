@@ -1,0 +1,128 @@
+{
+    "title": "Website to Markdown Crawler",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "startUrls": {
+            "title": "Websites or pages",
+            "type": "array",
+            "description": "Where to start, one per line: a website (example.com), a docs folder (https://example.com/docs/) or single pages. In <b>Crawl</b> mode, links are followed from these pages; in <b>Sitemap</b> mode, the website's sitemap is read; in <b>URL list</b> mode, only these pages are fetched.",
+            "editor": "stringList",
+            "prefill": ["https://crawlee.dev/js/docs/introduction"]
+        },
+        "crawlMode": {
+            "title": "Mode",
+            "type": "string",
+            "description": "<b>Crawl</b> follows links on the same website. <b>Sitemap</b> takes the pages from the website's sitemap (found from robots.txt or /sitemap.xml; you can also give a sitemap URL). <b>URL list</b> fetches only the pages you give.",
+            "editor": "select",
+            "enum": ["crawl", "sitemap", "list"],
+            "enumTitles": ["Crawl (follow links)", "Sitemap", "URL list only"],
+            "default": "crawl"
+        },
+        "maxPages": {
+            "title": "Maximum pages",
+            "type": "integer",
+            "description": "Stop after saving this many pages in total. Pages that fail or are skipped do not count and are not charged.",
+            "default": 100,
+            "prefill": 20,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "maxDepth": {
+            "title": "Maximum link depth",
+            "type": "integer",
+            "description": "Crawl mode: how many clicks away from the start pages to go. 0 saves only the start pages.",
+            "default": 5,
+            "minimum": 0,
+            "maximum": 50
+        },
+        "stayWithinStartPath": {
+            "title": "Stay inside the start folder",
+            "type": "boolean",
+            "description": "Only follow links inside the folder of each start URL: starting at https://example.com/docs/ crawls /docs/... but not /blog/. Turn off to crawl the whole website. Other websites are never crawled.",
+            "default": true
+        },
+        "includeUrlPatterns": {
+            "title": "Only URLs matching",
+            "type": "array",
+            "description": "Optional. Only crawl links that match one of these patterns. * matches any text, for example https://example.com/docs/** or **/blog/**. Text without * matches anywhere in the URL.",
+            "editor": "stringList"
+        },
+        "excludeUrlPatterns": {
+            "title": "Skip URLs matching",
+            "type": "array",
+            "description": "Optional. Never crawl links that match one of these patterns, for example **/tag/** or **?page=*.",
+            "editor": "stringList"
+        },
+        "extractionMode": {
+            "title": "Content extraction",
+            "type": "string",
+            "description": "<b>Automatic</b> uses Mozilla Readability for the main content and falls back to the page's &lt;main&gt; element when Readability keeps too little. <b>Readability</b> and <b>Main element</b> force one of them. <b>Whole page</b> keeps everything except scripts, menus and pop-ups.",
+            "editor": "select",
+            "enum": ["auto", "readability", "mainElement", "fullPage"],
+            "enumTitles": ["Automatic (recommended)", "Readability (articles)", "Main element (docs, landing pages)", "Whole page"],
+            "default": "auto",
+            "sectionCaption": "Content and output"
+        },
+        "removeSelectors": {
+            "title": "Remove elements (CSS selectors)",
+            "type": "string",
+            "description": "Optional. Extra elements to remove before extraction, comma separated. Example: .sidebar, #comments, .related-posts. Scripts, menus, cookie banners and forms are always removed.",
+            "editor": "textfield"
+        },
+        "includeLinks": {
+            "title": "Keep links in Markdown",
+            "type": "boolean",
+            "description": "Keep [text](url) links. Turn off for plain prose with fewer tokens.",
+            "default": true
+        },
+        "includeImages": {
+            "title": "Keep images in Markdown",
+            "type": "boolean",
+            "description": "Keep ![alt](url) image references. Off by default because they add tokens without text.",
+            "default": false
+        },
+        "saveText": {
+            "title": "Save plain text",
+            "type": "boolean",
+            "description": "Add a text field: the Markdown without any formatting.",
+            "default": true
+        },
+        "saveHtml": {
+            "title": "Save cleaned HTML",
+            "type": "boolean",
+            "description": "Add an html field: the main content as HTML without classes, styles and scripts.",
+            "default": false
+        },
+        "chunkByHeading": {
+            "title": "Split into chunks for RAG",
+            "type": "boolean",
+            "description": "Add a chunks field: the Markdown split at H1 to H3 headings (and at paragraphs when a section is too long), each chunk with its heading path and token estimate. Ready for embeddings.",
+            "default": false
+        },
+        "maxChunkTokens": {
+            "title": "Maximum tokens per chunk",
+            "type": "integer",
+            "description": "Approximate size limit of each chunk (about 4 characters per token).",
+            "default": 800,
+            "minimum": 100,
+            "maximum": 8000
+        },
+        "saveCombinedFiles": {
+            "title": "Save llms.txt and llms-full.txt",
+            "type": "boolean",
+            "description": "Save two files in the key-value store: llms.txt (a list of pages with titles and descriptions) and llms-full.txt (all pages as one Markdown file, up to 40 MB). Handy for ChatGPT, Claude, Cursor or a custom GPT.",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Parallel requests",
+            "type": "integer",
+            "description": "How many pages to fetch at the same time. At most 3 at once per website (1 when the site's robots.txt sets a Crawl-delay), to stay polite.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20,
+            "sectionCaption": "Advanced"
+        }
+    },
+    "required": ["startUrls"]
+}

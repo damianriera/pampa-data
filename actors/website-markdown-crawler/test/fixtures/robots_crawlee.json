@@ -1,0 +1,15 @@
+{
+ "requestedUrl": "https://crawlee.dev/robots.txt",
+ "url": "https://crawlee.dev/robots.txt",
+ "statusCode": 200,
+ "contentType": "text/plain; charset=utf-8",
+ "headers": {
+  "content-type": "text/plain; charset=utf-8"
+ },
+ "redirectChain": [],
+ "responseTimeMs": 56,
+ "bytes": 103,
+ "truncated": false,
+ "body": "H4sIAAAAAAAAAwstTi3STUxPzSuxUtDiCs4sSc1NLLBSyCgpKSi20tdPLkosz0lN1UtJLdMvhkjqVeTm4FdYUFmSkZ+Hoh4Axon0iGcAAAA=",
+ "gzip": true
+}
