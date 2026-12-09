@@ -1,0 +1,92 @@
+{
+    "title": "Bulk Lighthouse Audit input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "URLs to audit",
+            "type": "array",
+            "description": "Web pages to audit, one per line. \"example.com\" works too (https:// is added). Up to 2,000 URLs per run.",
+            "editor": "stringList",
+            "prefill": ["https://example.com", "https://www.wikipedia.org"]
+        },
+        "devices": {
+            "title": "Devices",
+            "type": "array",
+            "description": "Mobile uses Lighthouse's default phone (Moto G Power, slow 4G, 4x CPU slowdown), like the mobile tab of PageSpeed Insights. Desktop uses Lighthouse's desktop preset. Pick both to get two rows (and two charges) per URL.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["mobile", "desktop"],
+                "enumTitles": ["Mobile", "Desktop"]
+            },
+            "default": ["mobile"]
+        },
+        "categories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Lighthouse categories to run. Fewer categories make each audit a little faster; the price is the same.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["performance", "accessibility", "best-practices", "seo"],
+                "enumTitles": ["Performance", "Accessibility", "Best practices", "SEO"]
+            },
+            "default": ["performance", "accessibility", "best-practices", "seo"]
+        },
+        "topIssues": {
+            "title": "Top performance issues per page",
+            "type": "integer",
+            "description": "How many failed performance insights and diagnostics to list, biggest estimated savings first. 0 turns the list off.",
+            "minimum": 0,
+            "maximum": 20,
+            "default": 5
+        },
+        "saveHtmlReport": {
+            "title": "Save the full HTML report",
+            "type": "boolean",
+            "description": "Save Lighthouse's own HTML report for every page and add its link (reportUrl) to the row. Open it in a browser to see every audit with details.",
+            "default": true
+        },
+        "saveJsonReport": {
+            "title": "Save the full JSON report",
+            "type": "boolean",
+            "description": "Also save the complete Lighthouse JSON result (all audits, about 0.2 to 1 MB per page) and add its link (jsonReportUrl).",
+            "default": false
+        },
+        "googleApiKey": {
+            "title": "Google API key for real-user data (optional)",
+            "type": "string",
+            "description": "Your own Google Cloud API key with the \"Chrome UX Report API\" enabled (free). Adds real Chrome users' Core Web Vitals for the last 28 days (LCP, INP, CLS at the 75th percentile, and whether the page passes) as fieldData. Falls back to the whole site when the page has too few visitors.",
+            "editor": "textfield",
+            "isSecret": true,
+            "sectionCaption": "Field data and advanced options"
+        },
+        "throttling": {
+            "title": "Throttling",
+            "type": "string",
+            "description": "\"simulate\" is what PageSpeed Insights and Lighthouse use by default (results comparable with PageSpeed). \"none\" measures the page as loaded from Apify's data center, without a slow network or CPU.",
+            "editor": "select",
+            "enum": ["simulate", "none"],
+            "enumTitles": ["Simulated slow network and CPU (like PageSpeed Insights)", "None (raw load from the data center)"],
+            "default": "simulate"
+        },
+        "timeoutSecs": {
+            "title": "Page load timeout (seconds)",
+            "type": "integer",
+            "description": "How long Lighthouse waits for a page to load. Pages that do not finish are listed in the FAILED record and not charged.",
+            "minimum": 30,
+            "maximum": 180,
+            "default": 90,
+            "unit": "seconds"
+        },
+        "maxConcurrency": {
+            "title": "Audits at the same time",
+            "type": "integer",
+            "description": "Leave empty for one audit per 4 GB of memory (one CPU core). Running more at once on the same CPU makes Total Blocking Time and the performance score worse than reality.",
+            "minimum": 1,
+            "maximum": 4
+        }
+    },
+    "required": ["urls"]
+}
