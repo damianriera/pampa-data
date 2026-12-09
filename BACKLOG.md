@@ -123,6 +123,60 @@ Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) fro
   example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
 - Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
 
+_Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order._
+
+### 33. Domain Authority Checker (Common Crawl web graph, open data)
+- What: for a list of domains, an open "domain authority" score from 0 to 100 plus the raw numbers behind it, from the
+  Common Crawl domain-level web graph (145.6 million domains, 1.7 billion links, a new release every quarter):
+  harmonic centrality rank and value, PageRank rank and value, number of referring domains (in-degree, computed from the
+  edges file), number of hosts, and the Tranco rank from our Website Popularity Rank code. One row per domain; unknown
+  domains get score 0 and are not charged. Positioned as the free-data alternative to Moz DA and Ahrefs DR, which the
+  leaders get by scraping those tools. Cross-sells with Website Popularity Rank and SEO On-Page Audit.
+- How: a quarterly GitHub Actions job downloads `domain-ranks.txt.gz` (2.5 GiB) and `domain-edges.txt.gz` (6.6 GiB),
+  counts in-links per domain, and uploads a sharded lookup (top 20 to 30 million domains, about 1 GB) to the owner's
+  Apify key-value store. The Actor only reads the shards it needs, so each run is a few HTTP reads.
+- Scores: demand 4, competition 4, access 4, legal 4, cost 5.
+- Main competitor: omkar-cloud/moz-domain-authority-checker, 284 users, no reviews, $0.001 per domain (5,000 free per
+  month). datascraperes/bulk-domain-rating-checker has 242 users, no reviews, $0.0005 per domain (Ahrefs DR), not
+  updated since 2026-10-03; radeance/moz-scraper 68 users ($0.01 + $0.005 start); pro100chok/semrush-scraper 1,053 users
+  but 3.0 rating at $0.015.
+- Access: data.commoncrawl.org answered 200 to plain requests, including byte ranges of the ranks file (columns
+  `harmonicc_pos, harmonicc_val, pr_pos, pr_val, host_rev, n_hosts`). The Common Crawl terms allow commercial use; the
+  data is about domains, not people.
+- Suggested price: $0.0005 per domain. Expected users: 20 to 40 per month.
+
+### 34. Shopify Store Analyzer (store level, from a list of domains)
+- What: for a list of store URLs or domains, check whether each one runs Shopify and return store-level data from the
+  store's public `meta.json`, `products.json` and home page: store name, description, city, region and country,
+  currency, ships-to countries, myshopify domain, product count, vendors and product types, price range and median,
+  products added in the last 30 days (a store activity signal), newest and oldest product dates, theme name, detected
+  apps (reusing our Tech Stack Detector rules) and social links. No people's names, emails or phone numbers. Different
+  from idea 2, which exports every product: this gives one row per store for competitor research and lead lists.
+- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
+- Main competitor: apivault_labs/shopify-store-analyzer, 58 users, 5.0 (2 reviews), $0.013 per store. Store lead
+  lists are bigger: pnda/shopify-woocommerce-stores 209 users ($0.005 + $0.005 start), clearpath/shopify-store-leads
+  202 users, 4.39 ($0.006), insanedev/shopify-store-list 160 users ($0.0055 per lead); all three sell emails and phones,
+  which we leave out.
+- Access: `allbirds.com/meta.json` and `colourpop.com/meta.json` returned 200 with name, country, currency and
+  ships-to list; `products.json` returned 200; robots.txt on Shopify stores allows these paths (it only blocks cart,
+  checkout, account and admin). Some stores turn `meta.json` off (gymshark.com gave 404); we then fall back to the home
+  page and `products.json`.
+- Suggested price: $0.002 per store, non-Shopify sites reported but not charged. Expected users: 10 to 20 per month.
+
+### 35. App Store Top Charts Tracker
+- What: Apple App Store top charts by country, category and chart type (top free, top paid, top grossing; iPhone and
+  iPad), up to 200 ranks, with rank, app ID, name, developer, category, price, release date and icon, plus optional
+  rating and rating count from the iTunes lookup API we already use. Schedulable daily so users can chart rank moves;
+  the README shows how to diff two runs. A sibling of our Apple App Store Scraper and of idea 32 (keyword ranks).
+- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
+- Main competitor: charts are a side mode inside all-in-one Actors: wulfcare/app-store-scraper, 225 users, no reviews,
+  $0.0002 per chart row; automation-lab/apple-app-store-scraper 254 users, 5.0 (1 review), $0.00345 per app + $0.005
+  start; sourabhbgp/apple-app-store-scraper 54 users, $0.002 per row. No Actor is built only for charts.
+- Access: Apple's official feeds answered 200 to plain requests: `rss.marketingtools.apple.com/api/v2/us/apps/top-free`
+  and the older `itunes.apple.com/us/rss/topgrossingapplications/limit=.../genre=6014/json` (adds grossing, iPad and
+  category filters). These feeds are published by Apple for marketing use and carry no personal data.
+- Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
+
 ## Proposed
 
 _Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Ideas 38 and 39 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
@@ -180,7 +234,7 @@ store lead lists (need a web-scale crawl index and sell emails), URL unshortener
 - Suggested price: $0.002 per audio minute, $0.006 per SD video minute, $0.02 HD, $0.04 Full HD, $0.01 per GIF.
   Expected users: 5 to 10 per month.
 
-_Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Competitor numbers are 30-day users
+_Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Ideas 33 to 35 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-03 (about 90 keyword searches plus the top 5,000 Actors by popularity). Ranked by
 expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
 Also checked and dropped: Australian grocery prices (Woolworths and Coles leaders 211 and 206 users, but both answer
@@ -192,58 +246,6 @@ Senate and House stock trading disclosures (US law bans commercial use), Welcome
 (job board terms), DOCX/PPTX/XLSX to text (leaders under 25 users; better as a later option of our PDF Text Extractor),
 company name to domain (41 users; only source is an unofficial Clearbit endpoint), Ticketmaster, StubHub, SeatGeek,
 DexScreener and CoinMarketCap (leaders under 30 users)._
-
-### 33. Domain Authority Checker (Common Crawl web graph, open data)
-- What: for a list of domains, an open "domain authority" score from 0 to 100 plus the raw numbers behind it, from the
-  Common Crawl domain-level web graph (145.6 million domains, 1.7 billion links, a new release every quarter):
-  harmonic centrality rank and value, PageRank rank and value, number of referring domains (in-degree, computed from the
-  edges file), number of hosts, and the Tranco rank from our Website Popularity Rank code. One row per domain; unknown
-  domains get score 0 and are not charged. Positioned as the free-data alternative to Moz DA and Ahrefs DR, which the
-  leaders get by scraping those tools. Cross-sells with Website Popularity Rank and SEO On-Page Audit.
-- How: a quarterly GitHub Actions job downloads `domain-ranks.txt.gz` (2.5 GiB) and `domain-edges.txt.gz` (6.6 GiB),
-  counts in-links per domain, and uploads a sharded lookup (top 20 to 30 million domains, about 1 GB) to the owner's
-  Apify key-value store. The Actor only reads the shards it needs, so each run is a few HTTP reads.
-- Scores: demand 4, competition 4, access 4, legal 4, cost 5.
-- Main competitor: omkar-cloud/moz-domain-authority-checker, 284 users, no reviews, $0.001 per domain (5,000 free per
-  month). datascraperes/bulk-domain-rating-checker has 242 users, no reviews, $0.0005 per domain (Ahrefs DR), not
-  updated since 2026-10-03; radeance/moz-scraper 68 users ($0.01 + $0.005 start); pro100chok/semrush-scraper 1,053 users
-  but 3.0 rating at $0.015.
-- Access: data.commoncrawl.org answered 200 to plain requests, including byte ranges of the ranks file (columns
-  `harmonicc_pos, harmonicc_val, pr_pos, pr_val, host_rev, n_hosts`). The Common Crawl terms allow commercial use; the
-  data is about domains, not people.
-- Suggested price: $0.0005 per domain. Expected users: 20 to 40 per month.
-
-### 34. Shopify Store Analyzer (store level, from a list of domains)
-- What: for a list of store URLs or domains, check whether each one runs Shopify and return store-level data from the
-  store's public `meta.json`, `products.json` and home page: store name, description, city, region and country,
-  currency, ships-to countries, myshopify domain, product count, vendors and product types, price range and median,
-  products added in the last 30 days (a store activity signal), newest and oldest product dates, theme name, detected
-  apps (reusing our Tech Stack Detector rules) and social links. No people's names, emails or phone numbers. Different
-  from idea 2, which exports every product: this gives one row per store for competitor research and lead lists.
-- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
-- Main competitor: apivault_labs/shopify-store-analyzer, 58 users, 5.0 (2 reviews), $0.013 per store. Store lead
-  lists are bigger: pnda/shopify-woocommerce-stores 209 users ($0.005 + $0.005 start), clearpath/shopify-store-leads
-  202 users, 4.39 ($0.006), insanedev/shopify-store-list 160 users ($0.0055 per lead); all three sell emails and phones,
-  which we leave out.
-- Access: `allbirds.com/meta.json` and `colourpop.com/meta.json` returned 200 with name, country, currency and
-  ships-to list; `products.json` returned 200; robots.txt on Shopify stores allows these paths (it only blocks cart,
-  checkout, account and admin). Some stores turn `meta.json` off (gymshark.com gave 404); we then fall back to the home
-  page and `products.json`.
-- Suggested price: $0.002 per store, non-Shopify sites reported but not charged. Expected users: 10 to 20 per month.
-
-### 35. App Store Top Charts Tracker
-- What: Apple App Store top charts by country, category and chart type (top free, top paid, top grossing; iPhone and
-  iPad), up to 200 ranks, with rank, app ID, name, developer, category, price, release date and icon, plus optional
-  rating and rating count from the iTunes lookup API we already use. Schedulable daily so users can chart rank moves;
-  the README shows how to diff two runs. A sibling of our Apple App Store Scraper and of idea 32 (keyword ranks).
-- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
-- Main competitor: charts are a side mode inside all-in-one Actors: wulfcare/app-store-scraper, 225 users, no reviews,
-  $0.0002 per chart row; automation-lab/apple-app-store-scraper 254 users, 5.0 (1 review), $0.00345 per app + $0.005
-  start; sourabhbgp/apple-app-store-scraper 54 users, $0.002 per row. No Actor is built only for charts.
-- Access: Apple's official feeds answered 200 to plain requests: `rss.marketingtools.apple.com/api/v2/us/apps/top-free`
-  and the older `itunes.apple.com/us/rss/topgrossingapplications/limit=.../genre=6014/json` (adds grossing, iPad and
-  category filters). These feeds are published by Apple for marketing use and carry no personal data.
-- Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
 
 ### 36. Referring Domains Explorer (Common Crawl web graph)
 - What: for a domain, the list of other domains that link to it (from the same Common Crawl domain graph as idea 33),
