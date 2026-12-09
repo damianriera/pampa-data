@@ -6,7 +6,7 @@ The index holds about **350,000 open jobs** and is refreshed **every day** from 
 
 Use it to:
 
-- build a niche job board or a daily job alert ("remote data engineer jobs posted today"),
+- build a niche job board or a **job alert that only sends jobs you have not seen yet** ("new remote senior data engineer jobs paying $150k+"),
 - find companies that are hiring for a role you sell to (hiring signals for sales and recruiting agencies),
 - research salaries, remote policies and hiring trends across thousands of employers,
 - feed an AI agent, spreadsheet or Slack channel with fresh roles every morning.
@@ -23,6 +23,8 @@ Use it to:
 | `workplaceType`, `isRemote` | `remote`, `true` | `remote`, `hybrid` or `onsite` as the company marks it |
 | `employmentType` | `Full-time` | As the ATS writes it |
 | `salaryMin`, `salaryMax`, `salaryCurrency`, `salaryInterval`, `salaryText` | `150000`, `190000`, `USD`, `year` | Only when the company publishes a range |
+| `salaryYearlyMin`, `salaryYearlyMax` | `104000`, `124800` | The same range converted to a yearly amount (hourly, daily and monthly pay, full time), so you can sort and compare |
+| `seniority` | `senior` | Estimated from the title: `intern`, `junior`, `mid`, `senior`, `lead`, `manager` or `director` |
 | `postedAt`, `updatedAt` | `2026-12-06T14:03:11.000Z` | When the job was first published |
 | `url`, `applyUrl` | `https://jobs.ashbyhq.com/ramp/...` | Job page and application link on the company's own career site |
 | `jobId`, `requisitionId` | `8365363` | Stable ids for de-duplication between runs |
@@ -34,9 +36,9 @@ The columns are the same as in our [Company Jobs Scraper](https://apify.com/pamp
 ### How to use it
 
 1. Type one or more **job title keywords**, for example `data engineer` or `product designer`. A keyword matches the start of words, so `engineer` also finds `Engineering Manager`.
-2. Add filters if you want: words to exclude (`intern`, `senior`), **locations** (`London`, `Germany`, `Remote`), **workplace type** (remote, hybrid, onsite), **departments**, **only jobs with a published salary**, and **posted within the last N days**.
+2. Add filters if you want: words to exclude (`intern`, `senior`), **locations** (`London`, `Germany`, `Remote`), **workplace type** (remote, hybrid, onsite), **seniority** (junior to director), **departments**, **minimum yearly salary** and **currency**, **only jobs with a published salary**, and **posted within the last N days**.
 3. Run it. The newest jobs come first, up to **Maximum jobs**. Export to JSON, CSV or Excel, or call it from the API, Make, Zapier or n8n.
-4. For a daily alert, schedule it every morning with **Posted within the last 1 day** and send the results to Google Sheets, Slack or email.
+4. For a job alert, turn on **Only new jobs** and schedule the Actor (see below).
 
 Example input:
 
@@ -46,12 +48,25 @@ Example input:
     "excludeKeywords": ["intern"],
     "locations": ["Remote", "United States", "Canada"],
     "workplaceTypes": ["remote"],
+    "seniorityLevels": ["senior", "lead"],
+    "minYearlySalary": 150000,
+    "salaryCurrencies": ["USD"],
     "postedWithinDays": 7,
     "maxResults": 500
 }
 ```
 
 After the run, the `SUMMARY` record shows when the index was updated, how many jobs it holds, how many matched and how many were saved.
+
+### Job alerts: only new jobs, every day
+
+Turn on **Only new jobs** and the Actor remembers which jobs it already gave you for the same filters. The next run skips them, so a schedule delivers **only jobs you have not seen yet**, and you **pay only for those**. A daily alert for "senior data engineer, remote, $150k+" typically costs a few cents a day.
+
+1. Save your filters as a task and turn on **Only new jobs**. Optionally give it an **Alert name**, so you can change the filters later and keep the memory.
+2. Add a schedule (Apify Console → Schedules), for example every morning at 8:00.
+3. Connect the output to Slack, email, Google Sheets, Make, Zapier or n8n through an integration or webhook.
+
+The first run returns the current matches (up to **Maximum jobs**); later runs return only the new ones. The memory is a key-value store called `ats-jobs-search-alerts` in your own Apify account, and a job is forgotten 90 days after it was first sent. The `SUMMARY` record shows how many jobs the alert remembers.
 
 ### Pricing
 
@@ -77,7 +92,11 @@ Once a day our own scheduled run reads the public job board feed of every compan
 
 **Which companies are included?** Companies whose career page runs on Greenhouse, Lever, Ashby or Workable and that we found on the public web. Filter by **Only these companies** to search a few of them, using the names you see in results or their career page links.
 
-**How do I get only new jobs every day?** Schedule the Actor daily with **Posted within the last 1 day**. Use `jobId` with `ats` to skip jobs you already have.
+**How do I get only new jobs every day?** Turn on **Only new jobs** and schedule the Actor. Jobs from earlier runs with the same filters are skipped and not charged. See **Job alerts** above.
+
+**How is seniority worked out?** From the job title: "Intern" and "Werkstudent" are `intern`, "Junior", "New Grad" and "Engineer I" are `junior`, "Senior", "Sr." and "III" are `senior`, "Staff", "Principal" and "Lead" are `lead`, people managers are `manager` ("Product Manager" and "Account Manager" are roles, so they stay `mid`), and "Director", "Head of", "VP" and C-level are `director`. Everything else is `mid`.
+
+**How does the minimum salary filter work?** Each published range is converted to a yearly amount (hourly × 2,080, daily × 260, monthly × 12). A job passes when the top of its range reaches your minimum. Jobs without a published salary are left out when the filter is on. Combine it with **Salary currencies**, since amounts are not converted between currencies.
 
 **Can I use it for sales leads?** Yes, as hiring signals: a company opening several data engineering roles is likely buying data tools. The Actor returns company and job data only, never people's names or emails.
 

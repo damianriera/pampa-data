@@ -1,3 +1,5 @@
+import { seniorityOf, yearlySalary } from './enrich.js';
+
 const DAY = 86400000;
 
 const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
@@ -18,6 +20,9 @@ export function buildMatcher(f, now = Date.now()) {
     const ats = new Set(f.atsSources);
     const wp = new Set(f.workplaceTypes);
     const minTime = f.postedWithinDays ? now - f.postedWithinDays * DAY : null;
+    const levels = new Set(f.seniorityLevels ?? []);
+    const currencies = new Set(f.salaryCurrencies ?? []);
+    const minYearly = f.minYearlySalary ?? null;
     return (j) => {
         if (ats.size && !ats.has(j.ats)) return false;
         if (companies.size && !companies.has(String(j.boardSlug).toLowerCase()) && !companies.has(String(j.company ?? '').toLowerCase())) return false;
@@ -36,6 +41,13 @@ export function buildMatcher(f, now = Date.now()) {
             if (!dep.some((d) => text.includes(d))) return false;
         }
         if (f.salaryOnly && j.salaryMin == null && !j.salaryText) return false;
+        if (currencies.size && !currencies.has(String(j.salaryCurrency ?? '').toUpperCase())) return false;
+        if (minYearly !== null) {
+            const y = yearlySalary(j);
+            const top = y.max ?? y.min;
+            if (top === null || top < minYearly) return false;
+        }
+        if (levels.size && !levels.has(seniorityOf(j.title))) return false;
         if (minTime !== null) {
             const t = Date.parse(j.postedAt ?? '');
             if (!(t >= minTime)) return false;
@@ -78,6 +90,9 @@ const FIELDS = ['company', 'ats', 'boardSlug', 'jobId', 'title', 'department', '
     'workplaceType', 'isRemote', 'employmentType', 'salaryMin', 'salaryMax', 'salaryCurrency', 'salaryInterval', 'salaryText',
     'postedAt', 'updatedAt', 'url', 'applyUrl', 'requisitionId'];
 
+/** Stable id of a job across runs and index refreshes. */
+export const jobKey = (j) => `${j.ats}:${String(j.boardSlug).toLowerCase()}:${j.jobId}`;
+
 /** Index rows are compacted; results always have every field, in the same order. */
 export function expandJob(row, indexedAt) {
     const out = {};
@@ -85,6 +100,10 @@ export function expandJob(row, indexedAt) {
     out.locations = row.locations ?? (row.location ? [row.location] : []);
     out.isRemote = row.isRemote === true;
     out.applyUrl = row.applyUrl ?? row.url ?? null;
+    const yearly = yearlySalary(out);
+    out.salaryYearlyMin = yearly.min;
+    out.salaryYearlyMax = yearly.max;
+    out.seniority = seniorityOf(out.title);
     out.indexedAt = row.seenAt ?? indexedAt;
     return out;
 }
