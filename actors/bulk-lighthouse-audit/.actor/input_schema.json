@@ -8,7 +8,30 @@
             "type": "array",
             "description": "Web pages to audit, one per line. \"example.com\" works too (https:// is added). Up to 2,000 URLs per run.",
             "editor": "stringList",
-            "prefill": ["https://example.com", "https://www.wikipedia.org"]
+            "prefill": [
+                "https://example.com",
+                "https://www.wikipedia.org"
+            ]
+        },
+        "sitemaps": {
+            "title": "Whole websites (from their sitemap)",
+            "type": "array",
+            "description": "Optional. A domain (<code>example.com</code>) or a sitemap URL per line. The Actor reads the sitemaps listed in robots.txt (or /sitemap.xml), including sitemap indexes and .gz files, and audits up to <b>Pages per website</b> pages of each site.",
+            "editor": "stringList"
+        },
+        "maxPagesPerSite": {
+            "title": "Pages per website",
+            "type": "integer",
+            "description": "How many pages to take from each website's sitemap, in sitemap order. Every page is one audit per device.",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 20
+        },
+        "sitemapUrlFilter": {
+            "title": "Only sitemap pages matching",
+            "type": "string",
+            "description": "Optional regular expression on the page URL, for example <code>/blog/</code> or <code>/(product|category)/</code>.",
+            "editor": "textfield"
         },
         "devices": {
             "title": "Devices",
@@ -17,10 +40,18 @@
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["mobile", "desktop"],
-                "enumTitles": ["Mobile", "Desktop"]
+                "enum": [
+                    "mobile",
+                    "desktop"
+                ],
+                "enumTitles": [
+                    "Mobile",
+                    "Desktop"
+                ]
             },
-            "default": ["mobile"]
+            "default": [
+                "mobile"
+            ]
         },
         "categories": {
             "title": "Categories",
@@ -29,10 +60,25 @@
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["performance", "accessibility", "best-practices", "seo"],
-                "enumTitles": ["Performance", "Accessibility", "Best practices", "SEO"]
+                "enum": [
+                    "performance",
+                    "accessibility",
+                    "best-practices",
+                    "seo"
+                ],
+                "enumTitles": [
+                    "Performance",
+                    "Accessibility",
+                    "Best practices",
+                    "SEO"
+                ]
             },
-            "default": ["performance", "accessibility", "best-practices", "seo"]
+            "default": [
+                "performance",
+                "accessibility",
+                "best-practices",
+                "seo"
+            ]
         },
         "topIssues": {
             "title": "Top performance issues per page",
@@ -67,8 +113,14 @@
             "type": "string",
             "description": "\"simulate\" is what PageSpeed Insights and Lighthouse use by default (results comparable with PageSpeed). \"none\" measures the page as loaded from Apify's data center, without a slow network or CPU.",
             "editor": "select",
-            "enum": ["simulate", "none"],
-            "enumTitles": ["Simulated slow network and CPU (like PageSpeed Insights)", "None (raw load from the data center)"],
+            "enum": [
+                "simulate",
+                "none"
+            ],
+            "enumTitles": [
+                "Simulated slow network and CPU (like PageSpeed Insights)",
+                "None (raw load from the data center)"
+            ],
             "default": "simulate"
         },
         "timeoutSecs": {
@@ -86,7 +138,33 @@
             "description": "Leave empty for one audit per 4 GB of memory (one CPU core). Running more at once on the same CPU makes Total Blocking Time and the performance score worse than reality.",
             "minimum": 1,
             "maximum": 4
+        },
+        "budgets": {
+            "title": "Performance budgets",
+            "type": "object",
+            "sectionCaption": "Budgets and monitoring",
+            "description": "Optional pass/fail limits. Scores are minimums and metrics are maximums, e.g. <code>{\"performanceScore\": 80, \"largestContentfulPaintMs\": 2500, \"cumulativeLayoutShift\": 0.1}</code>. Short names work too: performance, accessibility, seo, lcp, cls, tbt, fcp, ttfb, pageWeightKb, requests. Each row gets <code>budgetPassed</code> and <code>budgetFailures</code>.",
+            "editor": "json",
+            "prefill": {
+                "performanceScore": 80,
+                "largestContentfulPaintMs": 2500,
+                "cumulativeLayoutShift": 0.1
+            }
+        },
+        "compareWithPreviousRun": {
+            "title": "Compare with the previous run",
+            "type": "boolean",
+            "description": "Remember each page's last audit (key-value store <code>bulk-lighthouse-audit-history</code> in your account) and add <code>changes</code> and <code>regressed</code> to every row. Turn it on for scheduled monitoring.",
+            "default": false
+        },
+        "regressionThreshold": {
+            "title": "Regression threshold (points)",
+            "type": "integer",
+            "description": "A page counts as regressed when its performance score drops by at least this many points, or LCP or CLS goes from good to not good.",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10
         }
     },
-    "required": ["urls"]
+    "required": []
 }
