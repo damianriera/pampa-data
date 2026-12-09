@@ -81,6 +81,7 @@ Apple allows about 20 API calls per minute and the Actor keeps to that. One call
 
 ### Related Actors
 
+- [Google Play Scraper](https://apify.com/pampa-data/google-play-scraper): the same data for Android apps on Google Play, with matching field names.
 - [Keyword Suggestions Scraper](https://apify.com/pampa-data/keyword-suggestions-scraper): find more keywords to search, from Google, YouTube and Bing autocomplete.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): search interest for an app or category over time.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): popularity rank of the developers' websites.

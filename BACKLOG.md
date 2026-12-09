@@ -23,23 +23,8 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
 Idea 23 (Website Contact and Social Links Finder) was built on 2026-12-03 and idea 24 (Bulk Lighthouse and Core Web Vitals Audit) on 2026-12-04; see **Built**._
 
 _Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
-Idea 28 (ATS Jobs Search) was built on 2026-12-07 and idea 29 (Website to Markdown Crawler) on 2026-12-08; see **Built**. Idea 29 covers idea 22 (Article Text Extractor)._
+Idea 28 (ATS Jobs Search) was built on 2026-12-07, idea 29 (Website to Markdown Crawler) on 2026-12-08 and idea 30 (Google Play Apps Scraper) on 2026-12-09; see **Built**. Idea 29 covers idea 22 (Article Text Extractor)._
 
-### 30. Google Play Apps Scraper (app details, no reviews)
-- What: Android app details by app ID or Play URL, by developer page, or from category/top-chart pages: name,
-  developer, category, rating, rating count, installs bucket, price and in-app purchases, content rating, last updated,
-  version, Android version, size when shown, release date, ads flag, short description, screenshots and icon URLs,
-  developer website. The Android twin of our Apple App Store Scraper, with the same output schema where possible so
-  the two can be merged. No reviews (reviewer names are personal data).
-- Scores: demand 4, competition 3, access 4, legal 4, cost 5.
-- Main competitor: automation-lab/google-play-scraper, 305 users, 5.0 (3 reviews), $0.0007 per app + $0.001 start.
-  solidcode/google-play-apps-scraper has 187 users, no reviews, $0.0006 + $0.01 start; curious_coder/google-play-scraper
-  128 users, 4.65 (12 reviews), $0.0003, last updated 2026-07-27; epctex 57 users, 5.0 (11 reviews), $0.001 per app.
-- Access: a details page returned 200 to a plain request with `ratingValue`, `ratingCount` and the installs bucket in
-  the HTML. robots.txt disallows `/store/search`, `/store/apps/datasafety` and `/store/xhr`, so we never use search,
-  only details, developer and category pages. Google's terms ban automated access that ignores robots.txt; we follow
-  it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
-- Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
 
 _Approved by Damián on 2026-12-09 (ideas 38 and 39 from the 2026-12-07 Scout), built after 28 to 30 in this order.
 Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) from Damián before it can run live._
@@ -465,6 +450,7 @@ monthly users. Scores as above (5 is best)._
 | Bulk Lighthouse Audit (Core Web Vitals and PageSpeed) | `actors/bulk-lighthouse-audit` | 2026-12-04 | private until published |
 | ATS Jobs Search (Greenhouse, Lever, Ashby, Workable index, idea 28) | `actors/ats-jobs-search` | 2026-12-07 | https://apify.com/pampa-data/ats-jobs-search |
 | Website to Markdown Crawler for LLM, RAG and llms.txt (idea 29) | `actors/website-markdown-crawler` | 2026-12-08 | https://apify.com/pampa-data/website-markdown-crawler (private until published) |
+| Google Play Apps Scraper (details, developer and category pages) | `actors/google-play-scraper` | 2026-12-09 | https://apify.com/pampa-data/google-play-scraper (private until published) |
 
 ## Rejected
 

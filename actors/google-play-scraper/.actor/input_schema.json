@@ -1,0 +1,61 @@
+{
+    "title": "Google Play Apps Scraper",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "apps": {
+            "title": "Apps (links or package names)",
+            "type": "array",
+            "description": "Apps to look up, one per line: a Google Play link (https://play.google.com/store/apps/details?id=com.spotify.music) or a package name (com.spotify.music). Up to 10,000 per run.",
+            "editor": "stringList",
+            "prefill": ["https://play.google.com/store/apps/details?id=com.spotify.music", "com.duolingo"]
+        },
+        "developers": {
+            "title": "Developers (links, ids or names)",
+            "type": "array",
+            "description": "Get the apps shown on a developer's page: paste the developer link (https://play.google.com/store/apps/developer?id=Spotify+AB or https://play.google.com/store/apps/dev?id=5700313618786177705), the numeric id, or the developer name exactly as on Google Play.",
+            "editor": "stringList"
+        },
+        "categories": {
+            "title": "Categories",
+            "type": "array",
+            "description": "Get the apps shown on Google Play category pages: a category code like PRODUCTIVITY, FINANCE, HEALTH_AND_FITNESS or GAME_PUZZLE, or a category link (https://play.google.com/store/apps/category/GAME_PUZZLE). A category page shows about 40 to 60 apps.",
+            "editor": "stringList"
+        },
+        "countries": {
+            "title": "Countries",
+            "type": "array",
+            "description": "Two-letter country codes, for example us, gb, ar, de or in. Every app, developer and category is fetched in each country, with local prices and availability. Up to 20.",
+            "editor": "stringList",
+            "prefill": ["us"],
+            "default": ["us"]
+        },
+        "language": {
+            "title": "Language",
+            "type": "string",
+            "description": "Language of names, descriptions and labels, like en, es, pt-BR or ja.",
+            "editor": "textfield",
+            "default": "en"
+        },
+        "maxAppsPerList": {
+            "title": "Max apps per developer or category",
+            "type": "integer",
+            "description": "How many apps to take from each developer or category page, in page order (1 to 200).",
+            "default": 50,
+            "minimum": 1,
+            "maximum": 200
+        },
+        "includeDescription": {
+            "title": "Include description and release notes",
+            "type": "boolean",
+            "description": "The full app description and \"What's new\" text. Turn off for smaller results.",
+            "default": true
+        },
+        "includeScreenshots": {
+            "title": "Include screenshot URLs",
+            "type": "boolean",
+            "description": "Screenshot image links.",
+            "default": true
+        }
+    }
+}
