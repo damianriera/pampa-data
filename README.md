@@ -17,6 +17,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | Favicon and Logo Extractor | [`actors/favicon-logo-extractor`](actors/favicon-logo-extractor) | Favicon, high-resolution icon, company logo (JSON-LD, header or inline SVG), og:image and brand colors of up to 5,000 websites, with real image sizes and optional download. |
 | Website Screenshot Generator | [`actors/website-screenshot-generator`](actors/website-screenshot-generator) | Bulk screenshots of URLs on desktop, tablet and phone, viewport or full page, PNG/JPEG/WebP/PDF, cookie banners hidden. |
 | Image OCR Text Extractor | [`actors/image-ocr-text-extractor`](actors/image-ocr-text-extractor) | Text from images by URL with Tesseract OCR in 26 languages: full text, lines and words with confidence and bounding boxes; images without text not charged. |
+| Bulk File Downloader | [`actors/bulk-file-downloader`](actors/bulk-file-downloader) | Download files from a list of URLs or another run's dataset to the key-value store or one ZIP, with real file type, SHA-256, name templates and type and size filters. |
 
 ## Working on an Actor
 

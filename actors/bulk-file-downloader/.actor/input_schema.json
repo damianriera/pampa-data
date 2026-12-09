@@ -1,0 +1,123 @@
+{
+    "title": "Bulk File Downloader",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "File URLs",
+            "type": "array",
+            "description": "Direct links to files: PDFs, images, Word/Excel files, CSV, JSON, audio, video, ZIP and more. Redirects are followed. Up to 10,000 per run. Leave empty if you read the links from a dataset below.",
+            "editor": "stringList",
+            "prefill": ["https://arxiv.org/pdf/1706.03762", "https://upload.wikimedia.org/wikipedia/commons/4/47/PNG_transparency_demonstration_1.png", "https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf"]
+        },
+        "datasetId": {
+            "title": "Or read the URLs from a dataset",
+            "type": "string",
+            "description": "Pick a dataset from one of your runs (for example the results of the Favicon and Logo Extractor, App Store Scraper or RSS Feed Reader) to download the files its rows link to. The Actor gets read access to this dataset only.",
+            "resourceType": "dataset",
+            "resourcePermissions": ["READ"],
+            "sectionCaption": "Links from a dataset"
+        },
+        "urlField": {
+            "title": "URL field",
+            "type": "string",
+            "description": "The dataset field that holds the file links, as shown in the dataset's JSON view. Use dots for nested fields (\"enclosure.url\") and commas for several fields (\"logoUrl, icons\"). Lists of links, objects with a \"url\" and inline data: images are read too.",
+            "editor": "textfield"
+        },
+        "nameField": {
+            "title": "Name field",
+            "type": "string",
+            "description": "Optional dataset field used as {field} in the file name template, for example \"domain\" or \"name\".",
+            "editor": "textfield"
+        },
+        "maxItems": {
+            "title": "Maximum links from the dataset",
+            "type": "integer",
+            "description": "Stop reading the dataset after this many links.",
+            "default": 10000,
+            "minimum": 1,
+            "maximum": 10000
+        },
+        "saveAs": {
+            "title": "Save as",
+            "type": "string",
+            "description": "Separate files: each file gets its own download link in the key-value store. One ZIP: all files in one ZIP archive (one link, keeps folders from the name template). Both: separate files and a ZIP.",
+            "editor": "select",
+            "enum": ["files", "zip", "both"],
+            "enumTitles": ["Separate files", "One ZIP file", "Both"],
+            "default": "files",
+            "sectionCaption": "Output"
+        },
+        "zipName": {
+            "title": "ZIP file name",
+            "type": "string",
+            "description": "Name of the ZIP record when you save as ZIP.",
+            "editor": "textfield",
+            "default": "files.zip"
+        },
+        "fileNameTemplate": {
+            "title": "File name template",
+            "type": "string",
+            "description": "How files are named. Placeholders: {name} (original file name), {ext} (real file type, read from the file's bytes), {index} (position in the list, zero-padded), {host} (website), {hash} (first 12 characters of the SHA-256), {field} (the dataset's name field). A \"/\" makes folders inside the ZIP (\"{host}/{name}.{ext}\"); separate files use \"_\" instead. Repeated names get -2, -3.",
+            "editor": "textfield",
+            "default": "{name}.{ext}"
+        },
+        "keyPrefix": {
+            "title": "File name prefix",
+            "type": "string",
+            "description": "Added before each key in the key-value store, for example \"invoices-2026-\".",
+            "editor": "textfield"
+        },
+        "keyValueStoreName": {
+            "title": "Save to a named key-value store",
+            "type": "string",
+            "description": "Save the files to this named store (created if needed) so they are kept after the run's data retention ends. Leave empty to use the run's own store.",
+            "editor": "textfield"
+        },
+        "fileTypes": {
+            "title": "File types to keep",
+            "type": "array",
+            "description": "Only download these types; others are skipped after the first bytes and not charged. Use extensions (pdf, jpg, docx), MIME types (image/*, application/pdf) or groups: images, videos, audio, documents, archives, data, fonts. The type is read from the file's bytes, not trusted from the URL. Empty: keep everything.",
+            "editor": "stringList",
+            "sectionCaption": "Filters and limits"
+        },
+        "skipHtml": {
+            "title": "Skip web pages",
+            "type": "boolean",
+            "description": "Links that return an HTML page (a login page, a 'file not found' page, a website) are skipped and not charged. Turn off to save HTML pages too.",
+            "default": true
+        },
+        "maxFileSizeMb": {
+            "title": "Maximum file size (MB)",
+            "type": "integer",
+            "description": "Bigger files are skipped and not charged. Files over 10 MB cost a little more (see Pricing).",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 2000
+        },
+        "maxTotalSizeMb": {
+            "title": "Maximum total size (MB)",
+            "type": "integer",
+            "description": "Stop downloading once the run has saved about this much data.",
+            "default": 5000,
+            "minimum": 1,
+            "maximum": 100000
+        },
+        "maxConcurrency": {
+            "title": "Parallel downloads",
+            "type": "integer",
+            "description": "Files downloaded at the same time (at most 3 per website).",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+        },
+        "timeoutSecs": {
+            "title": "Timeout per file (seconds)",
+            "type": "integer",
+            "description": "A download that takes longer is stopped and not charged. Failed downloads (network errors, HTTP 429 and 5xx) are retried twice.",
+            "default": 300,
+            "minimum": 10,
+            "maximum": 3600
+        }
+    }
+}

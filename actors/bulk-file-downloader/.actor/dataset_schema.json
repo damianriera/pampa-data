@@ -1,0 +1,25 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["downloadUrl", "url", "key", "zipPath", "extension", "contentType", "sizeMb", "sha256"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "downloadUrl": { "label": "Download", "format": "link" },
+                    "url": { "label": "Source URL", "format": "link" },
+                    "key": { "label": "Saved as", "format": "text" },
+                    "zipPath": { "label": "Path in ZIP", "format": "text" },
+                    "extension": { "label": "Type", "format": "text" },
+                    "contentType": { "label": "Content-Type", "format": "text" },
+                    "sizeMb": { "label": "Size (MB)", "format": "number" },
+                    "sha256": { "label": "SHA-256", "format": "text" }
+                }
+            }
+        }
+    }
+}

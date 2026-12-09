@@ -16,19 +16,8 @@ _Approved by Damián on 2026-11-22 (ideas 13 to 15 from the 2026-11-19 Scout), b
 Idea 13 (PDF Text and Metadata Extractor) was built on 2026-11-25, idea 14 (Image Converter and Resizer) on 2026-11-26 and idea 15 (Website Favicon and Logo Extractor) on 2026-11-27; see **Built**._
 
 _Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order.
-Idea 18 (Website Screenshot Generator) was built on 2026-11-30 and idea 19 (Image OCR Text Extractor) on 2026-12-01; see **Built**._
-
-### 20. Bulk File Downloader
-- What: download a list of file URLs (or URLs found in another Actor's dataset field) into the key-value store or a
-  single ZIP, with file name templates, type and size filters, retries, and a dataset row per file (URL, final URL,
-  status, content type, bytes, public link, SHA-256). Useful after our App Store, Favicon/Logo and PDF Actors.
-- Scores: demand 4, competition 4, access 5, legal 4, cost 4.
-- Main competitor: rationalistic_candle_ucn/bulk-file-downloader, 123 users, no reviews, $0.002 per file + $0.001 per
-  10 MB, last updated 2026-09-10. chris_elder/bulk-file-downloader has 74 users ($0.002 + $0.0005 start);
-  automa-flow/parallel-bulk-file-downloader 56 users ($0.002 per file + $0.002 per 10 MB stored).
-- Access: plain downloads of the user's URLs (a 2.2 MB arXiv PDF returned 200). Legal note: the user is responsible
-  for the files; we skip HTML pages and cap the file size and count per run.
-- Suggested price: $0.001 per file + $0.0005 per 10 MB. Expected users: 15 to 25 per month.
+Idea 18 (Website Screenshot Generator) was built on 2026-11-30, idea 19 (Image OCR Text Extractor) on 2026-12-01 and idea 20
+(Bulk File Downloader) on 2026-12-02; see **Built**._
 
 _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order._
 
@@ -535,6 +524,7 @@ monthly users. Scores as above (5 is best)._
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor |
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
 | Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
+| Bulk File Downloader (URLs or dataset links to files or ZIP) | `actors/bulk-file-downloader` | 2026-12-02 | https://apify.com/pampa-data/bulk-file-downloader |
 
 ## Rejected
 
