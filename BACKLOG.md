@@ -118,20 +118,7 @@ If 29 is built, idea 22 (Article Text Extractor) is covered by it._
   it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
 - Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
 
-## Proposed
-
-_Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Competitor numbers are 30-day users
-from the Apify Store API on 2026-12-03 (about 90 keyword searches plus the top 5,000 Actors by popularity). Ranked by
-expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
-Also checked and dropped: Australian grocery prices (Woolworths and Coles leaders 211 and 206 users, but both answer
-plain requests with 403 from Akamai and Incapsula; ALDI Australia's API answers, but its website terms forbid access
-"through any automated means"), Allabolag.se Swedish company data (273 users, CloudFront 403), trade show exhibitor
-lists (Map Your Show robots.txt disallows its `ajax` and `exhibitor-list` paths), audio and podcast transcription and
-text to speech (300+ users, but local Whisper, Kokoro or Piper cost 30 to 65% of the leaders' prices in CPU time),
-Senate and House stock trading disclosures (US law bans commercial use), Welcome to the Jungle and other job boards
-(job board terms), DOCX/PPTX/XLSX to text (leaders under 25 users; better as a later option of our PDF Text Extractor),
-company name to domain (41 users; only source is an unofficial Clearbit endpoint), Ticketmaster, StubHub, SeatGeek,
-DexScreener and CoinMarketCap (leaders under 30 users)._
+_Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 28 to 30 in this order._
 
 ### 33. Domain Authority Checker (Common Crawl web graph, open data)
 - What: for a list of domains, an open "domain authority" score from 0 to 100 plus the raw numbers behind it, from the
@@ -184,6 +171,21 @@ DexScreener and CoinMarketCap (leaders under 30 users)._
   and the older `itunes.apple.com/us/rss/topgrossingapplications/limit=.../genre=6014/json` (adds grossing, iPad and
   category filters). These feeds are published by Apple for marketing use and carry no personal data.
 - Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
+
+## Proposed
+
+_Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Ideas 33 to 35 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-03 (about 90 keyword searches plus the top 5,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Also checked and dropped: Australian grocery prices (Woolworths and Coles leaders 211 and 206 users, but both answer
+plain requests with 403 from Akamai and Incapsula; ALDI Australia's API answers, but its website terms forbid access
+"through any automated means"), Allabolag.se Swedish company data (273 users, CloudFront 403), trade show exhibitor
+lists (Map Your Show robots.txt disallows its `ajax` and `exhibitor-list` paths), audio and podcast transcription and
+text to speech (300+ users, but local Whisper, Kokoro or Piper cost 30 to 65% of the leaders' prices in CPU time),
+Senate and House stock trading disclosures (US law bans commercial use), Welcome to the Jungle and other job boards
+(job board terms), DOCX/PPTX/XLSX to text (leaders under 25 users; better as a later option of our PDF Text Extractor),
+company name to domain (41 users; only source is an unofficial Clearbit endpoint), Ticketmaster, StubHub, SeatGeek,
+DexScreener and CoinMarketCap (leaders under 30 users)._
 
 ### 36. Referring Domains Explorer (Common Crawl web graph)
 - What: for a domain, the list of other domains that link to it (from the same Common Crawl domain graph as idea 33),
