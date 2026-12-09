@@ -23,26 +23,7 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
 Idea 23 (Website Contact and Social Links Finder) was built on 2026-12-03 and idea 24 (Bulk Lighthouse and Core Web Vitals Audit) on 2026-12-04; see **Built**._
 
 _Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
-If 29 is built, idea 22 (Article Text Extractor) is covered by it._
-
-### 28. ATS Jobs Search (keyword search across company career sites)
-- What: one search box over thousands of company career sites on Greenhouse, Lever, Ashby, Workable, SmartRecruiters
-  and Recruitee: keyword, location, remote, department, posted since, company or domain, with one row per job (title,
-  company, location, remote flag, department, salary when published, posted date, apply URL, ATS). Built on our Company
-  Jobs Scraper code. A scheduled run on our account refreshes a shared index (named dataset/key-value store) twice a
-  day, so a user's search reads the index instead of crawling every board. Cross-sells with Company Jobs Scraper.
-- Scores: demand 5, competition 3, access 3, legal 4, cost 4.
-- Main competitor: fantastic-jobs/career-site-job-listing-api, 1,598 users, 4.11 (14 reviews), $0.012 per job +
-  $0.01 start, updated daily. jobo.world/ats-jobs-api has 269 users, 4.58 (3 reviews), $0.004 per job;
-  factpipe/ats-jobs-feed 191 users, no reviews, $0.007 per job + $0.01 per run; jtpalms/ats-jobs-index 94 users, $0.003.
-- Access: the board APIs are public and made for embedding (boards-api.greenhouse.io answered 200, as in our Company
-  Jobs Scraper). The hard part is the company list: the boards have no public sitemap (Greenhouse, Lever and Ashby
-  sitemaps answered 404), and the Common Crawl index gave 502s and timeouts today. The Builder seeds the list offline
-  (Common Crawl index, retried, plus companies users already pass to Company Jobs Scraper) and ships it with the Actor.
-  We do not use jobs.workable.com's search endpoint (an aggregator; same lesson as idea 3), only each company's own board.
-- Legal note: job posts are company data. No recruiter names or emails in the output.
-- Index cost: about 15,000 small JSON requests twice a day, roughly $1.5 per month on our account.
-- Suggested price: $0.0015 per job, no start fee (8x cheaper than the leader). Expected users: 30 to 60 per month.
+If 29 is built, idea 22 (Article Text Extractor) is covered by it. Idea 28 (ATS Jobs Search) was built on 2026-12-07; see **Built**._
 
 ### 29. Website to Markdown Crawler (LLM-ready)
 - What: crawl a website (same domain, depth and page limits, include/exclude URL patterns, sitemap mode reusing idea 7)
@@ -499,6 +480,7 @@ monthly users. Scores as above (5 is best)._
 | Bulk File Downloader (URLs or dataset links to files or ZIP) | `actors/bulk-file-downloader` | 2026-12-02 | https://apify.com/pampa-data/bulk-file-downloader |
 | Website Contact and Social Links Finder (company level) | `actors/contact-social-links-finder` | 2026-12-03 | https://apify.com/pampa-data/contact-social-links-finder (private until published) |
 | Bulk Lighthouse Audit (Core Web Vitals and PageSpeed) | `actors/bulk-lighthouse-audit` | 2026-12-04 | private until published |
+| ATS Jobs Search (Greenhouse, Lever, Ashby, Workable index, idea 28) | `actors/ats-jobs-search` | 2026-12-07 | https://apify.com/pampa-data/ats-jobs-search |
 
 ## Rejected
 
@@ -519,4 +501,5 @@ monthly users. Scores as above (5 is best)._
 | Domain Availability and WHOIS Checker (RDAP) | RDAP answers plain requests, but Verisign's RDAP terms (.com/.net, most of the demand) forbid using the data to "enable high volume, automated, electronic processes" except as reasonably necessary to register domains. A paid bulk checker is exactly that (2026-11-13). |
 | Y Combinator companies directory | ycombinator.com robots.txt disallows `/companies?*` (the filtered directory) and the leaders sell founder emails; leader memo23 has 68 users (2026-11-19). |
 | Remote Jobs Aggregator (Himalayas, Remotive, Remote OK, Arbeitnow, Jobicy) | The APIs answer plain requests, but the terms of the main sources forbid passing their jobs to third parties: Himalayas API terms (section 113c) ban giving jobs to "other job boards, aggregators"; Remotive's API notice bans submitting jobs to third-party sites and its robots.txt disallows `/api/*`; Jobicy's terms forbid reselling or redistributing its content without written consent. Remote OK (about 100 recent jobs) and Arbeitnow (mostly German onsite jobs, website terms say non-commercial) alone are too thin for a paid Actor (2026-11-17). |
+| SmartRecruiters and Recruitee sources (part of ATS Jobs Search) | api.smartrecruiters.com robots.txt disallows everything except LinkedInBot. Recruitee's careers API answers today, but its docs say a token becomes mandatory on 10 February 2027 and it then returns 401 without one. The Actor ships with Greenhouse, Lever, Ashby and Workable (2026-12-07). |
 | Substack Newsletter Posts Scraper | The `/api/v1/archive` endpoint answers plain requests and robots.txt allows it, but Substack's Terms of Use (Acceptable Use Policy) forbid using Substack in a way that "crawls, scrapes, or spiders any page, data, or portion of Substack (through use of manual or automated means)" and copying or storing "any significant portion of the content". A paid post scraper is exactly that. Publications' public RSS feeds stay usable through idea 9 (RSS and Atom Feed Reader) (2026-11-18). |

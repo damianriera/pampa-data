@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "ats-jobs-search",
+    "title": "ATS Jobs Search: Greenhouse, Lever, Ashby, Workable Jobs",
+    "description": "Search open jobs across thousands of company career sites on Greenhouse, Lever, Ashby and Workable in one run: filter by title keywords, location, remote, department, salary and posted date. Updated daily, newest first. $1.50 per 1,000 jobs.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}
