@@ -5,5 +5,5 @@
         "AUTOMATION"
     ],
     "seoTitle": "Bulk PageSpeed and Lighthouse audit: Core Web Vitals API",
-    "seoDescription": "Run Lighthouse on hundreds of URLs: performance, accessibility, SEO scores, LCP, CLS, TBT, top fixes and HTML reports. No API quota. $12 per 1,000 audits."
+    "seoDescription": "Bulk Lighthouse and PageSpeed audit for URL lists or whole sitemaps: Core Web Vitals, scores, budgets and regression alerts. No API quota. $12/1,000 audits."
 }

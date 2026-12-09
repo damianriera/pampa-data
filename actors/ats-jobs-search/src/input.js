@@ -1,3 +1,5 @@
+import { SENIORITY_LEVELS } from './enrich.js';
+
 export class InputError extends Error {}
 
 export const ATS = ['greenhouse', 'lever', 'ashby', 'workable'];
@@ -36,6 +38,18 @@ export function normalizeInput(raw) {
         postedWithinDays = Number(raw.postedWithinDays);
         if (!Number.isInteger(postedWithinDays) || postedWithinDays < 1 || postedWithinDays > 365) throw new InputError('postedWithinDays must be a whole number from 1 to 365');
     }
+    const seniorityLevels = list(raw.seniorityLevels, 'seniorityLevels').map((x) => x.toLowerCase());
+    const badLevel = seniorityLevels.find((x) => !SENIORITY_LEVELS.includes(x));
+    if (badLevel) throw new InputError(`seniorityLevels: unknown level "${badLevel}". Use ${SENIORITY_LEVELS.join(', ')}.`);
+    const salaryCurrencies = list(raw.salaryCurrencies, 'salaryCurrencies').map((x) => x.toUpperCase());
+    let minYearlySalary = null;
+    if (raw.minYearlySalary !== undefined && raw.minYearlySalary !== null && raw.minYearlySalary !== '' && raw.minYearlySalary !== 0) {
+        minYearlySalary = Number(raw.minYearlySalary);
+        if (!Number.isFinite(minYearlySalary) || minYearlySalary < 0) throw new InputError('minYearlySalary must be a positive number, e.g. 100000');
+    }
+    const alertName = String(raw.alertName ?? '').trim();
+    if (alertName && !/^[\w .-]{1,60}$/.test(alertName)) throw new InputError('alertName may only use letters, numbers, spaces, dots, dashes and underscores (60 characters at most)');
+
     const maxResults = raw.maxResults === undefined || raw.maxResults === null ? 1000 : Number(raw.maxResults);
     if (!Number.isInteger(maxResults) || maxResults < 1 || maxResults > 50000) throw new InputError('maxResults must be a whole number from 1 to 50000');
 
@@ -44,6 +58,11 @@ export function normalizeInput(raw) {
         excludeKeywords: excludeKeywords.map((k) => k.toLowerCase()),
         locations, departments, companies, atsSources, workplaceTypes,
         salaryOnly: raw.salaryOnly === true,
+        seniorityLevels,
+        salaryCurrencies,
+        minYearlySalary,
+        onlyNewJobs: raw.onlyNewJobs === true,
+        alertName,
         postedWithinDays,
         maxResults,
     };

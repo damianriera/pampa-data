@@ -8,7 +8,10 @@
             "type": "array",
             "description": "Keep jobs whose title has at least one of these words. A word matches the start of words in the title: engineer finds Engineer and Engineering. Not case-sensitive. Leave empty for any title.",
             "editor": "stringList",
-            "prefill": ["data engineer", "analytics engineer"]
+            "prefill": [
+                "data engineer",
+                "analytics engineer"
+            ]
         },
         "excludeKeywords": {
             "title": "Exclude title keywords",
@@ -29,8 +32,16 @@
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["remote", "hybrid", "onsite"],
-                "enumTitles": ["Remote", "Hybrid", "Onsite"]
+                "enum": [
+                    "remote",
+                    "hybrid",
+                    "onsite"
+                ],
+                "enumTitles": [
+                    "Remote",
+                    "Hybrid",
+                    "Onsite"
+                ]
             }
         },
         "postedWithinDays": {
@@ -60,8 +71,45 @@
             "editor": "select",
             "items": {
                 "type": "string",
-                "enum": ["greenhouse", "lever", "ashby", "workable"],
-                "enumTitles": ["Greenhouse", "Lever", "Ashby", "Workable"]
+                "enum": [
+                    "greenhouse",
+                    "lever",
+                    "ashby",
+                    "workable"
+                ],
+                "enumTitles": [
+                    "Greenhouse",
+                    "Lever",
+                    "Ashby",
+                    "Workable"
+                ]
+            }
+        },
+        "seniorityLevels": {
+            "title": "Seniority",
+            "type": "array",
+            "description": "Keep jobs at these levels, estimated from the title: intern, junior, mid, senior, lead (staff, principal), manager (people managers, not product or account managers) and director (head of, VP, C-level). Each job also gets a <code>seniority</code> field.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": [
+                    "intern",
+                    "junior",
+                    "mid",
+                    "senior",
+                    "lead",
+                    "manager",
+                    "director"
+                ],
+                "enumTitles": [
+                    "Intern",
+                    "Junior / entry level",
+                    "Mid level",
+                    "Senior",
+                    "Lead / staff / principal",
+                    "Manager",
+                    "Director / VP / C-level"
+                ]
             }
         },
         "salaryOnly": {
@@ -70,6 +118,18 @@
             "description": "Keep only jobs where the company publishes a pay range.",
             "default": false
         },
+        "minYearlySalary": {
+            "title": "Minimum yearly salary",
+            "type": "integer",
+            "description": "Keep jobs whose published range reaches at least this amount per year (hourly, daily and monthly pay are converted, full time). Jobs without a published salary are left out when this is set.",
+            "minimum": 0
+        },
+        "salaryCurrencies": {
+            "title": "Salary currencies",
+            "type": "array",
+            "description": "Keep jobs paid in these currencies, for example USD, EUR or GBP. Useful together with the minimum yearly salary.",
+            "editor": "stringList"
+        },
         "maxResults": {
             "title": "Maximum jobs",
             "type": "integer",
@@ -77,6 +137,19 @@
             "minimum": 1,
             "maximum": 50000,
             "default": 1000
+        },
+        "onlyNewJobs": {
+            "title": "Only new jobs (job alert mode)",
+            "type": "boolean",
+            "sectionCaption": "Job alerts",
+            "description": "Skip jobs that an earlier run with the same filters already returned, so a daily or hourly schedule only delivers (and charges) jobs you have not seen yet. The memory lives in the key-value store <code>ats-jobs-search-alerts</code> in your own account and forgets jobs after 90 days.",
+            "default": false
+        },
+        "alertName": {
+            "title": "Alert name",
+            "type": "string",
+            "description": "Optional. Give the alert a name to keep its memory when you change the filters, or to run several alerts with the same filters. Without a name, the memory is tied to the exact filters.",
+            "editor": "textfield"
         }
     }
 }

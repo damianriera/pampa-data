@@ -9,9 +9,11 @@
                     "company",
                     "title",
                     "department",
+                    "seniority",
                     "location",
                     "workplaceType",
                     "salaryText",
+                    "salaryYearlyMax",
                     "postedAt",
                     "url",
                     "ats"
@@ -55,6 +57,14 @@
                     "ats": {
                         "label": "Source",
                         "format": "text"
+                    },
+                    "seniority": {
+                        "label": "Seniority",
+                        "format": "text"
+                    },
+                    "salaryYearlyMax": {
+                        "label": "Max yearly salary",
+                        "format": "number"
                     }
                 }
             }

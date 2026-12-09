@@ -1,3 +1,5 @@
+import { normalizeBudgets } from './checks.js';
+
 export class InputError extends Error {}
 
 export const MAX_URLS = 2000;
@@ -47,7 +49,10 @@ function choices(raw, key, allowed, fallback) {
 
 export function normalizeInput(raw = {}) {
     const values = listOf(raw, ['urls', 'startUrls']);
-    if (values.length === 0) throw new InputError('Add at least one web page URL to "urls".');
+    const sitemapValues = listOf(raw, ['sitemaps']).filter((v) => typeof v === 'string' && v.trim());
+    if (values.length === 0 && sitemapValues.length === 0) {
+        throw new InputError('Add at least one web page URL to "urls", or a website or sitemap to "sitemaps".');
+    }
 
     const int = (name, d, min, max) => {
         const v = raw[name];
@@ -65,7 +70,28 @@ export function normalizeInput(raw = {}) {
         if (!url) invalid.push(String(value));
         else if (!urls.includes(url.href)) urls.push(url.href);
     }
-    if (urls.length === 0) throw new InputError(`None of the values are web addresses: ${invalid.slice(0, 5).join(', ')}`);
+    const sitemaps = [];
+    for (const value of sitemapValues) {
+        const url = toUrl(value);
+        if (!url) invalid.push(String(value));
+        else if (!sitemaps.includes(url.href)) sitemaps.push(url.href);
+    }
+    if (urls.length === 0 && sitemaps.length === 0) throw new InputError(`None of the values are web addresses: ${invalid.slice(0, 5).join(', ')}`);
+    let urlFilter = null;
+    const pattern = String(raw.sitemapUrlFilter ?? '').trim();
+    if (pattern) {
+        try {
+            urlFilter = new RegExp(pattern, 'i');
+        } catch {
+            throw new InputError(`"sitemapUrlFilter" is not a valid regular expression: ${pattern}`);
+        }
+    }
+    let budgets;
+    try {
+        budgets = normalizeBudgets(raw.budgets);
+    } catch (err) {
+        throw new InputError(err.message);
+    }
     if (urls.length > MAX_URLS) throw new InputError(`At most ${MAX_URLS} URLs per run (got ${urls.length}). Split them into several runs.`);
 
     const devices = choices(raw, 'devices', DEVICES, raw.device ?? 'mobile');
@@ -78,6 +104,12 @@ export function normalizeInput(raw = {}) {
 
     return {
         urls,
+        sitemaps,
+        maxPagesPerSite: int('maxPagesPerSite', 20, 1, MAX_URLS),
+        urlFilter,
+        budgets,
+        compareWithPreviousRun: bool(raw.compareWithPreviousRun, false),
+        regressionThreshold: int('regressionThreshold', 10, 1, 100),
         invalid,
         devices,
         categories,

@@ -6,10 +6,12 @@ Paste a list of URLs, pick mobile, desktop or both, and get one row per page wit
 
 Add your own free Google API key and each row also gets **real-user Core Web Vitals** (LCP, INP and CLS at the 75th percentile from the Chrome UX Report) and whether the page **passes Core Web Vitals**.
 
+**New:** give a domain and it audits the site's pages **from its sitemap**, set **performance budgets** for a pass/fail column, and turn on **compare with the previous run** to get the score change of every page and a `regressed` flag for alerts.
+
 Use it to:
 
-- **audit a whole site** (or a client's site) for speed and accessibility before a redesign, a migration or a proposal,
-- **monitor key pages** on a schedule and catch a slow release the day it ships,
+- **audit a whole site** (or a client's site) from its sitemap for speed and accessibility before a redesign, a migration or a proposal,
+- **monitor key pages** on a schedule and catch a slow release the day it ships, with budgets and regression flags you can send to Slack or e-mail,
 - **compare competitors**: who is fastest on mobile, who fails Core Web Vitals,
 - **find the biggest wins**: unused JavaScript, images, caching and render-blocking resources ranked by savings,
 - **feed dashboards** in Google Sheets, Looker Studio or your own database.
@@ -33,6 +35,8 @@ One row per URL and device:
 | `accessibilityIssues`, `bestPracticesIssues`, `seoIssues` | `["Buttons do not have an accessible name"]` | Failed checks in each category |
 | `reportUrl` | link | Full Lighthouse HTML report, as in Chrome DevTools |
 | `jsonReportUrl` | link | Full Lighthouse JSON (optional) |
+| `budgetPassed`, `budgetFailures` | `false`, `[{ "metric": "largestContentfulPaintMs", "value": 3100, "limit": 2500, "type": "max" }]` | Only when you set budgets |
+| `previousAuditedAt`, `changes`, `regressed` | `{ "performanceScore": -13, "largestContentfulPaintMs": 800 }`, `true` | Only with **Compare with the previous run** |
 | `fieldData` | `{ "scope": "origin", "lcpP75Ms": 2781, "inpP75Ms": 196, "clsP75": 0.04, "passesCoreWebVitals": false }` | Real Chrome users, last 28 days (needs your Google API key) |
 | `warnings`, `lighthouseVersion`, `throttling`, `benchmarkIndex`, `auditedAt`, `auditTimeMs` | `13.7.0`, `simulate` | How the audit ran |
 
@@ -40,7 +44,7 @@ The Output tab has two tables: **Scores and Core Web Vitals**, and **Issues to f
 
 ### How to use it
 
-1. Paste the pages in **URLs to audit** (`example.com` works too).
+1. Paste the pages in **URLs to audit** (`example.com` works too), or put a domain in **Whole websites** to audit pages from its sitemap.
 2. Pick **Mobile**, **Desktop** or both. Mobile matches the mobile tab of PageSpeed Insights.
 3. Optionally add your Google API key for real-user data (see below).
 4. Run it and export to JSON, CSV or Excel, or call it from the API, Make, Zapier or n8n. Schedule it to track your pages every day or week.
@@ -56,6 +60,41 @@ Example input:
     "saveHtmlReport": true
 }
 ```
+
+#### Audit a whole website from its sitemap
+
+Put `example.com` (or the sitemap URL itself) in **Whole websites**. The Actor reads the sitemaps listed in robots.txt, or `/sitemap.xml`, follows sitemap indexes and `.gz` files, and audits up to **Pages per website** pages of each site. Use **Only sitemap pages matching** to keep one section, for example `/blog/` or `/products/`.
+
+```json
+{
+    "sitemaps": ["example.com", "https://shop.example.com/sitemap_products_1.xml"],
+    "maxPagesPerSite": 50,
+    "sitemapUrlFilter": "/(blog|products)/",
+    "devices": ["mobile"]
+}
+```
+
+#### Performance budgets (pass or fail)
+
+Set limits once and every row says whether the page meets them. Scores are minimums, metrics are maximums:
+
+```json
+{
+    "budgets": { "performanceScore": 80, "largestContentfulPaintMs": 2500, "cumulativeLayoutShift": 0.1, "pageWeightKb": 2000 }
+}
+```
+
+Each row gets `budgetPassed` (true or false) and `budgetFailures` with the metric, its value and your limit. Short names work too: `performance`, `accessibility`, `seo`, `lcp`, `cls`, `tbt`, `fcp`, `ttfb`, `requests`. The `SUMMARY` record counts the pages over budget.
+
+#### Monitoring: compare with the previous run
+
+Turn on **Compare with the previous run** and schedule the Actor (daily or weekly). It remembers the last audit of each page and device in the key-value store `bulk-lighthouse-audit-history` in your own account, and every row gets:
+
+- `changes`: the difference for each score and metric (`performanceScore: -13`, `largestContentfulPaintMs: 800`),
+- `regressed: true` when the performance score dropped by at least **Regression threshold** points (10 by default), or LCP or CLS went from good to not good,
+- `previousAuditedAt`: when the page was audited before.
+
+Filter on `regressed` or `budgetPassed` in an Apify integration, Make, Zapier or n8n to get a Slack or e-mail alert only when something gets worse.
 
 #### Real-user data (Chrome UX Report)
 
@@ -88,9 +127,11 @@ Pages that answer an HTTP error (404, 403, 500), hosts that cannot be reached, a
 
 **Why is my mobile score lower than desktop?** Mobile simulates a mid-range phone on a slow 4G connection, as Google does. Most sites score 20 to 40 points lower on mobile.
 
-**Can I audit a whole website?** Give the list of URLs. To get every page of a site, run our [SEO On-Page Audit](https://apify.com/pampa-data/seo-on-page-audit) on the sitemap first and pass its `url` column here.
+**Can I audit a whole website?** Yes. Put the domain in **Whole websites** and set **Pages per website**. The pages come from the site's sitemap. For sites without a sitemap, paste the URLs.
 
-**How do I get alerted when a page gets slow?** Schedule the Actor and send the results to Slack, e-mail, Google Sheets or a webhook with Apify integrations, Make, Zapier or n8n. Filter on `performanceScore` below your threshold or `largestContentfulPaintMs` above 2,500.
+**How do I get alerted when a page gets slow?** Turn on **Compare with the previous run**, set **Performance budgets**, schedule the Actor, and send rows with `regressed: true` or `budgetPassed: false` to Slack, e-mail or a webhook with Apify integrations, Make, Zapier or n8n.
+
+**Can I use it in CI or before a release?** Yes. Call it from the Apify API with the pages of your staging site and your budgets, then fail the build when any row has `budgetPassed: false`.
 
 ### Related Actors
 

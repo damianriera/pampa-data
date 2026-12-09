@@ -2,8 +2,8 @@
     "actorSpecification": 1,
     "name": "bulk-lighthouse-audit",
     "title": "Bulk Lighthouse Audit: Core Web Vitals and PageSpeed",
-    "description": "Run Google Lighthouse on a list of URLs, mobile or desktop: performance, accessibility, best practices and SEO scores, LCP, CLS, TBT, FCP, Speed Index, page weight, top issues with savings and a full HTML report. Optional real-user CrUX data. $12 per 1,000 audits.",
-    "version": "0.1",
+    "description": "Run Google Lighthouse on a list of URLs or a whole site from its sitemap: performance, accessibility, SEO scores, Core Web Vitals, top fixes, HTML reports, budgets and regression alerts vs the last run. $12 per 1,000 audits.",
+    "version": "0.2",
     "buildTag": "latest",
     "input": "./input_schema.json",
     "storages": {
