@@ -18,6 +18,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | Website Screenshot Generator | [`actors/website-screenshot-generator`](actors/website-screenshot-generator) | Bulk screenshots of URLs on desktop, tablet and phone, viewport or full page, PNG/JPEG/WebP/PDF, cookie banners hidden. |
 | Image OCR Text Extractor | [`actors/image-ocr-text-extractor`](actors/image-ocr-text-extractor) | Text from images by URL with Tesseract OCR in 26 languages: full text, lines and words with confidence and bounding boxes; images without text not charged. |
 | Bulk File Downloader | [`actors/bulk-file-downloader`](actors/bulk-file-downloader) | Download files from a list of URLs or another run's dataset to the key-value store or one ZIP, with real file type, SHA-256, name templates and type and size filters. |
+| Bulk Lighthouse Audit | [`actors/bulk-lighthouse-audit`](actors/bulk-lighthouse-audit) | Google Lighthouse on a list of URLs, mobile or desktop: performance, accessibility, best practices and SEO scores, Core Web Vitals, top issues with savings, HTML reports and optional real-user CrUX data. |
 
 ## Working on an Actor
 

@@ -1,0 +1,49 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["url", "device", "performanceScore", "accessibilityScore", "bestPracticesScore", "seoScore", "largestContentfulPaintMs", "cumulativeLayoutShift", "totalBlockingTimeMs", "firstContentfulPaintMs", "speedIndexMs", "pageWeightKb", "requestCount", "reportUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "URL", "format": "link" },
+                    "device": { "label": "Device", "format": "text" },
+                    "performanceScore": { "label": "Performance", "format": "number" },
+                    "accessibilityScore": { "label": "Accessibility", "format": "number" },
+                    "bestPracticesScore": { "label": "Best practices", "format": "number" },
+                    "seoScore": { "label": "SEO", "format": "number" },
+                    "largestContentfulPaintMs": { "label": "LCP (ms)", "format": "number" },
+                    "cumulativeLayoutShift": { "label": "CLS", "format": "number" },
+                    "totalBlockingTimeMs": { "label": "TBT (ms)", "format": "number" },
+                    "firstContentfulPaintMs": { "label": "FCP (ms)", "format": "number" },
+                    "speedIndexMs": { "label": "Speed Index (ms)", "format": "number" },
+                    "pageWeightKb": { "label": "Page weight (KB)", "format": "number" },
+                    "requestCount": { "label": "Requests", "format": "number" },
+                    "reportUrl": { "label": "Report", "format": "link" }
+                }
+            }
+        },
+        "issues": {
+            "title": "Issues",
+            "transformation": {
+                "fields": ["url", "device", "performanceScore", "topIssues", "accessibilityIssues", "bestPracticesIssues", "seoIssues"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "URL", "format": "link" },
+                    "device": { "label": "Device", "format": "text" },
+                    "performanceScore": { "label": "Performance", "format": "number" },
+                    "topIssues": { "label": "Top performance issues", "format": "array" },
+                    "accessibilityIssues": { "label": "Accessibility issues", "format": "array" },
+                    "bestPracticesIssues": { "label": "Best-practice issues", "format": "array" },
+                    "seoIssues": { "label": "SEO issues", "format": "array" }
+                }
+            }
+        }
+    }
+}

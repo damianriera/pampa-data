@@ -19,7 +19,8 @@ _Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), b
 Idea 18 (Website Screenshot Generator) was built on 2026-11-30, idea 19 (Image OCR Text Extractor) on 2026-12-01 and idea 20
 (Bulk File Downloader) on 2026-12-02; see **Built**._
 
-_Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order._
+_Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order.
+Idea 24 (Bulk Lighthouse and Core Web Vitals Audit) was built on 2026-12-04; see **Built**._
 
 ### 23. Website Contact and Social Links Finder (company level)
 - What: for a list of company domains, read the homepage plus the contact, about and imprint pages (same domain, at
@@ -37,20 +38,6 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
 - Legal note: legal score is 3 because this is lead-gen territory. Keeping only company-level data (role emails,
   company pages, switchboard phones) is what keeps it inside our "no personal data" rule; the README must say so.
 - Suggested price: $0.002 per website (one flat price, no start fee). Expected users: 30 to 50 per month.
-
-### 24. Bulk Lighthouse and Core Web Vitals Audit
-- What: run Google Lighthouse (Apache-2.0) on a list of URLs, mobile or desktop: performance, accessibility, best
-  practices and SEO scores, LCP, FCP, CLS, TBT, Speed Index, page weight, the top 5 failed audits with estimated
-  savings, and an optional HTML report saved to the key-value store. Optional user-supplied Google API key adds the
-  real-user CrUX field data from PageSpeed Insights. Pairs with our SEO On-Page Audit.
-- Scores: demand 4, competition 4, access 5, legal 5, cost 2.
-- Main competitor: josh99smith/pagespeed-insights-audit, 134 users, no reviews, $0.004 per audit (uses Google's
-  PageSpeed API). constant_quadruped/lighthouse-auditor 67 users, free; neverempty/pagespeed-lighthouse-audit 64 users,
-  $0.015 per URL + $0.01 start; nerolabs 47 users ($0.005); seemuapps 34 users ($0.008). None has a review.
-- Access: local test with Lighthouse 12 and the bundled Chromium: example.com 11 s, developer.mozilla.org 13 s,
-  bbc.com 67 s (heavy page). The keyless PageSpeed API returns 429, so we run Lighthouse ourselves. Estimated cost
-  $0.0015 to $0.005 per audit at 1 to 2 GB; cap the run time per URL at 90 s and do not charge timeouts.
-- Suggested price: $0.006 per audit. Expected users: 20 to 35 per month.
 
 _Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
 If 29 is built, idea 22 (Article Text Extractor) is covered by it._
@@ -527,6 +514,7 @@ monthly users. Scores as above (5 is best)._
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
 | Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
 | Bulk File Downloader (URLs or dataset links to files or ZIP) | `actors/bulk-file-downloader` | 2026-12-02 | https://apify.com/pampa-data/bulk-file-downloader |
+| Bulk Lighthouse Audit (Core Web Vitals and PageSpeed) | `actors/bulk-lighthouse-audit` | 2026-12-04 | private until published |
 
 ## Rejected
 
