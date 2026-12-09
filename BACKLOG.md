@@ -23,24 +23,7 @@ _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), 
 Idea 23 (Website Contact and Social Links Finder) was built on 2026-12-03 and idea 24 (Bulk Lighthouse and Core Web Vitals Audit) on 2026-12-04; see **Built**._
 
 _Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
-If 29 is built, idea 22 (Article Text Extractor) is covered by it. Idea 28 (ATS Jobs Search) was built on 2026-12-07; see **Built**._
-
-### 29. Website to Markdown Crawler (LLM-ready)
-- What: crawl a website (same domain, depth and page limits, include/exclude URL patterns, sitemap mode reusing idea 7)
-  or fetch a URL list, and return clean main content per page as Markdown, plain text and cleaned HTML, with title,
-  description, language, canonical URL, headings outline, word count and token estimate. Optional: one combined
-  `llms-full.txt` style file in the key-value store and chunking by heading for RAG. Plain HTTP only (no browser), so it
-  is fast and cheap; pages that need JavaScript are reported, not charged. Covers and replaces idea 22 (Article Text
-  Extractor), which should be dropped if this is approved.
-- Scores: demand 5, competition 2, access 4, legal 4, cost 5.
-- Main competitor: apify/website-content-crawler, 11,731 users, 4.59 (235 reviews), free (users pay compute), and
-  apify/web-fetch, 36,980 users, 5.0 (4 reviews), $0.0015 per URL fetch (single URLs, no crawl). Paid crawlers are
-  small: pumpkinapi/website-content-crawler 328 users, no reviews, $0.003 per page; 6sigmag/fast-website-content-crawler
-  112 users, 4.9 (7 reviews), $0.003 + $0.0015 start, last updated 2026-02-12; topapi 32 users, $0.0012 per page.
-- Access: the user's own sites; same fetch code as SEO On-Page Audit (plain GETs returned 200). Respects robots.txt for
-  the crawl. Sites behind bot protection are reported as failed and not charged (no bypassing).
-- Legal note: the user picks the sites; README says the text is for their own analysis or RAG and to respect copyright.
-- Suggested price: $0.0008 per page, no start fee (half of Apify's web-fetch). Expected users: 20 to 40 per month.
+Idea 28 (ATS Jobs Search) was built on 2026-12-07 and idea 29 (Website to Markdown Crawler) on 2026-12-08; see **Built**. Idea 29 covers idea 22 (Article Text Extractor)._
 
 ### 30. Google Play Apps Scraper (app details, no reviews)
 - What: Android app details by app ID or Play URL, by developer page, or from category/top-chart pages: name,
@@ -481,6 +464,7 @@ monthly users. Scores as above (5 is best)._
 | Website Contact and Social Links Finder (company level) | `actors/contact-social-links-finder` | 2026-12-03 | https://apify.com/pampa-data/contact-social-links-finder (private until published) |
 | Bulk Lighthouse Audit (Core Web Vitals and PageSpeed) | `actors/bulk-lighthouse-audit` | 2026-12-04 | private until published |
 | ATS Jobs Search (Greenhouse, Lever, Ashby, Workable index, idea 28) | `actors/ats-jobs-search` | 2026-12-07 | https://apify.com/pampa-data/ats-jobs-search |
+| Website to Markdown Crawler for LLM, RAG and llms.txt (idea 29) | `actors/website-markdown-crawler` | 2026-12-08 | https://apify.com/pampa-data/website-markdown-crawler (private until published) |
 
 ## Rejected
 
