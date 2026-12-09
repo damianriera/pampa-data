@@ -16,39 +16,11 @@ _Approved by Damián on 2026-11-22 (ideas 13 to 15 from the 2026-11-19 Scout), b
 Idea 13 (PDF Text and Metadata Extractor) was built on 2026-11-25, idea 14 (Image Converter and Resizer) on 2026-11-26 and idea 15 (Website Favicon and Logo Extractor) on 2026-11-27; see **Built**._
 
 _Approved by Damián on 2026-11-25 (ideas 18 to 20 from the 2026-11-23 Scout), built after 13 to 15 in this order.
-Idea 18 (Website Screenshot Generator) was built on 2026-11-30 and idea 19 (Image OCR Text Extractor) on 2026-12-01; see **Built**._
-
-### 20. Bulk File Downloader
-- What: download a list of file URLs (or URLs found in another Actor's dataset field) into the key-value store or a
-  single ZIP, with file name templates, type and size filters, retries, and a dataset row per file (URL, final URL,
-  status, content type, bytes, public link, SHA-256). Useful after our App Store, Favicon/Logo and PDF Actors.
-- Scores: demand 4, competition 4, access 5, legal 4, cost 4.
-- Main competitor: rationalistic_candle_ucn/bulk-file-downloader, 123 users, no reviews, $0.002 per file + $0.001 per
-  10 MB, last updated 2026-09-10. chris_elder/bulk-file-downloader has 74 users ($0.002 + $0.0005 start);
-  automa-flow/parallel-bulk-file-downloader 56 users ($0.002 per file + $0.002 per 10 MB stored).
-- Access: plain downloads of the user's URLs (a 2.2 MB arXiv PDF returned 200). Legal note: the user is responsible
-  for the files; we skip HTML pages and cap the file size and count per run.
-- Suggested price: $0.001 per file + $0.0005 per 10 MB. Expected users: 15 to 25 per month.
+Idea 18 (Website Screenshot Generator) was built on 2026-11-30, idea 19 (Image OCR Text Extractor) on 2026-12-01 and idea 20
+(Bulk File Downloader) on 2026-12-02; see **Built**._
 
 _Approved by Damián on 2026-11-26 (ideas 23 and 24 from the 2026-11-26 Scout), built after 18 to 20 in this order.
-Idea 24 (Bulk Lighthouse and Core Web Vitals Audit) was built on 2026-12-04; see **Built**._
-
-### 23. Website Contact and Social Links Finder (company level)
-- What: for a list of company domains, read the homepage plus the contact, about and imprint pages (same domain, at
-  most about 5 pages) and return one row per website: company social profiles (LinkedIn company page, X, Facebook,
-  Instagram, YouTube, TikTok, GitHub, Pinterest), contact page URL, role-based emails only (info@, sales@, support@,
-  hello@ and similar), phone numbers and address from `tel:` links and schema.org `Organization`/`LocalBusiness`,
-  company name and logo from JSON-LD. Addresses that look like a person's name (john.smith@) are dropped, so we do not
-  sell personal data. Cross-sells with Tech Stack Detector, Website Popularity Rank and the Favicon/Logo Extractor.
-- Scores: demand 5, competition 3, access 4, legal 3, cost 5.
-- Main competitor: vdrmota/contact-info-scraper, 3,827 users, 4.23 (93 reviews), $0.002 per page plus extra events.
-  automation-lab/website-contact-finder has 246 users, no reviews, $0.033 start fee plus $0.0009 per page;
-  emastra/website-contact-scraper 80 users ($0.004 per site); betterdevsscrape 53 users ($0.001 per page).
-- Access: plain GETs of the user's domains, same fetch code as the Tech Stack Detector. Sites behind bot protection
-  are reported as failed and not charged (no bypassing).
-- Legal note: legal score is 3 because this is lead-gen territory. Keeping only company-level data (role emails,
-  company pages, switchboard phones) is what keeps it inside our "no personal data" rule; the README must say so.
-- Suggested price: $0.002 per website (one flat price, no start fee). Expected users: 30 to 50 per month.
+Idea 23 (Website Contact and Social Links Finder) was built on 2026-12-03 and idea 24 (Bulk Lighthouse and Core Web Vitals Audit) on 2026-12-04; see **Built**._
 
 _Approved by Damián on 2026-12-02 (ideas 28 to 30 from the 2026-11-30 Scout), built after 23 and 24 in this order.
 If 29 is built, idea 22 (Article Text Extractor) is covered by it._
@@ -105,7 +77,191 @@ If 29 is built, idea 22 (Article Text Extractor) is covered by it._
   it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
 - Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
 
+_Approved by Damián on 2026-12-09 (ideas 38 and 39 from the 2026-12-07 Scout), built after 28 to 30 in this order.
+Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) from Damián before it can run live._
+
+### 38. PageSpeed Insights and Core Web Vitals Bulk Checker (official Google API)
+- What: for a list of URLs, the Google PageSpeed Insights result for mobile and/or desktop: Lighthouse performance, SEO,
+  accessibility and best-practices scores, lab metrics (LCP, CLS, TBT, FCP, Speed Index), the top opportunities with
+  estimated savings, and the real-user Core Web Vitals from the Chrome UX Report (field LCP, INP, CLS, pass or fail,
+  for the URL and for the whole origin). One row per URL and device. Schedulable to track scores over time.
+- Why next to idea 24: our Bulk Lighthouse Audit runs Chrome on Apify ($0.012 per audit, ~$0.010 cost). Google runs
+  this one on its own servers, so it is about 10 times cheaper, faster, and adds real-user field data. The two READMEs
+  link to each other (local runs for pages Google cannot reach, PSI for bulk).
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitor: josh99smith/pagespeed-insights-audit, 179 users, no reviews, $0.004 per page, last updated
+  2026-09-24. neverempty 44 users ($0.03), nerolabs 39 ($0.005), rod_analytics 39 ($0.0015), all without reviews.
+- Access: official PageSpeed Insights API v5 and CrUX API. Without a key our shared quota answered 429, so Damián must
+  create a free Google Cloud API key (25,000 PSI queries a day) and store it as an Actor secret; the CrUX API needs the
+  same key. Each PSI call takes 10 to 30 s, so the Actor runs 10 to 20 calls in parallel at 256 MB.
+- Suggested price: $0.0015 per URL and device. Expected users: 15 to 25 per month.
+
+### 39. AI Image Upscaler (2x and 4x, CPU)
+- What: for image URLs or an Apify dataset, upscale photos, product shots, logos or anime art 2x or 4x with a small
+  open Real-ESRGAN model (realesr-general-x4v3, BSD-3 licence) through ONNX Runtime, with optional denoise, output as
+  PNG, JPEG or WebP to the key-value store with a public link. One row per image with input and output size and the link.
+  Fits our image family (Image Converter, Image OCR, Bulk File Downloader) and reuses their download and output code.
+- Scores: demand 3, competition 4, access 5, legal 5, cost 2.
+- Main competitor: danitn11/pisa-sr-image-upscaler, 313 users, no reviews, $0.02 per image. sherwood (11 users, $0.012)
+  and kantolabs (9 users, $0.01) are far behind.
+- Access: user-supplied images only, no scraping. Cost is the risk: on Apify, 4 GB gives 1 CPU, and a 512 px image at 4x
+  should take roughly 5 to 15 s, about $0.002 to $0.005. The Builder must measure this first and cap input size (for
+  example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
+- Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
+
+_Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order._
+
+### 33. Domain Authority Checker (Common Crawl web graph, open data)
+- What: for a list of domains, an open "domain authority" score from 0 to 100 plus the raw numbers behind it, from the
+  Common Crawl domain-level web graph (145.6 million domains, 1.7 billion links, a new release every quarter):
+  harmonic centrality rank and value, PageRank rank and value, number of referring domains (in-degree, computed from the
+  edges file), number of hosts, and the Tranco rank from our Website Popularity Rank code. One row per domain; unknown
+  domains get score 0 and are not charged. Positioned as the free-data alternative to Moz DA and Ahrefs DR, which the
+  leaders get by scraping those tools. Cross-sells with Website Popularity Rank and SEO On-Page Audit.
+- How: a quarterly GitHub Actions job downloads `domain-ranks.txt.gz` (2.5 GiB) and `domain-edges.txt.gz` (6.6 GiB),
+  counts in-links per domain, and uploads a sharded lookup (top 20 to 30 million domains, about 1 GB) to the owner's
+  Apify key-value store. The Actor only reads the shards it needs, so each run is a few HTTP reads.
+- Scores: demand 4, competition 4, access 4, legal 4, cost 5.
+- Main competitor: omkar-cloud/moz-domain-authority-checker, 284 users, no reviews, $0.001 per domain (5,000 free per
+  month). datascraperes/bulk-domain-rating-checker has 242 users, no reviews, $0.0005 per domain (Ahrefs DR), not
+  updated since 2026-10-03; radeance/moz-scraper 68 users ($0.01 + $0.005 start); pro100chok/semrush-scraper 1,053 users
+  but 3.0 rating at $0.015.
+- Access: data.commoncrawl.org answered 200 to plain requests, including byte ranges of the ranks file (columns
+  `harmonicc_pos, harmonicc_val, pr_pos, pr_val, host_rev, n_hosts`). The Common Crawl terms allow commercial use; the
+  data is about domains, not people.
+- Suggested price: $0.0005 per domain. Expected users: 20 to 40 per month.
+
+### 34. Shopify Store Analyzer (store level, from a list of domains)
+- What: for a list of store URLs or domains, check whether each one runs Shopify and return store-level data from the
+  store's public `meta.json`, `products.json` and home page: store name, description, city, region and country,
+  currency, ships-to countries, myshopify domain, product count, vendors and product types, price range and median,
+  products added in the last 30 days (a store activity signal), newest and oldest product dates, theme name, detected
+  apps (reusing our Tech Stack Detector rules) and social links. No people's names, emails or phone numbers. Different
+  from idea 2, which exports every product: this gives one row per store for competitor research and lead lists.
+- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
+- Main competitor: apivault_labs/shopify-store-analyzer, 58 users, 5.0 (2 reviews), $0.013 per store. Store lead
+  lists are bigger: pnda/shopify-woocommerce-stores 209 users ($0.005 + $0.005 start), clearpath/shopify-store-leads
+  202 users, 4.39 ($0.006), insanedev/shopify-store-list 160 users ($0.0055 per lead); all three sell emails and phones,
+  which we leave out.
+- Access: `allbirds.com/meta.json` and `colourpop.com/meta.json` returned 200 with name, country, currency and
+  ships-to list; `products.json` returned 200; robots.txt on Shopify stores allows these paths (it only blocks cart,
+  checkout, account and admin). Some stores turn `meta.json` off (gymshark.com gave 404); we then fall back to the home
+  page and `products.json`.
+- Suggested price: $0.002 per store, non-Shopify sites reported but not charged. Expected users: 10 to 20 per month.
+
+### 35. App Store Top Charts Tracker
+- What: Apple App Store top charts by country, category and chart type (top free, top paid, top grossing; iPhone and
+  iPad), up to 200 ranks, with rank, app ID, name, developer, category, price, release date and icon, plus optional
+  rating and rating count from the iTunes lookup API we already use. Schedulable daily so users can chart rank moves;
+  the README shows how to diff two runs. A sibling of our Apple App Store Scraper and of idea 32 (keyword ranks).
+- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
+- Main competitor: charts are a side mode inside all-in-one Actors: wulfcare/app-store-scraper, 225 users, no reviews,
+  $0.0002 per chart row; automation-lab/apple-app-store-scraper 254 users, 5.0 (1 review), $0.00345 per app + $0.005
+  start; sourabhbgp/apple-app-store-scraper 54 users, $0.002 per row. No Actor is built only for charts.
+- Access: Apple's official feeds answered 200 to plain requests: `rss.marketingtools.apple.com/api/v2/us/apps/top-free`
+  and the older `itunes.apple.com/us/rss/topgrossingapplications/limit=.../genre=6014/json` (adds grossing, iPad and
+  category filters). These feeds are published by Apple for marketing use and carry no personal data.
+- Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
+
 ## Proposed
+
+_Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Ideas 38 and 39 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-07 (about 110 keyword searches plus the top 6,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Our website and domain niche is now mostly covered (ideas 8, 16, 23, 24, 29, 33, 36, 37), so this batch also looks at
+files and public-sector data. Also checked and dropped: keyword search volume and CPC (about 4,000 users across nine
+Actors, the leaders charge $0.0006 to $0.25 per keyword; the only clean source is DataForSEO at about $0.00006 per
+keyword, but DataForSEO's legal FAQ says its standard terms give no resale or redistribution right and a public endpoint
+needs a separate written agreement, so only with that agreement), a universal e-commerce product page extractor
+(apify/e-commerce-scraping-tool 714 users at $0.006, but 11 of 15 test shops answered 403 or 429 to plain requests from
+our cloud), EUIPO TMview trademarks (about 140 users, the search API answers "Request Rejected"), 10times trade shows
+(403, robots.txt disallows `/json/` and `/search/`), ESPN scores and sports injury reports (Disney terms forbid automated
+access), Fiverr gigs and Naukri, SEEK and Wellfound jobs (site terms), Yahoo Finance (terms), Shopify and WooCommerce
+store lead lists (need a web-scale crawl index and sell emails), URL unshorteners (leaders under 15 users)._
+
+### 40. Site-wide SEO Audit Crawler (whole site, 0 to 100 score)
+- What: crawl a website from its home page or sitemap (up to a page limit), run our SEO On-Page Audit checks on every
+  page, and add site-level checks a single-page audit cannot do: duplicate titles and meta descriptions, broken internal
+  links and redirect chains, orphan pages in the sitemap, pages blocked by robots.txt or noindex, missing hreflang
+  returns, thin pages, crawl depth. Output: one row per page with its issues, plus a `SUMMARY` record with the 0 to 100
+  site score and the issue counts. Reuses `actors/seo-on-page-audit` code; cross-sells with ideas 16 and 24.
+- Scores: demand 2, competition 4, access 5, legal 5, cost 4.
+- Main competitor: smart-digital/complete-seo-audit-tool, 75 users, 5.0 (4 reviews), $0.04 per page on the free tier,
+  updated 2026-12-05. tidytools/seo-audit-crawler 17 users ($0.005), fayoussef/seo-geo-aeo-audit 22 users ($0.0045).
+- Access: plain GETs on the user's own or chosen site with polite concurrency; same as idea 8.
+- Suggested price: $0.002 per page crawled. Expected users: 8 to 15 per month.
+
+### 41. US Federal Contract Opportunities and Awards (SAM.gov and USAspending)
+- What: search open US federal contract opportunities (solicitations, pre-solicitations, sources sought, awards) by
+  keyword, NAICS, set-aside, agency and dates, with title, notice ID, type, agency hierarchy, posted and response dates,
+  place of performance, description and link; plus optional past awards for the same keywords or NAICS from USAspending
+  (recipient company, amount, dates, agency). Schedulable as a daily "new bids for my NAICS" feed. Personal contact
+  names, emails and phones of contracting officers are left out; the contracting office is kept.
+- Scores: demand 2, competition 4, access 4, legal 4, cost 5.
+- Main competitor: fortuitous_pirate/sam-gov-scraper, 39 users, no reviews, $0.003 per result + $0.005 per start.
+  scrapesage (24, $0.0025), talcoe (24, $0.006), pink_comic (10, $0.002); none has reviews.
+- Access: the official SAM.gov Opportunities API needs a free API key from a SAM.gov account (Damián creates it);
+  SAM.gov's public search JSON answered 200 with 2,360 matches for "software", and robots.txt does not block `/api/`.
+  The USAspending API is open and returned 200 without a key. US federal data is public domain.
+- Suggested price: $0.002 per notice or award. Expected users: 5 to 10 per month.
+
+### 42. Audio and Video Converter and Compressor (FFmpeg)
+- What: for direct file URLs (MP4, MOV, WebM, MKV, MP3, WAV, M4A, OGG) convert video to MP4/WebM, compress to a target
+  size or bitrate, resize, trim, extract the audio track to MP3/WAV/M4A, make a GIF from a time range, or pull
+  thumbnails. Output files go to the key-value store with public links, one row per file with duration, size before
+  and after and the codec. Uses the download code from the Bulk File Downloader. No YouTube, TikTok or other platform
+  links (their terms forbid downloading).
+- Scores: demand 2, competition 4, access 5, legal 4, cost 3.
+- Main competitor: gazidev/media-converter, 55 users, no reviews, $0.003 per audio minute, $0.01 per SD video minute,
+  $0.04 HD, $0.08 Full HD, $0.015 per GIF.
+- Access: user-supplied files only. Cost: audio and SD video are cheap with `-preset veryfast`; HD and Full HD video
+  need 2 to 4 GB (1 CPU per 4 GB), so the Builder measures the cost per minute first and prices each tier at least 3
+  times the cost.
+- Suggested price: $0.002 per audio minute, $0.006 per SD video minute, $0.02 HD, $0.04 Full HD, $0.01 per GIF.
+  Expected users: 5 to 10 per month.
+
+_Niche Scout 2026-12-03. Numbered 33 to 37, after the 2026-11-30 batch (28 to 32). Ideas 33 to 35 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-03 (about 90 keyword searches plus the top 5,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Also checked and dropped: Australian grocery prices (Woolworths and Coles leaders 211 and 206 users, but both answer
+plain requests with 403 from Akamai and Incapsula; ALDI Australia's API answers, but its website terms forbid access
+"through any automated means"), Allabolag.se Swedish company data (273 users, CloudFront 403), trade show exhibitor
+lists (Map Your Show robots.txt disallows its `ajax` and `exhibitor-list` paths), audio and podcast transcription and
+text to speech (300+ users, but local Whisper, Kokoro or Piper cost 30 to 65% of the leaders' prices in CPU time),
+Senate and House stock trading disclosures (US law bans commercial use), Welcome to the Jungle and other job boards
+(job board terms), DOCX/PPTX/XLSX to text (leaders under 25 users; better as a later option of our PDF Text Extractor),
+company name to domain (41 users; only source is an unofficial Clearbit endpoint), Ticketmaster, StubHub, SeatGeek,
+DexScreener and CoinMarketCap (leaders under 30 users)._
+
+### 36. Referring Domains Explorer (Common Crawl web graph)
+- What: for a domain, the list of other domains that link to it (from the same Common Crawl domain graph as idea 33),
+  sorted by the linking domain's authority, with each linker's score, rank and host count, plus a summary row (total
+  referring domains, share from top 1M sites). Option to compare up to 5 competitor domains and output the "link gap"
+  (domains that link to competitors but not to you). Domain level only: no page URLs or anchor text, and the README says
+  so plainly.
+- How: built on the idea 33 pipeline; the quarterly job also stores the top 1,000 linking domains for each of the top
+  5 million target domains (roughly 1 to 2 GB of shards in the owner's key-value store).
+- Scores: demand 3, competition 4, access 3, legal 4, cost 5.
+- Main competitor: s-r/backlinks-checker, 90 users, no reviews, $0.015 per domain + $0.01 per row; santhej/backlink-checker
+  87 users, 5.0 (1 review), $0.003 per row + $0.03 start; meridianlabs/backlink-checker 55 users, $0.03 per domain +
+  $0.006 per row. All of them resell or scrape a commercial backlink index.
+- Access: same open files as idea 33 (`domain-vertices` 1 GiB, `domain-edges` 6.6 GiB, both answered 200). Heavier
+  build than idea 33, so build it after 33 has users.
+- Suggested price: $0.0005 per referring-domain row, summary row free. Expected users: 10 to 15 per month.
+
+### 37. Website Status and Parked Domain Checker (bulk)
+- What: for a list of domains or URLs (lead lists, expired-domain lists, old link lists), one row each with: DNS
+  resolves or not, HTTP status, final URL after redirects and the redirect chain, HTTPS works, SSL certificate issuer
+  and days to expiry, response time, page title, language, and a verdict: live, redirects to another domain, parked or
+  for sale (Sedo, Afternic, Dan, GoDaddy and Bodis parking signatures), under construction, or dead. Lets lead-gen
+  users clean lists before outreach. Different from idea 16, which crawls one site for broken links.
+- Scores: demand 3, competition 3, access 5, legal 5, cost 5.
+- Main competitor: automation-lab/bulk-url-status-checker, 82 users, no reviews, $0.00085 per URL + $0.005 start;
+  pvalyou/website-liveness-check 29 users ($0.001, parked detection); dltik/http-status-checker 18 users ($0.001,
+  not updated since 2026-06-07). thenetaji/http-request-scraper has 133 users but is a generic fetcher ($0.001).
+- Access: plain HEAD/GET requests and DNS lookups to the sites the user lists; no third-party source. One request per
+  domain (two with a redirect), so cost is tiny.
+- Suggested price: $0.0005 per domain, no start fee. Expected users: 8 to 15 per month.
 
 _Niche Scout 2026-11-30. Numbered 28 to 32, after the 2026-11-26 batch (23 to 27). Ideas 28 to 30 were approved on 2026-12-02 and moved to **Approved**. Competitor numbers are 30-day users
 from the Apify Store API on 2026-11-30 (about 75 keyword searches plus the top 4,000 Actors by popularity). Ranked by
@@ -340,6 +496,8 @@ monthly users. Scores as above (5 is best)._
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor |
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
 | Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
+| Bulk File Downloader (URLs or dataset links to files or ZIP) | `actors/bulk-file-downloader` | 2026-12-02 | https://apify.com/pampa-data/bulk-file-downloader |
+| Website Contact and Social Links Finder (company level) | `actors/contact-social-links-finder` | 2026-12-03 | https://apify.com/pampa-data/contact-social-links-finder (private until published) |
 | Bulk Lighthouse Audit (Core Web Vitals and PageSpeed) | `actors/bulk-lighthouse-audit` | 2026-12-04 | private until published |
 
 ## Rejected
