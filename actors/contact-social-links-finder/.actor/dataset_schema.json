@@ -1,0 +1,49 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["domain", "companyName", "email", "phone", "linkedin", "twitter", "facebook", "instagram", "youtube", "tiktok", "github", "contactPageUrl", "address"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Website", "format": "text" },
+                    "companyName": { "label": "Company", "format": "text" },
+                    "email": { "label": "Email", "format": "text" },
+                    "phone": { "label": "Phone", "format": "text" },
+                    "linkedin": { "label": "LinkedIn", "format": "link" },
+                    "twitter": { "label": "X (Twitter)", "format": "link" },
+                    "facebook": { "label": "Facebook", "format": "link" },
+                    "instagram": { "label": "Instagram", "format": "link" },
+                    "youtube": { "label": "YouTube", "format": "link" },
+                    "tiktok": { "label": "TikTok", "format": "link" },
+                    "github": { "label": "GitHub", "format": "link" },
+                    "contactPageUrl": { "label": "Contact page", "format": "link" },
+                    "address": { "label": "Address", "format": "text" }
+                }
+            }
+        },
+        "contacts": {
+            "title": "Emails and phones",
+            "transformation": {
+                "fields": ["domain", "companyName", "legalName", "emails", "phones", "address", "contactPageUrl", "legalNoticeUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Website", "format": "text" },
+                    "companyName": { "label": "Company", "format": "text" },
+                    "legalName": { "label": "Legal name", "format": "text" },
+                    "emails": { "label": "Emails", "format": "array" },
+                    "phones": { "label": "Phones", "format": "array" },
+                    "address": { "label": "Address", "format": "text" },
+                    "contactPageUrl": { "label": "Contact page", "format": "link" },
+                    "legalNoticeUrl": { "label": "Legal notice", "format": "link" }
+                }
+            }
+        }
+    }
+}

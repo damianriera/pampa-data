@@ -1,0 +1,82 @@
+{
+    "title": "ATS Jobs Search",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "keywords": {
+            "title": "Job title keywords",
+            "type": "array",
+            "description": "Keep jobs whose title has at least one of these words. A word matches the start of words in the title: engineer finds Engineer and Engineering. Not case-sensitive. Leave empty for any title.",
+            "editor": "stringList",
+            "prefill": ["data engineer", "analytics engineer"]
+        },
+        "excludeKeywords": {
+            "title": "Exclude title keywords",
+            "type": "array",
+            "description": "Drop jobs whose title has any of these words, for example intern, senior or manager.",
+            "editor": "stringList"
+        },
+        "locations": {
+            "title": "Locations",
+            "type": "array",
+            "description": "Keep jobs whose location or country contains one of these, for example London, Germany, New York or Remote.",
+            "editor": "stringList"
+        },
+        "workplaceTypes": {
+            "title": "Workplace type",
+            "type": "array",
+            "description": "Keep only remote, hybrid or onsite jobs, as the company marks them. Empty keeps all (many jobs have no type).",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["remote", "hybrid", "onsite"],
+                "enumTitles": ["Remote", "Hybrid", "Onsite"]
+            }
+        },
+        "postedWithinDays": {
+            "title": "Posted within the last N days",
+            "type": "integer",
+            "description": "Keep only jobs first published in the last N days. Leave empty for any date.",
+            "minimum": 1,
+            "maximum": 365,
+            "prefill": 7
+        },
+        "departments": {
+            "title": "Departments",
+            "type": "array",
+            "description": "Keep jobs whose department or team contains one of these, for example Engineering, Sales or Marketing.",
+            "editor": "stringList"
+        },
+        "companies": {
+            "title": "Only these companies",
+            "type": "array",
+            "description": "Optional. Company names or board names as they appear in the results (stripe, Hugging Face), or their career page URLs. Leave empty to search every company in the index. To read any company's board live, use our Company Jobs Scraper.",
+            "editor": "stringList"
+        },
+        "atsSources": {
+            "title": "Sources",
+            "type": "array",
+            "description": "Search only some applicant tracking systems. Empty searches all four.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["greenhouse", "lever", "ashby", "workable"],
+                "enumTitles": ["Greenhouse", "Lever", "Ashby", "Workable"]
+            }
+        },
+        "salaryOnly": {
+            "title": "Only jobs with a published salary",
+            "type": "boolean",
+            "description": "Keep only jobs where the company publishes a pay range.",
+            "default": false
+        },
+        "maxResults": {
+            "title": "Maximum jobs",
+            "type": "integer",
+            "description": "The newest matching jobs are saved first, up to this number. You pay only for saved jobs.",
+            "minimum": 1,
+            "maximum": 50000,
+            "default": 1000
+        }
+    }
+}

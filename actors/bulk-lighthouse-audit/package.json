@@ -1,0 +1,24 @@
+{
+  "name": "bulk-lighthouse-audit",
+  "version": "0.1.0",
+  "description": "Bulk Google Lighthouse audits: performance, accessibility, best practices and SEO scores plus Core Web Vitals for a list of URLs.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=22.19"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "LIVE=1 node --test test/live.test.js"
+  },
+  "author": "pampa-data",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.8.0",
+    "chrome-launcher": "^1.2.3",
+    "lighthouse": "13.7.0",
+    "playwright": "1.63.0"
+  }
+}
