@@ -1,0 +1,28 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website Contact and Social Links Finder output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Contacts and social profiles",
+            "description": "One item per website: main email, phone, social profiles, contact page and address.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "contacts": {
+            "type": "string",
+            "title": "All emails and phones",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=contacts"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON with every social link and the pages visited)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Websites that could not be checked",
+            "description": "Unreachable, bot-protected, JavaScript-only or invalid websites, and sites with no contact data (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

@@ -1,0 +1,62 @@
+{
+    "title": "Website Contact and Social Links Finder",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "websites": {
+            "title": "Websites",
+            "type": "array",
+            "description": "Company websites to check, one per line. Domains (example.com) or full URLs. Up to 5,000 per run.",
+            "editor": "stringList",
+            "prefill": [
+                "stripe.com",
+                "lemonade.com",
+                "otto.de"
+            ]
+        },
+        "maxPagesPerSite": {
+            "title": "Pages per website",
+            "type": "integer",
+            "description": "The homepage plus up to this many pages in total: the contact, legal notice (Impressum), about, locations and support pages linked from it. 1 reads the homepage only (fastest).",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "includeEmails": {
+            "title": "Find emails",
+            "type": "boolean",
+            "description": "Return role-based company emails (info@, sales@, support@, kontakt@ ...). Addresses that look like a person's (john.smith@) are always left out.",
+            "default": true
+        },
+        "includePhones": {
+            "title": "Find phone numbers",
+            "type": "boolean",
+            "description": "Return the phone numbers the site links with tel: links or publishes in its schema.org data.",
+            "default": true
+        },
+        "sameDomainEmailsOnly": {
+            "title": "Only emails on the website's own domain",
+            "type": "boolean",
+            "description": "Drop emails on other domains (for example a support address at a help-desk provider).",
+            "default": false,
+            "sectionCaption": "Advanced"
+        },
+        "respectRobotsTxt": {
+            "title": "Respect robots.txt",
+            "type": "boolean",
+            "description": "Skip extra pages that the site's robots.txt disallows. The homepage you listed is always read.",
+            "default": true
+        },
+        "maxConcurrency": {
+            "title": "Parallel websites",
+            "type": "integer",
+            "description": "How many websites to check at the same time. Higher values help only with more memory: at the default 256 MB, 5 is fastest.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 30
+        }
+    },
+    "required": [
+        "websites"
+    ]
+}
