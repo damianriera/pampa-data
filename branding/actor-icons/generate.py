@@ -171,3 +171,91 @@ icons4["image-ocr-text-extractor"] = f'''
 '''
 for k, v in icons4.items():
     open(f"{k}.svg", "w").write(HEAD + v + TAIL)
+
+# Added 2026-12-09
+def doc(x, y, w, h, sw, fill=W):
+    f = w * 0.3
+    return (f'    <path d="M{x} {y+20} Q{x} {y} {x+20} {y} H{x+w-f} L{x+w} {y+f} V{y+h-20} Q{x+w} {y+h} {x+w-20} {y+h} H{x+20} Q{x} {y+h} {x} {y+h-20} Z" fill="{fill}" stroke="{N}" stroke-width="{sw}" stroke-linejoin="round"/>\n'
+            f'    <path d="M{x+w-f} {y} V{y+f-14} Q{x+w-f} {y+f} {x+w-f+14} {y+f} H{x+w}" fill="#D6EAF8" stroke="{N}" stroke-width="{sw}" stroke-linejoin="round"/>\n')
+icons5 = {}
+icons5["bulk-file-downloader"] = doc(206, 60, 170, 210, 16, "#D6EAF8") + doc(146, 90, 170, 210, 16) + f'''
+    <rect x="176" y="170" width="90" height="14" rx="7" fill="{S}"/>
+    <rect x="176" y="200" width="110" height="14" rx="7" fill="{S}"/>
+    <rect x="176" y="230" width="70" height="14" rx="7" fill="{S}"/>
+    <path d="M84 300 V380 Q84 410 114 410 H398 Q428 410 428 380 V300" fill="none" stroke="{N}" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="350" cy="300" r="74" fill="{Y}" stroke="{N}" stroke-width="16"/>
+    <path d="M350 254 V336 M318 306 L350 338 L382 306" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+'''
+icons5["contact-social-links-finder"] = browser(46, 60, 300, 240, 18) + f'''
+    <rect x="80" y="140" width="150" height="18" rx="9" fill="{N}"/>
+    <rect x="80" y="176" width="200" height="14" rx="7" fill="{S}"/>
+    <rect x="80" y="206" width="160" height="14" rx="7" fill="{S}"/>
+    <rect x="200" y="230" width="250" height="176" rx="26" fill="{W}" stroke="{N}" stroke-width="18"/>
+    <path d="M212 246 L325 330 L438 246" fill="none" stroke="{N}" stroke-width="16" stroke-linejoin="round"/>
+    <circle cx="140" cy="370" r="66" fill="{G}" stroke="{W}" stroke-width="12"/>
+    <g transform="rotate(-45 140 370)" fill="none" stroke="{W}" stroke-width="12">
+      <rect x="92" y="352" width="58" height="36" rx="18"/><rect x="130" y="352" width="58" height="36" rx="18"/>
+    </g>
+    <circle cx="410" cy="230" r="44" fill="{Y}" stroke="{N}" stroke-width="12"/>
+    <text x="410" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="54" fill="{N}">@</text>
+'''
+icons5["bulk-lighthouse-audit"] = f'''
+    <polygon points="140,203 24,150 24,236" fill="#FCE3A0" opacity="0.8"/>
+    <polygon points="212,203 470,112 470,196" fill="#FCE3A0" opacity="0.8"/>
+    <path d="M150 230 L136 420 H216 L202 230 Z" fill="{W}" stroke="{N}" stroke-width="16" stroke-linejoin="round"/>
+    <path d="M147 272 L205 272 L208 312 L144 312 Z" fill="#D9534F"/>
+    <path d="M141 354 L211 354 L214 394 L138 394 Z" fill="#D9534F"/>
+    <path d="M136 420 L130 432 H222 L216 420" fill="{N}"/>
+    <rect x="140" y="176" width="72" height="54" rx="8" fill="{Y}" stroke="{N}" stroke-width="14"/>
+    <path d="M132 176 Q176 118 220 176 Z" fill="{N}" stroke="{N}" stroke-width="10" stroke-linejoin="round"/>
+    <circle cx="348" cy="320" r="104" fill="{W}" stroke="{N}" stroke-width="16"/>
+    <circle cx="348" cy="320" r="76" fill="none" stroke="#D6EAF8" stroke-width="22"/>
+    <path d="M348 244 A76 76 0 1 1 282 358" fill="none" stroke="{G}" stroke-width="22" stroke-linecap="round"/>
+    <text x="348" y="342" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="62" fill="{N}">92</text>
+'''
+icons5["ats-jobs-search"] = f'''
+    <rect x="132" y="56" width="104" height="80" rx="24" fill="none" stroke="{N}" stroke-width="22"/>
+    <rect x="58" y="116" width="252" height="176" rx="30" fill="{W}" stroke="{N}" stroke-width="22"/>
+    <path d="M68 186 Q184 220 300 186" fill="none" stroke="{N}" stroke-width="14"/>
+    <rect x="164" y="182" width="40" height="34" rx="8" fill="{Y}" stroke="{N}" stroke-width="10"/>
+    <rect x="104" y="312" width="200" height="34" rx="12" fill="{W}" stroke="{N}" stroke-width="12"/>
+    <rect x="118" y="323" width="12" height="12" rx="3" fill="{G}"/><rect x="142" y="322" width="120" height="14" rx="7" fill="{S}"/>
+    <rect x="104" y="360" width="200" height="34" rx="12" fill="{W}" stroke="{N}" stroke-width="12"/>
+    <rect x="118" y="371" width="12" height="12" rx="3" fill="{Y}"/><rect x="142" y="370" width="96" height="14" rx="7" fill="{S}"/>
+    <line x1="388" y1="324" x2="446" y2="382" stroke="{N}" stroke-width="40" stroke-linecap="round"/>
+    <circle cx="346" cy="270" r="84" fill="{W}" stroke="{N}" stroke-width="24"/>
+    <rect x="304" y="244" width="84" height="14" rx="7" fill="{N}"/>
+    <rect x="304" y="276" width="60" height="14" rx="7" fill="{G}"/>
+'''
+icons5["website-markdown-crawler"] = browser(46, 66, 250, 200, 16, 48) + f'''
+    <rect x="76" y="136" width="120" height="16" rx="8" fill="{N}"/>
+    <rect x="76" y="168" width="170" height="12" rx="6" fill="{S}"/>
+    <rect x="76" y="194" width="140" height="12" rx="6" fill="{S}"/>
+    <rect x="76" y="220" width="160" height="12" rx="6" fill="{S}"/>
+''' + doc(236, 170, 220, 260, 18) + f'''
+    <rect x="262" y="250" width="160" height="78" rx="14" fill="{N}"/>
+    <path d="M280 310 V268 L300 290 L320 268 V310" fill="none" stroke="{W}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M362 268 V308 M346 294 L362 310 L378 294" fill="none" stroke="{Y}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="262" y="376" font-family="Consolas, 'Courier New', monospace" font-weight="900" font-size="40" fill="{G}">#</text>
+    <rect x="292" y="356" width="110" height="14" rx="7" fill="{S}"/>
+    <rect x="262" y="390" width="140" height="12" rx="6" fill="{S}"/>
+    <path d="M150 290 Q150 340 220 346" fill="none" stroke="{Y}" stroke-width="18" stroke-linecap="round"/>
+    <polygon points="210,324 244,348 208,368" fill="{Y}" stroke="{Y}" stroke-width="8" stroke-linejoin="round"/>
+'''
+icons5["google-play-scraper"] = f'''
+    <rect x="100" y="56" width="220" height="384" rx="40" fill="{W}" stroke="{N}" stroke-width="22"/>
+    <circle cx="210" cy="86" r="8" fill="{N}"/>
+    <rect x="132" y="116" width="54" height="54" rx="14" fill="{G}"/>
+    <rect x="200" y="124" width="90" height="14" rx="7" fill="{N}"/><rect x="200" y="148" width="60" height="12" rx="6" fill="{S}"/>
+    <rect x="132" y="190" width="54" height="54" rx="14" fill="{Y}"/>
+    <rect x="200" y="198" width="80" height="14" rx="7" fill="{N}"/><rect x="200" y="222" width="70" height="12" rx="6" fill="{S}"/>
+    <rect x="132" y="264" width="54" height="54" rx="14" fill="{S}"/>
+    <rect x="200" y="272" width="90" height="14" rx="7" fill="{N}"/><rect x="200" y="296" width="50" height="12" rx="6" fill="{S}"/>
+    <rect x="270" y="268" width="186" height="164" rx="30" fill="{G}" stroke="{W}" stroke-width="12"/>
+    <rect x="304" y="362" width="28" height="46" rx="6" fill="{W}"/>
+    <rect x="346" y="334" width="28" height="74" rx="6" fill="{W}"/>
+    <rect x="388" y="300" width="28" height="108" rx="6" fill="{Y}"/>
+    <polygon points="318,288 324,302 339,303 328,313 331,328 318,320 305,328 308,313 297,303 312,302" fill="{Y}"/>
+'''
+for k, v in icons5.items():
+    open(f"{k}.svg", "w").write(HEAD + v + TAIL)
