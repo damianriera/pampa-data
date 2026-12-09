@@ -1,0 +1,38 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Website to Markdown Crawler output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Pages overview",
+            "description": "One row per page: title, description, words and tokens.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "markdown": {
+            "type": "string",
+            "title": "Markdown per page",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=markdown"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON with text and chunks)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "llmsFull": {
+            "type": "string",
+            "title": "llms-full.txt (all pages in one Markdown file)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/llms-full.txt"
+        },
+        "llmsIndex": {
+            "type": "string",
+            "title": "llms.txt (list of pages)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/llms.txt"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Pages that were skipped or failed",
+            "description": "Unreachable, blocked, robots.txt-disallowed, non-HTML and JavaScript-only pages (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

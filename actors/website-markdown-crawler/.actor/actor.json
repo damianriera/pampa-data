@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "website-markdown-crawler",
+    "title": "Website to Markdown Crawler for LLM, RAG and llms.txt",
+    "description": "Crawl a website, its sitemap or a URL list and get clean main content as Markdown and text for LLMs and RAG: title, description, headings, word and token counts, optional heading chunks, plus llms.txt and llms-full.txt files. Plain HTTP, fast and cheap: $0.80 per 1,000 pages.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 512,
+    "output": "./output_schema.json"
+}

@@ -1,0 +1,59 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["url", "title", "description", "wordCount", "tokenEstimate", "depth", "language", "extraction"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Page", "format": "link" },
+                    "title": { "label": "Title", "format": "text" },
+                    "description": { "label": "Description", "format": "text" },
+                    "wordCount": { "label": "Words", "format": "number" },
+                    "tokenEstimate": { "label": "Tokens (est.)", "format": "number" },
+                    "depth": { "label": "Depth", "format": "number" },
+                    "language": { "label": "Language", "format": "text" },
+                    "extraction": { "label": "Extraction", "format": "text" }
+                }
+            }
+        },
+        "markdown": {
+            "title": "Markdown",
+            "transformation": {
+                "fields": ["url", "title", "markdown"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Page", "format": "link" },
+                    "title": { "label": "Title", "format": "text" },
+                    "markdown": { "label": "Markdown", "format": "text" }
+                }
+            }
+        },
+        "metadata": {
+            "title": "Metadata and headings",
+            "transformation": {
+                "fields": ["url", "requestedUrl", "statusCode", "referrerUrl", "canonicalUrl", "publishedAt", "modifiedAt", "headings", "crawledAt"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "url": { "label": "Page", "format": "link" },
+                    "requestedUrl": { "label": "Requested URL", "format": "link" },
+                    "statusCode": { "label": "Status", "format": "number" },
+                    "referrerUrl": { "label": "Found on", "format": "link" },
+                    "canonicalUrl": { "label": "Canonical", "format": "link" },
+                    "publishedAt": { "label": "Published", "format": "date" },
+                    "modifiedAt": { "label": "Modified", "format": "date" },
+                    "headings": { "label": "Headings", "format": "array" },
+                    "crawledAt": { "label": "Crawled", "format": "date" }
+                }
+            }
+        }
+    }
+}

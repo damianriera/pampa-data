@@ -1,0 +1,22 @@
+{
+  "name": "contact-social-links-finder",
+  "version": "0.1.0",
+  "description": "Company contact finder: social profiles (LinkedIn, X, Facebook, Instagram, YouTube, TikTok, GitHub, Pinterest), role-based emails, phones, address and contact page of a list of websites.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "LIVE=1 node --test test/live.test.js"
+  },
+  "author": "pampa-data",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.8.0",
+    "cheerio": "^1.2.0"
+  }
+}
