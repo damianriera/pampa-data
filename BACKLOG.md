@@ -118,21 +118,8 @@ If 29 is built, idea 22 (Article Text Extractor) is covered by it._
   it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
 - Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
 
-## Proposed
-
-_Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Competitor numbers are 30-day users
-from the Apify Store API on 2026-12-07 (about 110 keyword searches plus the top 6,000 Actors by popularity). Ranked by
-expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
-Our website and domain niche is now mostly covered (ideas 8, 16, 23, 24, 29, 33, 36, 37), so this batch also looks at
-files and public-sector data. Also checked and dropped: keyword search volume and CPC (about 4,000 users across nine
-Actors, the leaders charge $0.0006 to $0.25 per keyword; the only clean source is DataForSEO at about $0.00006 per
-keyword, but DataForSEO's legal FAQ says its standard terms give no resale or redistribution right and a public endpoint
-needs a separate written agreement, so only with that agreement), a universal e-commerce product page extractor
-(apify/e-commerce-scraping-tool 714 users at $0.006, but 11 of 15 test shops answered 403 or 429 to plain requests from
-our cloud), EUIPO TMview trademarks (about 140 users, the search API answers "Request Rejected"), 10times trade shows
-(403, robots.txt disallows `/json/` and `/search/`), ESPN scores and sports injury reports (Disney terms forbid automated
-access), Fiverr gigs and Naukri, SEEK and Wellfound jobs (site terms), Yahoo Finance (terms), Shopify and WooCommerce
-store lead lists (need a web-scale crawl index and sell emails), URL unshorteners (leaders under 15 users)._
+_Approved by Damián on 2026-12-09 (ideas 38 and 39 from the 2026-12-07 Scout), built after 28 to 30 in this order.
+Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) from Damián before it can run live._
 
 ### 38. PageSpeed Insights and Core Web Vitals Bulk Checker (official Google API)
 - What: for a list of URLs, the Google PageSpeed Insights result for mobile and/or desktop: Lighthouse performance, SEO,
@@ -162,6 +149,22 @@ store lead lists (need a web-scale crawl index and sell emails), URL unshortener
   should take roughly 5 to 15 s, about $0.002 to $0.005. The Builder must measure this first and cap input size (for
   example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
 - Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
+
+## Proposed
+
+_Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Ideas 38 and 39 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-07 (about 110 keyword searches plus the top 6,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+Our website and domain niche is now mostly covered (ideas 8, 16, 23, 24, 29, 33, 36, 37), so this batch also looks at
+files and public-sector data. Also checked and dropped: keyword search volume and CPC (about 4,000 users across nine
+Actors, the leaders charge $0.0006 to $0.25 per keyword; the only clean source is DataForSEO at about $0.00006 per
+keyword, but DataForSEO's legal FAQ says its standard terms give no resale or redistribution right and a public endpoint
+needs a separate written agreement, so only with that agreement), a universal e-commerce product page extractor
+(apify/e-commerce-scraping-tool 714 users at $0.006, but 11 of 15 test shops answered 403 or 429 to plain requests from
+our cloud), EUIPO TMview trademarks (about 140 users, the search API answers "Request Rejected"), 10times trade shows
+(403, robots.txt disallows `/json/` and `/search/`), ESPN scores and sports injury reports (Disney terms forbid automated
+access), Fiverr gigs and Naukri, SEEK and Wellfound jobs (site terms), Yahoo Finance (terms), Shopify and WooCommerce
+store lead lists (need a web-scale crawl index and sell emails), URL unshorteners (leaders under 15 users)._
 
 ### 40. Site-wide SEO Audit Crawler (whole site, 0 to 100 score)
 - What: crawl a website from its home page or sitemap (up to a page limit), run our SEO On-Page Audit checks on every
