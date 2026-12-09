@@ -19,6 +19,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | Image OCR Text Extractor | [`actors/image-ocr-text-extractor`](actors/image-ocr-text-extractor) | Text from images by URL with Tesseract OCR in 26 languages: full text, lines and words with confidence and bounding boxes; images without text not charged. |
 | Bulk File Downloader | [`actors/bulk-file-downloader`](actors/bulk-file-downloader) | Download files from a list of URLs or another run's dataset to the key-value store or one ZIP, with real file type, SHA-256, name templates and type and size filters. |
 | Bulk Lighthouse Audit | [`actors/bulk-lighthouse-audit`](actors/bulk-lighthouse-audit) | Google Lighthouse on a list of URLs, mobile or desktop: performance, accessibility, best practices and SEO scores, Core Web Vitals, top issues with savings, HTML reports and optional real-user CrUX data. |
+| ATS Jobs Search | [`actors/ats-jobs-search`](actors/ats-jobs-search) | One search over the open jobs of thousands of companies on Greenhouse, Lever, Ashby and Workable (daily index): title keywords, location, remote, department, salary and date filters. |
 
 ## Working on an Actor
 
