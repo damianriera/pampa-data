@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "bulk-file-downloader",
+    "title": "Bulk File Downloader: URLs to Files or ZIP",
+    "description": "Download files in bulk from a list of URLs or from another Actor's dataset: PDFs, images, documents, CSV, audio, video, archives. Save each file with a download link, or all of them in one ZIP. File name templates, type and size filters, SHA-256, retries. $1 per 1,000 files.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}

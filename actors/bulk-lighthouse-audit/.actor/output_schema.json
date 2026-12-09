@@ -1,0 +1,35 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Bulk Lighthouse Audit output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Scores and Core Web Vitals",
+            "description": "One row per URL and device with the four Lighthouse scores, LCP, CLS, TBT and the report link.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "issues": {
+            "type": "string",
+            "title": "Issues to fix",
+            "description": "Top performance issues with estimated savings and failed accessibility, best-practice and SEO checks.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=issues"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "reports": {
+            "type": "string",
+            "title": "Lighthouse reports",
+            "description": "The HTML (and optional JSON) reports in the run's key-value store.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/keys"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Pages that could not be audited",
+            "description": "HTTP errors, unreachable hosts and timeouts (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}
