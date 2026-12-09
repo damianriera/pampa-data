@@ -1,0 +1,31 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Apps",
+            "transformation": {
+                "fields": ["iconUrl", "name", "developer", "rating", "ratingCount", "installs", "formattedPrice", "primaryGenre", "version", "currentVersionReleaseDate", "country", "source", "position", "url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "iconUrl": { "label": "Icon", "format": "image" },
+                    "name": { "label": "App", "format": "text" },
+                    "developer": { "label": "Developer", "format": "text" },
+                    "rating": { "label": "Rating", "format": "number" },
+                    "ratingCount": { "label": "Ratings", "format": "number" },
+                    "installs": { "label": "Installs", "format": "text" },
+                    "formattedPrice": { "label": "Price", "format": "text" },
+                    "primaryGenre": { "label": "Genre", "format": "text" },
+                    "version": { "label": "Version", "format": "text" },
+                    "currentVersionReleaseDate": { "label": "Last update", "format": "date" },
+                    "country": { "label": "Country", "format": "text" },
+                    "source": { "label": "Found via", "format": "text" },
+                    "position": { "label": "Position", "format": "number" },
+                    "url": { "label": "Google Play link", "format": "link" }
+                }
+            }
+        }
+    }
+}

@@ -102,21 +102,6 @@ If 29 is built, idea 22 (Article Text Extractor) is covered by it._
 - Legal note: the user picks the sites; README says the text is for their own analysis or RAG and to respect copyright.
 - Suggested price: $0.0008 per page, no start fee (half of Apify's web-fetch). Expected users: 20 to 40 per month.
 
-### 30. Google Play Apps Scraper (app details, no reviews)
-- What: Android app details by app ID or Play URL, by developer page, or from category/top-chart pages: name,
-  developer, category, rating, rating count, installs bucket, price and in-app purchases, content rating, last updated,
-  version, Android version, size when shown, release date, ads flag, short description, screenshots and icon URLs,
-  developer website. The Android twin of our Apple App Store Scraper, with the same output schema where possible so
-  the two can be merged. No reviews (reviewer names are personal data).
-- Scores: demand 4, competition 3, access 4, legal 4, cost 5.
-- Main competitor: automation-lab/google-play-scraper, 305 users, 5.0 (3 reviews), $0.0007 per app + $0.001 start.
-  solidcode/google-play-apps-scraper has 187 users, no reviews, $0.0006 + $0.01 start; curious_coder/google-play-scraper
-  128 users, 4.65 (12 reviews), $0.0003, last updated 2026-07-27; epctex 57 users, 5.0 (11 reviews), $0.001 per app.
-- Access: a details page returned 200 to a plain request with `ratingValue`, `ratingCount` and the installs bucket in
-  the HTML. robots.txt disallows `/store/search`, `/store/apps/datasafety` and `/store/xhr`, so we never use search,
-  only details, developer and category pages. Google's terms ban automated access that ignores robots.txt; we follow
-  it. Pages are about 1.3 MB, so keep concurrency polite and back off on 429 (no proxy rotation to get around limits).
-- Suggested price: $0.0004 per app, no start fee. Expected users: 20 to 35 per month.
 
 ## Proposed
 
@@ -353,6 +338,7 @@ monthly users. Scores as above (5 is best)._
 | Favicon and Logo Extractor | `actors/favicon-logo-extractor` | 2026-11-27 | https://apify.com/pampa-data/favicon-logo-extractor |
 | Website Screenshot Generator (full page, mobile, PDF) | `actors/website-screenshot-generator` | 2026-11-30 | https://apify.com/pampa-data/website-screenshot-generator |
 | Image OCR Text Extractor (26 languages) | `actors/image-ocr-text-extractor` | 2026-12-01 | https://apify.com/pampa-data/image-ocr-text-extractor |
+| Google Play Apps Scraper (details, developer and category pages) | `actors/google-play-scraper` | 2026-12-09 | https://apify.com/pampa-data/google-play-scraper (private until published) |
 
 ## Rejected
 
