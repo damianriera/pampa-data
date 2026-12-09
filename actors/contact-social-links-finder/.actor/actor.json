@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "contact-social-links-finder",
+    "title": "Website Contact & Social Links Finder (Company Level)",
+    "description": "Find a company's LinkedIn, X, Facebook, Instagram, YouTube, TikTok and GitHub pages, role emails (info@, sales@), phones, address and contact page from its website. Personal data dropped. $2 per 1,000 sites.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}
