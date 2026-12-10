@@ -114,6 +114,96 @@ _Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), b
 
 ## Proposed
 
+_Niche Scout 2026-12-10. Numbered 43 to 47, after the 2026-12-07 batch (38 to 42). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-10 (about 90 keyword searches plus the top 10,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+This batch builds on what we already own (Tranco data, the contact, logo and tech stack code, the ATS jobs index) and on
+the B2B "enrich a list of companies" demand. Also checked and dropped: Adobe Stock search (kawsar/adobe-stock-scraper
+has 1,444 users, but stock.adobe.com answers 403 to plain requests), CENDOJ Spanish case law (legaltech/cendoj 175
+users, but CGPJ rules restrict bulk and commercial reuse of court decisions), France Travail job offers API (about 210
+users across three Actors, but we found no licence that allows commercial redistribution of the offers), Reed,
+HelloWork, InfoJobs, Computrabajo, Bumeran and Gupy job boards (site terms, 401 or 403; same reason as the job boards
+dropped before), GitHub trending (about 150 users across four Actors; github.com and api.github.com answer 403 from our
+cloud), Meta, LinkedIn and TikTok ad libraries (huge demand, but the platforms' terms forbid scraping), Shazam and
+Spotify play counts (unofficial APIs), Python code runners (Apify's own free AI Code Sandbox has 605 users), website
+change monitors (leader 12 users) and username or email OSINT (personal data)._
+
+### 43. Website Traffic Rank Checker (Chrome CrUX and Tranco, open data)
+- What: for a list of domains, return the Chrome UX Report popularity bucket (top 1K, 10K, 100K or 1M origins,
+  global), its month-by-month history, the Tranco rank we already use in Actor 2, the rank trend, and an "estimated
+  monthly visits" range derived from the bucket (clearly labelled as an estimate). Optional per-country buckets (top 1K
+  to 1M in each country) from the public CrUX BigQuery country table, refreshed monthly into a shared index like the ATS
+  one. Title and README aimed at people who search "website traffic checker" and "Similarweb alternative".
+- Scores: demand 4, competition 3, access 4, legal 5, cost 5.
+- Main competitor: the Similarweb scrapers, about 4,000 users together: tri_angle/fast-similarweb-scraper 1,447 users,
+  5.0 (6 reviews), $0.002; tri_angle/similarweb-scraper 731, 4.6 (9), $0.013; trakk/similarweb-scraper 445, $0.0005;
+  radeance/similarweb-scraper 216, 3.4 (10), $0.008. They depend on data.similarweb.com, which answers 403 to automated
+  requests and whose terms forbid it (our 2026-11-10 rejection), so they break and can be shut down. Ours is legal and
+  stable, but gives ranks, not exact visits.
+- Access: the CrUX global top 1 million is mirrored monthly at raw.githubusercontent.com/zakird/crux-top-lists (200,
+  8.8 MB gzip, tested 2026-12-10); Google publishes CrUX data under CC BY 4.0 (attribution in the README). Country lists
+  need one BigQuery query a month (free tier) with the Google Cloud project Damián creates for idea 38.
+- Suggested price: $0.001 per domain. Expected users: 15 to 30 per month.
+
+### 44. Company Enrichment by Domain (public website, no LinkedIn)
+- What: for a list of company domains, return one clean row per company from its own public website and open data:
+  company name (JSON-LD Organization, og:site_name, title), description, logo and favicon, company-level emails and
+  phones, address and country (JSON-LD, imprint, ccTLD), language, social links (LinkedIn company page URL, X,
+  Facebook, Instagram, YouTube, GitHub), tech stack summary, Tranco and CrUX popularity, and for larger companies
+  Wikidata facts (founded, headquarters, industry, employees, stock ticker, parent). Reuses the code of Actors 5, 11
+  and 15. Personal names and personal emails are left out, as in Actor 15.
+- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
+- Main competitor: bestscrapers/linkedin-company-by-domain, 435 users, no reviews, $0.008, not updated since
+  2026-05-14 (it reads LinkedIn, whose terms forbid scraping). foxlabs/company-enrichment 79 users, 5.0 (1 review),
+  $0.001; b2bsearch/domain-to-company 54 users, $0.0065. None returns website, socials, tech and open-data facts in
+  one row.
+- Access: plain GETs on the company's home page and a few linked pages (same as Actors 5, 11 and 15); Wikidata SPARQL
+  answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
+- Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
+
+### 45. Company Name to Website Finder (official domain from a company name)
+- What: turn a list of company names (with optional country or city) into each company's official website and domain,
+  with a 0 to 100 confidence score and the reason (Wikidata match, home page title or JSON-LD name match, domain guess
+  check, popularity tie-break). No search engine: candidates come from Wikidata (official website, P856), name plus
+  common TLD guesses (name.com, name.io, name.co.uk, name.com.ar and so on) checked by DNS and one home page fetch, and
+  Tranco and CrUX ranks to break ties. Natural first step before idea 44 and Actors 5, 11 and 15.
+- Scores: demand 3, competition 4, access 4, legal 5, cost 5.
+- Main competitor: datagleaner/company-domain-finder, 86 users, no reviews, $0.001, 6,342 runs in 30 days (heavy use by
+  a few users), created 2026-10-21 and also based on Wikidata and registries. haketa/bulk-company-domain 35 users
+  ($0.0009), hydrafetch/company-website-finder 20 users ($0.008).
+- Access: Wikidata SPARQL 200; the Wikidata wbsearchentities API answered 429 from our shared cloud IP, so the build
+  should use SPARQL's MediaWiki search service, pace requests and send a descriptive User-Agent. Domain guesses are
+  plain DNS lookups and one GET per candidate.
+- Suggested price: $0.002 per company. Expected users: 8 to 15 per month.
+
+### 46. Phone Number Validator and Formatter (bulk, offline)
+- What: for a list or dataset column of phone numbers (with an optional default country), return whether each number
+  is valid and possible, E.164, international and national formats, country and region, line type (mobile, fixed line,
+  toll free, VoIP and so on), original carrier where the numbering plan tells it, and time zones. Uses Google's
+  libphonenumber data (Apache 2.0) offline: no lookup of who owns a number, no live carrier query, nothing stored after
+  the run. Handy after Google Maps or contact scrapes (ours included) to clean CRM lists.
+- Scores: demand 2, competition 4, access 5, legal 4, cost 5.
+- Main competitor: checkthatphone/phone-validator, 366 users, 5.0 (3 reviews), $0.01, but it sells live US and Canada
+  carrier and TCPA litigator lookups from paid data (its description says it is "not an offline format check").
+  memo23/phone-enrichment 83 users ($0.001), khadinakbar/phone-number-lookup-api 30 users, 1.0 (3 reviews), $0.025,
+  scrapersdelight/phone-number-validator-scraper 14 users ($0.001).
+- Access: no network calls; the `phonenumbers` (Python) or `libphonenumber-js` package. The numbers are data the user
+  already has; the README says so and we keep nothing.
+- Suggested price: $0.0005 per number. Expected users: 5 to 10 per month.
+
+### 47. Company Hiring Tracker (hiring signals from the ATS jobs index)
+- What: for a list of companies (names, domains or ATS board links) or a filter (country, department, remote), return
+  one row per company with open jobs in total and by department, location, seniority and remote type, jobs added and
+  removed since the last run or in the last 7 and 30 days, the newest titles, and salary ranges when published. Runs on
+  the shared daily index of idea 28 (ATS Jobs Search), so the extra cost is almost nothing. Aimed at sales teams and
+  recruiting agencies looking for "who is hiring for X".
+- Scores: demand 2, competition 5, access 5, legal 5, cost 5.
+- Main competitor: no direct Actor. Closest are fantastic-jobs/career-site-job-listing-api (1,666 users, $0.012 per
+  job; it sells jobs, not company signals) and johnvc/greenhouse-job-board-api (15 users, $0.001).
+- Access: our own index (Greenhouse, Lever, Ashby and Workable public job board feeds).
+- Suggested price: $0.003 per company. Expected users: 5 to 10 per month.
+
+
 _Niche Scout 2026-12-07. Numbered 38 to 42, after the 2026-12-03 batch (33 to 37). Ideas 38 and 39 were approved on 2026-12-09 and moved to **Approved**. Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-07 (about 110 keyword searches plus the top 6,000 Actors by popularity). Ranked by
 expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
