@@ -27,7 +27,9 @@ Idea 28 (ATS Jobs Search) was built on 2026-12-07, idea 29 (Website to Markdown 
 
 
 _Approved by Damián on 2026-12-09 (ideas 38 and 39 from the 2026-12-07 Scout), built after 28 to 30 in this order.
-Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) from Damián before it can run live._
+Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) from Damián before it can run live
+(on 2026-12-10 the keyless API still answered 429 and CrUX 403, so the Builder skipped it). Idea 39 (AI Image Upscaler)
+was rejected by the Builder on 2026-12-10 because of its cost; see **Rejected**._
 
 ### 38. PageSpeed Insights and Core Web Vitals Bulk Checker (official Google API)
 - What: for a list of URLs, the Google PageSpeed Insights result for mobile and/or desktop: Lighthouse performance, SEO,
@@ -44,19 +46,6 @@ Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) fro
   create a free Google Cloud API key (25,000 PSI queries a day) and store it as an Actor secret; the CrUX API needs the
   same key. Each PSI call takes 10 to 30 s, so the Actor runs 10 to 20 calls in parallel at 256 MB.
 - Suggested price: $0.0015 per URL and device. Expected users: 15 to 25 per month.
-
-### 39. AI Image Upscaler (2x and 4x, CPU)
-- What: for image URLs or an Apify dataset, upscale photos, product shots, logos or anime art 2x or 4x with a small
-  open Real-ESRGAN model (realesr-general-x4v3, BSD-3 licence) through ONNX Runtime, with optional denoise, output as
-  PNG, JPEG or WebP to the key-value store with a public link. One row per image with input and output size and the link.
-  Fits our image family (Image Converter, Image OCR, Bulk File Downloader) and reuses their download and output code.
-- Scores: demand 3, competition 4, access 5, legal 5, cost 2.
-- Main competitor: danitn11/pisa-sr-image-upscaler, 313 users, no reviews, $0.02 per image. sherwood (11 users, $0.012)
-  and kantolabs (9 users, $0.01) are far behind.
-- Access: user-supplied images only, no scraping. Cost is the risk: on Apify, 4 GB gives 1 CPU, and a 512 px image at 4x
-  should take roughly 5 to 15 s, about $0.002 to $0.005. The Builder must measure this first and cap input size (for
-  example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
-- Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
 
 _Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order._
 
@@ -472,4 +461,5 @@ monthly users. Scores as above (5 is best)._
 | Y Combinator companies directory | ycombinator.com robots.txt disallows `/companies?*` (the filtered directory) and the leaders sell founder emails; leader memo23 has 68 users (2026-11-19). |
 | Remote Jobs Aggregator (Himalayas, Remotive, Remote OK, Arbeitnow, Jobicy) | The APIs answer plain requests, but the terms of the main sources forbid passing their jobs to third parties: Himalayas API terms (section 113c) ban giving jobs to "other job boards, aggregators"; Remotive's API notice bans submitting jobs to third-party sites and its robots.txt disallows `/api/*`; Jobicy's terms forbid reselling or redistributing its content without written consent. Remote OK (about 100 recent jobs) and Arbeitnow (mostly German onsite jobs, website terms say non-commercial) alone are too thin for a paid Actor (2026-11-17). |
 | SmartRecruiters and Recruitee sources (part of ATS Jobs Search) | api.smartrecruiters.com robots.txt disallows everything except LinkedInBot. Recruitee's careers API answers today, but its docs say a token becomes mandatory on 10 February 2027 and it then returns 401 without one. The Actor ships with Greenhouse, Lever, Ashby and Workable (2026-12-07). |
+| AI Image Upscaler (idea 39, Real-ESRGAN realesr-general-x4v3 on CPU) | Built and measured on Apify on 2026-12-10 (private test Actor `ai-image-upscaler`): a 1024x772 photo (0.79 MP) to 4x cost $0.0082 at 4 GB (30 s), $0.0077 at 2 GB and $0.0057 at 1 GB (98 s, 420 MB peak), so about $0.007 per input megapixel. That is 57 to 85% of the approved $0.01 per image (rule: at most 30%), and still 35% or more of the leader's $0.02. An int8 model was 1.7x faster but changed the output a lot (29 dB PSNR against the full model), so quality would drop. The only price that passes is per size, about $0.007 per started 0.25 MP of input (cheaper than the leader for small images, $0.028 for 1 MP); that needs Damián's re-approval. Code kept in project files `apify-actors/ai-image-upscaler-wip/` (2026-12-10). |
 | Substack Newsletter Posts Scraper | The `/api/v1/archive` endpoint answers plain requests and robots.txt allows it, but Substack's Terms of Use (Acceptable Use Policy) forbid using Substack in a way that "crawls, scrapes, or spiders any page, data, or portion of Substack (through use of manual or automated means)" and copying or storing "any significant portion of the content". A paid post scraper is exactly that. Publications' public RSS feeds stay usable through idea 9 (RSS and Atom Feed Reader) (2026-11-18). |
