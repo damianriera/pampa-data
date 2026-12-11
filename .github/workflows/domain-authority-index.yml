@@ -1,0 +1,44 @@
+name: Domain authority index
+
+# Rebuilds the Domain Authority Checker lookup index when Common Crawl publishes a new domain-level
+# web graph (about every 3 months) and uploads it to the Apify key-value store "domain-authority-index".
+# Runs weekly and exits in seconds when the uploaded index already has the newest release.
+# Needs the repository secret APIFY_TOKEN.
+
+on:
+  schedule:
+    - cron: '23 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      release:
+        description: Web graph release (for example cc-main-2026-sep-oct-nov), or latest
+        required: false
+        default: latest
+
+concurrency: domain-authority-index
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: actors/domain-authority-checker
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space (the build needs about 25 GB)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install 'duckdb>=1.1'
+      - name: Build index
+        id: build
+        run: python3 tools/build_index.py --release "${{ inputs.release || 'latest' }}" --workdir "$HOME/cc" --skip-if-current --memory 12GB
+      - name: Upload index
+        if: steps.build.outputs.skip != 'true'
+        run: python3 tools/build_index.py --release "${{ inputs.release || 'latest' }}" --workdir "$HOME/cc" --upload
