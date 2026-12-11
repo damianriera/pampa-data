@@ -1,0 +1,21 @@
+{
+    "title": "Domain Authority Checker",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "domains": {
+            "title": "Domains or URLs",
+            "type": "array",
+            "description": "Websites to check, one per line. Full URLs and subdomains are fine: they are reduced to the registrable domain (blog.hubspot.com becomes hubspot.com). Up to 100,000 per run.",
+            "editor": "stringList",
+            "prefill": ["github.com", "mercadolibre.com.ar", "bbc.co.uk", "apify.com"]
+        },
+        "includeTrancoRank": {
+            "title": "Include Tranco top 1M rank",
+            "type": "boolean",
+            "description": "Adds the domain's rank in today's Tranco top 1 million popularity list (a traffic-based signal next to the link-based score). Adds a few seconds per run.",
+            "default": true
+        }
+    },
+    "required": ["domains"]
+}

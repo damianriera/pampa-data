@@ -1,0 +1,21 @@
+{
+  "release": "cc-main-2026-sep-oct-nov",
+  "releaseUrl": "https://data.commoncrawl.org/projects/hyperlinkgraph/cc-main-2026-sep-oct-nov/index.html",
+  "builtAt": "2026-12-11T13:35:22+00:00",
+  "shardBits": 14,
+  "columns": [
+    "domain",
+    "hcPos",
+    "hcVal",
+    "prPos",
+    "prVal",
+    "hosts",
+    "refDomains"
+  ],
+  "totalDomainsInGraph": 145593231,
+  "domainsInIndex": 59618808,
+  "maxRefDomains": 17949419,
+  "minRefDomains": 2,
+  "shards": 16384,
+  "bytes": 1561685792
+}

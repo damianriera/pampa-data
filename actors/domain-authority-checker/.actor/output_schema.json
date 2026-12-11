@@ -1,0 +1,28 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Domain Authority Checker output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Authority scores",
+            "description": "One item per domain found in the web graph: authority score, referring domains, centrality and PageRank ranks.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "notFound": {
+            "type": "string",
+            "title": "Domains with no links (score 0, not charged)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/NOT_FOUND"
+        },
+        "invalidInputs": {
+            "type": "string",
+            "title": "Skipped inputs",
+            "description": "Values that are not valid public domains (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}
