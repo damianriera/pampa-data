@@ -259,3 +259,21 @@ icons5["google-play-scraper"] = f'''
 '''
 for k, v in icons5.items():
     open(f"{k}.svg", "w").write(HEAD + v + TAIL)
+
+# Added 2026-12-14
+icons6 = {}
+icons6["domain-authority-checker"] = f'''
+    <circle cx="190" cy="196" r="128" fill="{W}" stroke="{N}" stroke-width="20"/>
+    <ellipse cx="190" cy="196" rx="56" ry="128" fill="none" stroke="{N}" stroke-width="14"/>
+    <line x1="62" y1="196" x2="318" y2="196" stroke="{N}" stroke-width="14"/>
+    <path d="M80 130 Q190 156 300 130 M80 262 Q190 236 300 262" fill="none" stroke="{N}" stroke-width="12"/>
+    <g transform="rotate(-45 150 372)" fill="none" stroke="{N}" stroke-width="16">
+      <rect x="86" y="348" width="76" height="48" rx="24" fill="{W}"/><rect x="138" y="348" width="76" height="48" rx="24"/>
+    </g>
+    <path d="M352 224 L444 258 V330 Q444 398 352 440 Q260 398 260 330 V258 Z" fill="{G}" stroke="{W}" stroke-width="12" stroke-linejoin="round"/>
+    <path d="M352 224 L444 258 V330 Q444 398 352 440 Q260 398 260 330 V258 Z" fill="none" stroke="{N}" stroke-width="6" stroke-linejoin="round" opacity="0.5"/>
+    <text x="352" y="358" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="78" fill="{W}">87</text>
+    <rect x="312" y="378" width="80" height="14" rx="7" fill="{Y}"/>
+'''
+for k, v in icons6.items():
+    open(f"{k}.svg", "w").write(HEAD + v + TAIL)
