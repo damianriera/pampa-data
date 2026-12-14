@@ -58,27 +58,8 @@ Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) fro
   example 1.5 MP in, 4x out); if the cost is above 30% of the price, stop and record it under **Rejected**.
 - Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
 
-_Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order._
-
-### 33. Domain Authority Checker (Common Crawl web graph, open data)
-- What: for a list of domains, an open "domain authority" score from 0 to 100 plus the raw numbers behind it, from the
-  Common Crawl domain-level web graph (145.6 million domains, 1.7 billion links, a new release every quarter):
-  harmonic centrality rank and value, PageRank rank and value, number of referring domains (in-degree, computed from the
-  edges file), number of hosts, and the Tranco rank from our Website Popularity Rank code. One row per domain; unknown
-  domains get score 0 and are not charged. Positioned as the free-data alternative to Moz DA and Ahrefs DR, which the
-  leaders get by scraping those tools. Cross-sells with Website Popularity Rank and SEO On-Page Audit.
-- How: a quarterly GitHub Actions job downloads `domain-ranks.txt.gz` (2.5 GiB) and `domain-edges.txt.gz` (6.6 GiB),
-  counts in-links per domain, and uploads a sharded lookup (top 20 to 30 million domains, about 1 GB) to the owner's
-  Apify key-value store. The Actor only reads the shards it needs, so each run is a few HTTP reads.
-- Scores: demand 4, competition 4, access 4, legal 4, cost 5.
-- Main competitor: omkar-cloud/moz-domain-authority-checker, 284 users, no reviews, $0.001 per domain (5,000 free per
-  month). datascraperes/bulk-domain-rating-checker has 242 users, no reviews, $0.0005 per domain (Ahrefs DR), not
-  updated since 2026-10-03; radeance/moz-scraper 68 users ($0.01 + $0.005 start); pro100chok/semrush-scraper 1,053 users
-  but 3.0 rating at $0.015.
-- Access: data.commoncrawl.org answered 200 to plain requests, including byte ranges of the ranks file (columns
-  `harmonicc_pos, harmonicc_val, pr_pos, pr_val, host_rev, n_hosts`). The Common Crawl terms allow commercial use; the
-  data is about domains, not people.
-- Suggested price: $0.0005 per domain. Expected users: 20 to 40 per month.
+_Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order.
+Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits for the Google API key and idea 39 waits for PR #49; see **Built**._
 
 ### 34. Shopify Store Analyzer (store level, from a list of domains)
 - What: for a list of store URLs or domains, check whether each one runs Shopify and return store-level data from the
@@ -451,6 +432,7 @@ monthly users. Scores as above (5 is best)._
 | ATS Jobs Search (Greenhouse, Lever, Ashby, Workable index, idea 28) | `actors/ats-jobs-search` | 2026-12-07 | https://apify.com/pampa-data/ats-jobs-search |
 | Website to Markdown Crawler for LLM, RAG and llms.txt (idea 29) | `actors/website-markdown-crawler` | 2026-12-08 | https://apify.com/pampa-data/website-markdown-crawler (private until published) |
 | Google Play Apps Scraper (details, developer and category pages) | `actors/google-play-scraper` | 2026-12-09 | https://apify.com/pampa-data/google-play-scraper (private until published) |
+| Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
 
 ## Rejected
 

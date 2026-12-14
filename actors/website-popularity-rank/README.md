@@ -69,6 +69,7 @@ You pay per domain in the results, including domains that are not in the top 1M 
 
 ### Related Actors
 
+- [Domain Authority Checker](https://apify.com/pampa-data/domain-authority-checker): open 0-100 authority score and referring domains of the same domains, from the Common Crawl web graph.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): search interest over time for keywords and brands.
 - [Company Jobs Scraper](https://apify.com/pampa-data/company-jobs-scraper): open jobs of the companies behind the domains you check, from Greenhouse, Lever, Ashby and Workday.
 - [Keyword Suggestions Scraper](https://apify.com/pampa-data/keyword-suggestions-scraper): long-tail keyword ideas from Google, YouTube and Bing autocomplete for the niches you research.

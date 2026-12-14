@@ -23,6 +23,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | Bulk Lighthouse Audit | [`actors/bulk-lighthouse-audit`](actors/bulk-lighthouse-audit) | Google Lighthouse on a list of URLs, mobile or desktop: performance, accessibility, best practices and SEO scores, Core Web Vitals, top issues with savings, HTML reports and optional real-user CrUX data. |
 | ATS Jobs Search | [`actors/ats-jobs-search`](actors/ats-jobs-search) | One search over the open jobs of thousands of companies on Greenhouse, Lever, Ashby and Workable (daily index): title keywords, location, remote, department, salary and date filters. |
 | Website to Markdown Crawler | [`actors/website-markdown-crawler`](actors/website-markdown-crawler) | Crawl a website, sitemap or URL list into clean main-content Markdown and text for LLMs and RAG, with heading chunks, token counts, llms.txt and llms-full.txt. |
+| Domain Authority Checker | [`actors/domain-authority-checker`](actors/domain-authority-checker) | Open 0-100 authority score, referring domains, harmonic centrality and PageRank ranks of up to 100,000 domains from the Common Crawl web graph (quarterly index), plus Tranco rank. |
 
 ## Working on an Actor
 

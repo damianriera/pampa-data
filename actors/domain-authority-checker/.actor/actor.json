@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "domain-authority-checker",
+    "title": "Domain Authority Checker: Bulk DA Score & Referring Domains",
+    "description": "Bulk domain authority checker from open data: a 0-100 authority score, referring domains count, harmonic centrality and PageRank ranks from the Common Crawl web graph (145M+ domains), plus Tranco rank. A Moz DA and Ahrefs DR alternative for up to 100,000 domains per run. $0.50 per 1,000 domains.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}

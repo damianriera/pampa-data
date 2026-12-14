@@ -1,0 +1,27 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Authority scores",
+            "transformation": {
+                "fields": ["domain", "authorityScore", "tier", "referringDomains", "harmonicCentralityRank", "pageRankRank", "topPercent", "trancoRank", "subdomainsCrawled", "graphRelease"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "authorityScore": { "label": "Authority score (0-100)", "format": "number" },
+                    "tier": { "label": "Tier", "format": "text" },
+                    "referringDomains": { "label": "Referring domains", "format": "number" },
+                    "harmonicCentralityRank": { "label": "Centrality rank", "format": "number" },
+                    "pageRankRank": { "label": "PageRank rank", "format": "number" },
+                    "topPercent": { "label": "Top %", "format": "number" },
+                    "trancoRank": { "label": "Tranco rank", "format": "number" },
+                    "subdomainsCrawled": { "label": "Subdomains", "format": "number" },
+                    "graphRelease": { "label": "Graph release", "format": "text" }
+                }
+            }
+        }
+    }
+}
