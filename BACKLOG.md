@@ -34,7 +34,7 @@ Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) fro
   accessibility and best-practices scores, lab metrics (LCP, CLS, TBT, FCP, Speed Index), the top opportunities with
   estimated savings, and the real-user Core Web Vitals from the Chrome UX Report (field LCP, INP, CLS, pass or fail,
   for the URL and for the whole origin). One row per URL and device. Schedulable to track scores over time.
-- Why next to idea 24: our Bulk Lighthouse Audit runs Chrome on Apify ($0.012 per audit, ~$0.010 cost). Google runs
+- Why next to idea 24: our Bulk Lighthouse Audit runs Chrome on Apify ($0.015 per audit, ~$0.010 cost). Google runs
   this one on its own servers, so it is about 10 times cheaper, faster, and adds real-user field data. The two READMEs
   link to each other (local runs for pages Google cannot reach, PSI for bulk).
 - Scores: demand 3, competition 4, access 4, legal 4, cost 5.
@@ -93,21 +93,8 @@ Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits f
   category filters). These feeds are published by Apple for marketing use and carry no personal data.
 - Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
 
-## Proposed
-
-_Niche Scout 2026-12-10. Numbered 43 to 47, after the 2026-12-07 batch (38 to 42). Competitor numbers are 30-day users
-from the Apify Store API on 2026-12-10 (about 90 keyword searches plus the top 10,000 Actors by popularity). Ranked by
-expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
-This batch builds on what we already own (Tranco data, the contact, logo and tech stack code, the ATS jobs index) and on
-the B2B "enrich a list of companies" demand. Also checked and dropped: Adobe Stock search (kawsar/adobe-stock-scraper
-has 1,444 users, but stock.adobe.com answers 403 to plain requests), CENDOJ Spanish case law (legaltech/cendoj 175
-users, but CGPJ rules restrict bulk and commercial reuse of court decisions), France Travail job offers API (about 210
-users across three Actors, but we found no licence that allows commercial redistribution of the offers), Reed,
-HelloWork, InfoJobs, Computrabajo, Bumeran and Gupy job boards (site terms, 401 or 403; same reason as the job boards
-dropped before), GitHub trending (about 150 users across four Actors; github.com and api.github.com answer 403 from our
-cloud), Meta, LinkedIn and TikTok ad libraries (huge demand, but the platforms' terms forbid scraping), Shazam and
-Spotify play counts (unofficial APIs), Python code runners (Apify's own free AI Code Sandbox has 605 users), website
-change monitors (leader 12 users) and username or email OSINT (personal data)._
+_Approved by Damián on 2026-12-14 (ideas 43 and 44 from the 2026-12-10 Scout), built after 33 to 35 in this order.
+Ideas 45 to 47 stay in **Proposed**._
 
 ### 43. Website Traffic Rank Checker (Chrome CrUX and Tranco, open data)
 - What: for a list of domains, return the Chrome UX Report popularity bucket (top 1K, 10K, 100K or 1M origins,
@@ -141,6 +128,22 @@ change monitors (leader 12 users) and username or email OSINT (personal data)._
 - Access: plain GETs on the company's home page and a few linked pages (same as Actors 5, 11 and 15); Wikidata SPARQL
   answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
 - Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
+
+## Proposed
+
+_Niche Scout 2026-12-10. Numbered 43 to 47, after the 2026-12-07 batch (38 to 42). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-10 (about 90 keyword searches plus the top 10,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+This batch builds on what we already own (Tranco data, the contact, logo and tech stack code, the ATS jobs index) and on
+the B2B "enrich a list of companies" demand. Also checked and dropped: Adobe Stock search (kawsar/adobe-stock-scraper
+has 1,444 users, but stock.adobe.com answers 403 to plain requests), CENDOJ Spanish case law (legaltech/cendoj 175
+users, but CGPJ rules restrict bulk and commercial reuse of court decisions), France Travail job offers API (about 210
+users across three Actors, but we found no licence that allows commercial redistribution of the offers), Reed,
+HelloWork, InfoJobs, Computrabajo, Bumeran and Gupy job boards (site terms, 401 or 403; same reason as the job boards
+dropped before), GitHub trending (about 150 users across four Actors; github.com and api.github.com answer 403 from our
+cloud), Meta, LinkedIn and TikTok ad libraries (huge demand, but the platforms' terms forbid scraping), Shazam and
+Spotify play counts (unofficial APIs), Python code runners (Apify's own free AI Code Sandbox has 605 users), website
+change monitors (leader 12 users) and username or email OSINT (personal data)._
 
 ### 45. Company Name to Website Finder (official domain from a company name)
 - What: turn a list of company names (with optional country or city) into each company's official website and domain,

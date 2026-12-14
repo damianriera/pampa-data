@@ -1,6 +1,6 @@
 ## Bulk Lighthouse Audit: Core Web Vitals and PageSpeed for Many URLs
 
-**Run Google Lighthouse on hundreds of pages at once** and get the PageSpeed scores, Core Web Vitals and the top fixes for each one, in a table you can export. Pay **$12 per 1,000 audits**, with no PageSpeed Insights API quota to fight.
+**Run Google Lighthouse on hundreds of pages at once** and get the PageSpeed scores, Core Web Vitals and the top fixes for each one, in a table you can export. Pay **$15 per 1,000 audits**, with no PageSpeed Insights API quota to fight.
 
 Paste a list of URLs, pick mobile, desktop or both, and get one row per page with its **performance, accessibility, best practices and SEO scores (0 to 100)**, **LCP, CLS, TBT, FCP and Speed Index**, page weight and request count, the **top performance issues with estimated savings**, the failed accessibility, best-practice and SEO checks, and a link to **Lighthouse's own full HTML report**.
 
@@ -107,7 +107,7 @@ The Actor asks for the page first and falls back to the whole site (`scope: "ori
 
 ### Pricing
 
-You pay per completed audit: **$12 per 1,000 audits** ($0.012 per URL and device). One URL on mobile and desktop is two audits. The HTML report, the issue lists and the field data are included.
+You pay per completed audit: **$15 per 1,000 audits** ($0.015 per URL and device). One URL on mobile and desktop is two audits. The HTML report, the issue lists and the field data are included.
 
 Pages that answer an HTTP error (404, 403, 500), hosts that cannot be reached, and pages that do not load before the timeout are listed in the `FAILED` record and **not charged**. Set a maximum cost per run in Apify and the Actor stops cleanly when it is reached.
 
