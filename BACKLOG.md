@@ -59,25 +59,7 @@ Idea 38 needs a free Google Cloud API key (PageSpeed Insights and CrUX APIs) fro
 - Suggested price: $0.01 per image up to 1 MP input, $0.02 above. Expected users: 10 to 20 per month.
 
 _Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), built after 38 and 39 in this order.
-Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits for the Google API key and idea 39 waits for PR #49; see **Built**._
-
-### 34. Shopify Store Analyzer (store level, from a list of domains)
-- What: for a list of store URLs or domains, check whether each one runs Shopify and return store-level data from the
-  store's public `meta.json`, `products.json` and home page: store name, description, city, region and country,
-  currency, ships-to countries, myshopify domain, product count, vendors and product types, price range and median,
-  products added in the last 30 days (a store activity signal), newest and oldest product dates, theme name, detected
-  apps (reusing our Tech Stack Detector rules) and social links. No people's names, emails or phone numbers. Different
-  from idea 2, which exports every product: this gives one row per store for competitor research and lead lists.
-- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
-- Main competitor: apivault_labs/shopify-store-analyzer, 58 users, 5.0 (2 reviews), $0.013 per store. Store lead
-  lists are bigger: pnda/shopify-woocommerce-stores 209 users ($0.005 + $0.005 start), clearpath/shopify-store-leads
-  202 users, 4.39 ($0.006), insanedev/shopify-store-list 160 users ($0.0055 per lead); all three sell emails and phones,
-  which we leave out.
-- Access: `allbirds.com/meta.json` and `colourpop.com/meta.json` returned 200 with name, country, currency and
-  ships-to list; `products.json` returned 200; robots.txt on Shopify stores allows these paths (it only blocks cart,
-  checkout, account and admin). Some stores turn `meta.json` off (gymshark.com gave 404); we then fall back to the home
-  page and `products.json`.
-- Suggested price: $0.002 per store, non-Shopify sites reported but not charged. Expected users: 10 to 20 per month.
+Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits for the Google API key and idea 39 waits for PR #49, and idea 34 (Shopify Store Analyzer) on 2026-12-14; see **Built**._
 
 ### 35. App Store Top Charts Tracker
 - What: Apple App Store top charts by country, category and chart type (top free, top paid, top grossing; iPhone and
@@ -526,6 +508,7 @@ monthly users. Scores as above (5 is best)._
 | Website to Markdown Crawler for LLM, RAG and llms.txt (idea 29) | `actors/website-markdown-crawler` | 2026-12-08 | https://apify.com/pampa-data/website-markdown-crawler (private until published) |
 | Google Play Apps Scraper (details, developer and category pages) | `actors/google-play-scraper` | 2026-12-09 | https://apify.com/pampa-data/google-play-scraper (private until published) |
 | Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
+| Shopify Store Analyzer (store level: catalogue, prices, theme, apps, idea 34) | `actors/shopify-store-analyzer` | 2026-12-14 | https://apify.com/pampa-data/shopify-store-analyzer (private until published) |
 
 ## Rejected
 

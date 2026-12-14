@@ -1,0 +1,58 @@
+{
+    "title": "Shopify Store Analyzer",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "stores": {
+            "title": "Stores",
+            "type": "array",
+            "description": "Store websites to analyze, one per line. Domains (example.com) or full URLs. Up to 5,000 per run. Sites that are not Shopify stores are listed in the NOT_SHOPIFY record and are not charged.",
+            "editor": "stringList",
+            "prefill": [
+                "allbirds.com",
+                "deathwishcoffee.com",
+                "kyliecosmetics.com"
+            ]
+        },
+        "maxProductsPerStore": {
+            "title": "Products to read per store",
+            "type": "integer",
+            "description": "How many products of each store's public catalogue to read for the vendor, product type, price and new-product statistics (newest first, 250 per request). The total product count always comes from the store itself. 0 skips the catalogue (fastest). Up to 1,000 is included in the store price; each further 1,000 products read costs $0.0005.",
+            "default": 1000,
+            "minimum": 0,
+            "maximum": 25000
+        },
+        "newestProductsCount": {
+            "title": "Newest products to list",
+            "type": "integer",
+            "description": "List this many of the store's most recently published products (title, link, price, date) in each row.",
+            "default": 5,
+            "minimum": 0,
+            "maximum": 50
+        },
+        "includeApps": {
+            "title": "Detect installed apps",
+            "type": "boolean",
+            "description": "Detect about 90 Shopify apps and marketing tools on the home page (Klaviyo, Judge.me, Yotpo, Recharge, Rebuy, Gorgias, Meta Pixel, TikTok Pixel ...).",
+            "default": true
+        },
+        "respectRobotsTxt": {
+            "title": "Respect robots.txt",
+            "type": "boolean",
+            "description": "Skip meta.json and products.json when the store's robots.txt disallows them.",
+            "default": true,
+            "sectionCaption": "Advanced"
+        },
+        "maxConcurrency": {
+            "title": "Parallel stores",
+            "type": "integer",
+            "description": "How many stores to analyze at the same time.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 20
+        }
+    },
+    "required": [
+        "stores"
+    ]
+}
