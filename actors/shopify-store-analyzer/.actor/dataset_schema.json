@@ -1,0 +1,242 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "storeName",
+                    "country",
+                    "currency",
+                    "productCount",
+                    "priceMedian",
+                    "productsAddedLast30Days",
+                    "themeName",
+                    "appCount",
+                    "appNames",
+                    "instagram"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": {
+                        "label": "Store",
+                        "format": "text"
+                    },
+                    "storeName": {
+                        "label": "Name",
+                        "format": "text"
+                    },
+                    "country": {
+                        "label": "Country",
+                        "format": "text"
+                    },
+                    "currency": {
+                        "label": "Currency",
+                        "format": "text"
+                    },
+                    "productCount": {
+                        "label": "Products",
+                        "format": "number"
+                    },
+                    "priceMedian": {
+                        "label": "Median price",
+                        "format": "number"
+                    },
+                    "productsAddedLast30Days": {
+                        "label": "New products (30 days)",
+                        "format": "number"
+                    },
+                    "themeName": {
+                        "label": "Theme",
+                        "format": "text"
+                    },
+                    "appCount": {
+                        "label": "Apps",
+                        "format": "number"
+                    },
+                    "appNames": {
+                        "label": "App names",
+                        "format": "text"
+                    },
+                    "instagram": {
+                        "label": "Instagram",
+                        "format": "link"
+                    }
+                }
+            }
+        },
+        "catalog": {
+            "title": "Catalogue and prices",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "productCount",
+                    "productsScanned",
+                    "vendorCount",
+                    "productTypeCount",
+                    "priceMin",
+                    "priceMedian",
+                    "priceAverage",
+                    "priceMax",
+                    "onSalePercent",
+                    "inStockPercent",
+                    "productsAddedLast30Days",
+                    "productsAddedLast90Days",
+                    "newestProductAt",
+                    "lastProductUpdateAt"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": {
+                        "label": "Store",
+                        "format": "text"
+                    },
+                    "productCount": {
+                        "label": "Products",
+                        "format": "number"
+                    },
+                    "productsScanned": {
+                        "label": "Products read",
+                        "format": "number"
+                    },
+                    "vendorCount": {
+                        "label": "Vendors",
+                        "format": "number"
+                    },
+                    "productTypeCount": {
+                        "label": "Product types",
+                        "format": "number"
+                    },
+                    "priceMin": {
+                        "label": "Min price",
+                        "format": "number"
+                    },
+                    "priceMedian": {
+                        "label": "Median price",
+                        "format": "number"
+                    },
+                    "priceAverage": {
+                        "label": "Average price",
+                        "format": "number"
+                    },
+                    "priceMax": {
+                        "label": "Max price",
+                        "format": "number"
+                    },
+                    "onSalePercent": {
+                        "label": "On sale %",
+                        "format": "number"
+                    },
+                    "inStockPercent": {
+                        "label": "In stock %",
+                        "format": "number"
+                    },
+                    "productsAddedLast30Days": {
+                        "label": "New (30 days)",
+                        "format": "number"
+                    },
+                    "productsAddedLast90Days": {
+                        "label": "New (90 days)",
+                        "format": "number"
+                    },
+                    "newestProductAt": {
+                        "label": "Newest product",
+                        "format": "date"
+                    },
+                    "lastProductUpdateAt": {
+                        "label": "Last product update",
+                        "format": "date"
+                    }
+                }
+            }
+        },
+        "marketing": {
+            "title": "Theme, apps and social links",
+            "transformation": {
+                "fields": [
+                    "domain",
+                    "storeName",
+                    "themeName",
+                    "themeSchemaName",
+                    "customTheme",
+                    "appNames",
+                    "shipsToCountryCount",
+                    "shopPayInstallments",
+                    "instagram",
+                    "facebook",
+                    "tiktok",
+                    "youtube",
+                    "twitter",
+                    "pinterest"
+                ]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": {
+                        "label": "Store",
+                        "format": "text"
+                    },
+                    "storeName": {
+                        "label": "Name",
+                        "format": "text"
+                    },
+                    "themeName": {
+                        "label": "Theme",
+                        "format": "text"
+                    },
+                    "themeSchemaName": {
+                        "label": "Theme base",
+                        "format": "text"
+                    },
+                    "customTheme": {
+                        "label": "Custom theme",
+                        "format": "boolean"
+                    },
+                    "appNames": {
+                        "label": "Apps",
+                        "format": "text"
+                    },
+                    "shipsToCountryCount": {
+                        "label": "Ships to (countries)",
+                        "format": "number"
+                    },
+                    "shopPayInstallments": {
+                        "label": "Shop Pay Installments",
+                        "format": "boolean"
+                    },
+                    "instagram": {
+                        "label": "Instagram",
+                        "format": "link"
+                    },
+                    "facebook": {
+                        "label": "Facebook",
+                        "format": "link"
+                    },
+                    "tiktok": {
+                        "label": "TikTok",
+                        "format": "link"
+                    },
+                    "youtube": {
+                        "label": "YouTube",
+                        "format": "link"
+                    },
+                    "twitter": {
+                        "label": "X (Twitter)",
+                        "format": "link"
+                    },
+                    "pinterest": {
+                        "label": "Pinterest",
+                        "format": "link"
+                    }
+                }
+            }
+        }
+    }
+}
