@@ -79,20 +79,6 @@ Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits f
   page and `products.json`.
 - Suggested price: $0.002 per store, non-Shopify sites reported but not charged. Expected users: 10 to 20 per month.
 
-### 35. App Store Top Charts Tracker
-- What: Apple App Store top charts by country, category and chart type (top free, top paid, top grossing; iPhone and
-  iPad), up to 200 ranks, with rank, app ID, name, developer, category, price, release date and icon, plus optional
-  rating and rating count from the iTunes lookup API we already use. Schedulable daily so users can chart rank moves;
-  the README shows how to diff two runs. A sibling of our Apple App Store Scraper and of idea 32 (keyword ranks).
-- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
-- Main competitor: charts are a side mode inside all-in-one Actors: wulfcare/app-store-scraper, 225 users, no reviews,
-  $0.0002 per chart row; automation-lab/apple-app-store-scraper 254 users, 5.0 (1 review), $0.00345 per app + $0.005
-  start; sourabhbgp/apple-app-store-scraper 54 users, $0.002 per row. No Actor is built only for charts.
-- Access: Apple's official feeds answered 200 to plain requests: `rss.marketingtools.apple.com/api/v2/us/apps/top-free`
-  and the older `itunes.apple.com/us/rss/topgrossingapplications/limit=.../genre=6014/json` (adds grossing, iPad and
-  category filters). These feeds are published by Apple for marketing use and carry no personal data.
-- Suggested price: $0.0003 per chart row ($0.03 for a top 100). Expected users: 10 to 20 per month.
-
 _Approved by Damián on 2026-12-14 (ideas 43 and 44 from the 2026-12-10 Scout), built after 33 to 35 in this order.
 Ideas 45 to 47 stay in **Proposed**._
 
@@ -526,6 +512,7 @@ monthly users. Scores as above (5 is best)._
 | Website to Markdown Crawler for LLM, RAG and llms.txt (idea 29) | `actors/website-markdown-crawler` | 2026-12-08 | https://apify.com/pampa-data/website-markdown-crawler (private until published) |
 | Google Play Apps Scraper (details, developer and category pages) | `actors/google-play-scraper` | 2026-12-09 | https://apify.com/pampa-data/google-play-scraper (private until published) |
 | Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
+| App Store Top Charts Tracker (Apple official chart feed, idea 35; top free and top paid only, see README) | `actors/app-store-top-charts` | 2026-12-15 | https://apify.com/pampa-data/app-store-top-charts (private until published) |
 
 ## Rejected
 

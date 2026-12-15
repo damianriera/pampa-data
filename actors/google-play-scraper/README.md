@@ -86,6 +86,7 @@ About 1 to 2 apps per second (a little over 2 minutes for 180 apps), with polite
 
 ### Related Actors
 
+- [App Store Top Charts Tracker](https://apify.com/pampa-data/app-store-top-charts): daily top free and top paid chart ranks in 170+ countries, with rank changes.
 - [Apple App Store Scraper](https://apify.com/pampa-data/app-store-scraper): the same data for iPhone, iPad and Mac apps, with keyword search.
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): the tech stack of the developers' websites.
 - [Keyword Suggestions Scraper](https://apify.com/pampa-data/keyword-suggestions-scraper): keyword ideas from Google, YouTube and Bing autocomplete for ASO.
