@@ -292,3 +292,19 @@ icons7["shopify-store-analyzer"] = f'''
 '''
 for k, v in icons7.items():
     open(f"{k}.svg", "w").write(HEAD + v + TAIL)
+
+icons7["app-store-top-charts"] = f'''
+    <rect x="66" y="300" width="124" height="140" rx="10" fill="{W}" stroke="{N}" stroke-width="16"/>
+    <rect x="322" y="336" width="124" height="104" rx="10" fill="{W}" stroke="{N}" stroke-width="16"/>
+    <rect x="194" y="244" width="124" height="196" rx="10" fill="{Y}" stroke="{N}" stroke-width="16"/>
+    <text x="128" y="400" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="70" fill="{N}">2</text>
+    <text x="384" y="418" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="62" fill="{N}">3</text>
+    <text x="256" y="352" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="88" fill="{N}">1</text>
+    <rect x="98" y="216" width="60" height="60" rx="16" fill="{S}" stroke="{N}" stroke-width="10"/>
+    <rect x="354" y="252" width="60" height="60" rx="16" fill="{G}" stroke="{N}" stroke-width="10"/>
+    <rect x="206" y="110" width="100" height="100" rx="26" fill="{N}" stroke="{W}" stroke-width="8"/>
+    <polygon points="256,128 268,158 300,160 275,180 284,212 256,194 228,212 237,180 212,160 244,158" transform="translate(0,-6)" fill="{Y}" stroke="{Y}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M392 184 V92 M362 120 L392 90 L422 120" fill="none" stroke="{G}" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+'''
+for k, v in icons7.items():
+    open(f"{k}.svg", "w").write(HEAD + v + TAIL)
