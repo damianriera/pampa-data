@@ -1,0 +1,31 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Chart rows",
+            "transformation": {
+                "fields": ["country", "chart", "rank", "rankChange", "isNewEntry", "iconUrl", "name", "developer", "primaryGenre", "rating", "ratingCount", "formattedPrice", "currentVersionReleaseDate", "url"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "country": { "label": "Country", "format": "text" },
+                    "chart": { "label": "Chart", "format": "text" },
+                    "rank": { "label": "Rank", "format": "number" },
+                    "rankChange": { "label": "Change", "format": "number" },
+                    "isNewEntry": { "label": "New", "format": "boolean" },
+                    "iconUrl": { "label": "Icon", "format": "image" },
+                    "name": { "label": "App", "format": "text" },
+                    "developer": { "label": "Developer", "format": "text" },
+                    "primaryGenre": { "label": "Category", "format": "text" },
+                    "rating": { "label": "Rating", "format": "number" },
+                    "ratingCount": { "label": "Ratings", "format": "number" },
+                    "formattedPrice": { "label": "Price", "format": "text" },
+                    "currentVersionReleaseDate": { "label": "Last update", "format": "date" },
+                    "url": { "label": "App Store link", "format": "link" }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,35 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "App Store Top Charts Tracker output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Chart rows",
+            "description": "One item per app and rank, for each country and chart.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "summary": {
+            "type": "string",
+            "title": "Summary",
+            "description": "Ranks read and rows saved for each country and chart, and tracked apps that are not in the chart.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/SUMMARY"
+        },
+        "droppedOut": {
+            "type": "string",
+            "title": "Apps that left the chart",
+            "description": "Apps that were in the chart on the previous run and are not now (free).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/DROPPED_OUT"
+        },
+        "failedInputs": {
+            "type": "string",
+            "title": "Failures",
+            "description": "Countries or charts that failed, and apps without details (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

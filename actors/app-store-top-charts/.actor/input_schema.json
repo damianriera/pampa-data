@@ -1,0 +1,68 @@
+{
+    "title": "App Store Top Charts Tracker input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "countries": {
+            "title": "Countries",
+            "type": "array",
+            "description": "Two-letter App Store country codes, for example us, gb, de, br, ar, jp. One chart is read per country and chart type (up to 175 countries).",
+            "editor": "stringList",
+            "prefill": ["us", "gb"],
+            "default": ["us"]
+        },
+        "charts": {
+            "title": "Charts",
+            "type": "array",
+            "description": "Which charts to read. Apple's official feed has the top free and top paid iPhone app charts.",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["top-free", "top-paid"],
+                "enumTitles": ["Top free apps", "Top paid apps"]
+            },
+            "prefill": ["top-free", "top-paid"],
+            "default": ["top-free", "top-paid"]
+        },
+        "maxRank": {
+            "title": "Ranks per chart",
+            "type": "integer",
+            "description": "How many ranks to read from each chart (1 to 100). Apple's feed stops at 100.",
+            "minimum": 1,
+            "maximum": 100,
+            "prefill": 100,
+            "default": 100
+        },
+        "categories": {
+            "title": "Only these categories (optional)",
+            "type": "array",
+            "description": "Keep only apps whose App Store category is one of these, for example Games, Finance, Photo & Video, Health & Fitness. Each row keeps its overall rank and gets a categoryRank. Rows filtered out are not charged.",
+            "editor": "stringList"
+        },
+        "apps": {
+            "title": "Only these apps (optional)",
+            "type": "array",
+            "description": "App Store URLs or numeric app ids. When set, only these apps' rows are saved (the rest of the chart is still read for free), and the SUMMARY record lists the countries where they are not in the chart. Handy to track your own app and competitors.",
+            "editor": "stringList"
+        },
+        "includeAppDetails": {
+            "title": "Add app details",
+            "type": "boolean",
+            "description": "Add rating, rating count, price, currency, category, version, last update, size, bundle id and developer website from Apple's official Lookup API (one extra call per 100 apps).",
+            "default": true
+        },
+        "compareWithPreviousRun": {
+            "title": "Show rank changes since the last run",
+            "type": "boolean",
+            "description": "Keep each chart in a named key-value store of your account (pampa-data-app-store-top-charts) and add previousRank, rankChange and isNewEntry to every row. Apps that left the chart go to the DROPPED_OUT record. Best with a daily schedule.",
+            "default": true
+        },
+        "stateKey": {
+            "title": "Tracker name",
+            "type": "string",
+            "description": "Use a different name for each separate tracker (for example one schedule per client) so their rank histories do not mix. Letters, digits, - and _.",
+            "default": "default",
+            "editor": "textfield"
+        }
+    }
+}

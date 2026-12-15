@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "app-store-top-charts",
+    "title": "App Store Top Charts Tracker: iOS App Rankings",
+    "description": "Apple App Store top charts tracker: top free and top paid iPhone apps (up to 100 ranks) in any of 170+ countries from Apple's official chart feed, with rating, price, category and rank changes since your last run. Schedule it daily. $0.30 per 1,000 rows.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}
