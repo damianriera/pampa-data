@@ -56,7 +56,16 @@ The Apify token is in the environment as `APIFY_TOKEN` (older setups: `KEY`). Ne
 3. Set pay-per-event pricing with `PUT /v2/acts/<id>`:
    `{"pricingInfos":[{"pricingModel":"PAY_PER_EVENT","pricingPerEvent":{"actorChargeEvents":{"apify-default-dataset-item":{"eventTitle":"Result","eventDescription":"...","eventPriceUsd":0.002,"isPrimaryEvent":true}}}}]}`
    Price changes on a public Actor take effect after Apify's notice period; set the price before publishing.
+   Turn on Store discounts (an Actor quality score item): replace `eventPriceUsd` in each event with
+   `"eventTieredPricingUsd":{"FREE":{"tieredEventPriceUsd":P},"BRONZE":{...0.9*P},"SILVER":{...0.8*P},"GOLD":{...0.7*P},"PLATINUM":{...0.7*P},"DIAMOND":{...0.7*P}}`
+   (all six tiers are required, `eventPriceUsd` must be absent) and add `"reasonForChange"` when appending a new
+   pricing entry. Use smaller discounts when platform cost is above about 40% of the price.
 4. Store metadata: `categories`, `seoTitle` and `seoDescription` come from `.actor/store-listing.json` (applied by
    `scripts/apply-store-listing.mjs` in the Deploy workflow). Set `isPublic: true` only when Damián approves publishing. Add the pampa-data logo from the project files if the listing needs it.
 5. Run it once on the platform with the prefill input and check the dataset and cost per result.
+   Then create a task with a realistic use case, run it once, and publish it
+   (`PUT /v2/actor-tasks/<id>` with `description`, `isPublic: true` and `publicConfig` {`seoTitle`,
+   `seoDescription`, `inputSchemaFields`, `datasetView`}): a published task is another Actor quality score item.
+   Check the score in Console > Insights > Actor quality. Apify allows 5 Actor publications per 30 days (more once
+   public Actors have paid usage); `PUT isPublic` fails with `monthly-publication-limit-exceeded` past that.
 6. Move the idea to **Built** in `BACKLOG.md` and add it to the root README table.
