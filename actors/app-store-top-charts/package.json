@@ -1,0 +1,21 @@
+{
+  "name": "app-store-top-charts",
+  "version": "0.1.0",
+  "description": "Apple App Store top free and top paid charts (up to 100 ranks) for any country from Apple's official chart feed, with app details, ratings and rank changes since the last run.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "LIVE=1 node --test test/live.test.js"
+  },
+  "author": "pampa-data",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.7.2"
+  }
+}
