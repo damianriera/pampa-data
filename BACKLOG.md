@@ -129,21 +129,7 @@ Ideas 45 to 47 stay in **Proposed**._
   answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
 - Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
 
-## Proposed
-
-_Niche Scout 2026-12-14. Numbered 48 to 52, after the 2026-12-10 batch (43 to 47). Competitor numbers are 30-day users
-from the Apify Store API on 2026-12-14 (about 110 keyword searches plus the top 10,000 Actors by popularity). Ranked by
-expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
-This batch adds files (video) and official open registries (US states, Brazil, UK and US visa sponsors), where we
-can serve company-level data from open APIs or bulk files instead of scraping. Also checked and dropped: tennis and
-football live data (crawlstone/tennis-scraper 677 users, extractify-labs/flashscore-tennis-matches 608, SofaScore 108;
-the sources are Flashscore, SofaScore and ESPN, whose terms forbid automated access), Twitch (automation-lab 187 users;
-the Helix API needs an app login and the Twitch developer agreement forbids selling its data), Google Sheets import and
-export (lukaskrivka/google-sheets 887 users, free, 4.8 stars), Keepa (paid API), FMCSA truck carriers (about 40 users,
-data.transportation.gov answered 429 to our shared IP, and many carriers are one-person owner operators), NPI healthcare
-providers (about 60 users, individuals' data), Patreon, YouTube trending and Product Hunt (terms), Copart and IAAI
-auctions (bot protection), Excel to JSON, ads.txt, hreflang, font and robots.txt checkers, Billboard charts, Wikipedia
-pageviews, SEC Form 4 and government tenders (each niche under 40 users in total)._
+_Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), built after 43 and 44 in this order._
 
 ### 48. Video Frame Extractor (keyframes, scenes, every N seconds, contact sheet)
 - What: for a list of direct video file links (MP4, MOV, WebM, MKV, M3U8) or a dataset column of them, return frames
@@ -181,6 +167,22 @@ pageviews, SEC Form 4 and government tenders (each niche under 40 users in total
 - Access: all five endpoints answered plain requests with JSON (200) on 2026-12-14; Socrata allows paging and date
   filters, and an optional free app token raises rate limits.
 - Suggested price: $0.001 per company. Expected users: 8 to 15 per month.
+
+## Proposed
+
+_Niche Scout 2026-12-14. Numbered 48 to 52, after the 2026-12-10 batch (43 to 47). Ideas 48 and 49 were approved on 2026-12-15 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-14 (about 110 keyword searches plus the top 10,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+This batch adds files (video) and official open registries (US states, Brazil, UK and US visa sponsors), where we
+can serve company-level data from open APIs or bulk files instead of scraping. Also checked and dropped: tennis and
+football live data (crawlstone/tennis-scraper 677 users, extractify-labs/flashscore-tennis-matches 608, SofaScore 108;
+the sources are Flashscore, SofaScore and ESPN, whose terms forbid automated access), Twitch (automation-lab 187 users;
+the Helix API needs an app login and the Twitch developer agreement forbids selling its data), Google Sheets import and
+export (lukaskrivka/google-sheets 887 users, free, 4.8 stars), Keepa (paid API), FMCSA truck carriers (about 40 users,
+data.transportation.gov answered 429 to our shared IP, and many carriers are one-person owner operators), NPI healthcare
+providers (about 60 users, individuals' data), Patreon, YouTube trending and Product Hunt (terms), Copart and IAAI
+auctions (bot protection), Excel to JSON, ads.txt, hreflang, font and robots.txt checkers, Billboard charts, Wikipedia
+pageviews, SEC Form 4 and government tenders (each niche under 40 users in total)._
 
 ### 50. Brazil Company Search by CNAE and City (Receita Federal CNPJ open data)
 - What: find active Brazilian companies by CNAE activity code, state, city, size (porte), legal nature and opening
