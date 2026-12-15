@@ -277,3 +277,18 @@ icons6["domain-authority-checker"] = f'''
 '''
 for k, v in icons6.items():
     open(f"{k}.svg", "w").write(HEAD + v + TAIL)
+
+icons7 = {}
+icons7["shopify-store-analyzer"] = f'''
+    <path d="M150 168 Q150 82 228 82 Q306 82 306 168" fill="none" stroke="{N}" stroke-width="22" stroke-linecap="round"/>
+    <path d="M86 150 H370 L392 420 Q392 440 372 440 H84 Q64 440 64 420 Z" fill="{W}" stroke="{N}" stroke-width="22" stroke-linejoin="round"/>
+    <circle cx="150" cy="198" r="12" fill="{N}"/><circle cx="306" cy="198" r="12" fill="{N}"/>
+    <rect x="120" y="318" width="44" height="80" rx="8" fill="{S}" stroke="{N}" stroke-width="10"/>
+    <rect x="182" y="270" width="44" height="128" rx="8" fill="{G}" stroke="{N}" stroke-width="10"/>
+    <rect x="244" y="294" width="44" height="104" rx="8" fill="{S}" stroke="{N}" stroke-width="10"/>
+    <line x1="400" y1="396" x2="452" y2="448" stroke="{N}" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="360" cy="352" r="74" fill="{Y}" stroke="{N}" stroke-width="20"/>
+    <polyline points="322,370 348,344 368,360 398,326" fill="none" stroke="{N}" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+'''
+for k, v in icons7.items():
+    open(f"{k}.svg", "w").write(HEAD + v + TAIL)
