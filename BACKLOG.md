@@ -111,7 +111,101 @@ Ideas 45 to 47 stay in **Proposed**._
   answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
 - Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
 
+_Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), built after 43 and 44 in this order._
+
+### 48. Video Frame Extractor (keyframes, scenes, every N seconds, contact sheet)
+- What: for a list of direct video file links (MP4, MOV, WebM, MKV, M3U8) or a dataset column of them, return frames
+  as JPEG, PNG or WebP image links in the key-value store, chosen by mode: every N seconds, exact timestamps, keyframes
+  only, scene changes, or N evenly spaced thumbnails, plus an optional contact sheet (grid image) and video metadata
+  (duration, resolution, codec, fps). One dataset row per frame with timestamp and image URL, ready for AI vision
+  models. FFmpeg in the Docker image, frames by seeking (`-ss` before `-i`) so only scene mode decodes the whole video.
+  No YouTube, TikTok or Instagram links (their terms forbid downloading); the README points users to their own files,
+  storage links and Actor datasets.
+- Scores: demand 4, competition 3, access 5, legal 4, cost 4.
+- Main competitor: kantolabs/video-frame-extractor, 380 users, no reviews, $0.002 per frame plus $0.005 per platform
+  video, created 2026-09-22 and growing fast. seemuapps/video-frame-extractor 76 users ($0.002), apimy 36 users
+  ($0.0015), automation-lab 18 users ($0.006). Our 2026-11-30 Scout dropped this niche for CPU cost; measured today
+  on a 2-minute 720p H.264 video: keyframes 0.4 s, 24 frames by seeking 8 CPU seconds, scene detection 10 CPU seconds
+  (full decode), so cost is fine when scene mode is charged per video minute. Most of the leader's demand may come
+  from platform links we will not support, so expect fewer users than the leader.
+- Access: direct file links, plain GET with size limits. Needs 1 GB memory rather than 256 MB.
+- Suggested price: $0.0015 per frame, plus $0.003 per started video minute in scene-change mode. Cost about $0.00015
+  per frame. Expected users: 8 to 20 per month.
+
+### 49. US New Business Registrations and Company Search (official state open data)
+- What: search or monitor companies registered with US Secretaries of State, by state, name, entity type, status,
+  city or ZIP, and a "registered since" date for daily new-business lead lists. Returns entity ID, name, type, status,
+  formation date, jurisdiction, principal and mailing address, county and the source link. Sources are the states'
+  official Socrata open data APIs: New York (n9v6-gdp6, filings up to 2026-12-12 on the test day), Colorado
+  (4ykn-tg5h), Oregon (tckn-sxa6), Connecticut (n7gp-d28j) and Texas franchise tax permit holders (9cir-efmm); more
+  states and Florida's public Sunbiz data files can be added later. Company level only: names of registered agents
+  and officers who are private people are left out. Pairs with ideas 44 and 45 and Actor 15 for enrichment.
+- Scores: demand 4, competition 3, access 5, legal 4, cost 5.
+- Main competitor: clearpath/us-business-entity-search, 145 users, no reviews, $0.002 to $0.005 per record plus
+  $0.005 per search and $0.005 per start (it scrapes all 50 state sites and returns officers). Others:
+  shelvick/business-entity-lien-search 71 users ($0.005), pink_comic/us-business-entity-search 41 users ($0.002),
+  lergassy/us-business-filings 40 users ($0.004 per new-business lead), whetstonetools 23, solidcode/sunbiz-scraper
+  22 users ($0.0084).
+- Access: all five endpoints answered plain requests with JSON (200) on 2026-12-14; Socrata allows paging and date
+  filters, and an optional free app token raises rate limits.
+- Suggested price: $0.001 per company. Expected users: 8 to 15 per month.
+
 ## Proposed
+
+_Niche Scout 2026-12-14. Numbered 48 to 52, after the 2026-12-10 batch (43 to 47). Ideas 48 and 49 were approved on 2026-12-15 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-14 (about 110 keyword searches plus the top 10,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+This batch adds files (video) and official open registries (US states, Brazil, UK and US visa sponsors), where we
+can serve company-level data from open APIs or bulk files instead of scraping. Also checked and dropped: tennis and
+football live data (crawlstone/tennis-scraper 677 users, extractify-labs/flashscore-tennis-matches 608, SofaScore 108;
+the sources are Flashscore, SofaScore and ESPN, whose terms forbid automated access), Twitch (automation-lab 187 users;
+the Helix API needs an app login and the Twitch developer agreement forbids selling its data), Google Sheets import and
+export (lukaskrivka/google-sheets 887 users, free, 4.8 stars), Keepa (paid API), FMCSA truck carriers (about 40 users,
+data.transportation.gov answered 429 to our shared IP, and many carriers are one-person owner operators), NPI healthcare
+providers (about 60 users, individuals' data), Patreon, YouTube trending and Product Hunt (terms), Copart and IAAI
+auctions (bot protection), Excel to JSON, ads.txt, hreflang, font and robots.txt checkers, Billboard charts, Wikipedia
+pageviews, SEC Form 4 and government tenders (each niche under 40 users in total)._
+
+### 50. Brazil Company Search by CNAE and City (Receita Federal CNPJ open data)
+- What: find active Brazilian companies by CNAE activity code, state, city, size (porte), legal nature and opening
+  date (for example "opened in the last 30 days"), or look up a list of CNPJs. Returns CNPJ, company and trade name,
+  status, opening date, main and secondary CNAE with descriptions, size, legal nature, address and the business phone
+  and email from the registry. Built on the monthly Receita Federal open data files, preprocessed into a compact
+  index (as with idea 33). Partners (QSA) and individual entrepreneurs (MEI and EI, whose company name is a person's
+  name) are left out to stay clear of LGPD issues.
+- Scores: demand 3, competition 4, access 4, legal 3, cost 4.
+- Main competitor: rowfinch/brazil-cnpj-leads, 48 users, no reviews, $0.0015 per company plus $0.0005 for partners;
+  jeffev/leads-empresas-brasil-cnpj 40 users ($0.005), epicscrapers/brazil-cnpj-scraper 22 users ($0.0009),
+  johnatan029 19 users, jungle_synthesizer 19 users ($0.002).
+- Access: the Receita Federal file share (arquivos.receitafederal.gov.br, Nextcloud) answers 200; the old
+  `dados_abertos_cnpj` path now gives 404, so the build must follow the new share link. minhareceita.org and BrasilAPI
+  answer single lookups (useful for tests). Monthly index storage of a few GB, about $1 to $2 per month.
+- Suggested price: $0.001 per company. Expected users: 4 to 10 per month.
+
+### 51. Apple Podcasts Scraper (search, top charts, show details and episodes)
+- What: search podcasts by keyword, read Apple Podcasts top charts by country and genre, and get show details
+  (publisher, genres, episode count, feed URL, artwork, explicit flag, last release) plus the episode list from the
+  public RSS feed. Uses the iTunes Search and Lookup API (as Actor 6 does), Apple's marketing RSS charts
+  (rss.marketingtools.apple.com, as idea 35 does) and our RSS Feed Reader code for episodes. No reviews (reviewer
+  names) and no host emails.
+- Scores: demand 2, competition 4, access 5, legal 5, cost 5.
+- Main competitor: sourabhbgp/apple-podcast-scraper, 43 users, no reviews, $0.003 per result (ten modes including
+  reviews). automation-lab/podcast-scraper 26 users ($0.0023, sells host emails), logiover 7 users ($0.0025).
+- Access: iTunes Search API and the charts feed answered 200 with JSON on 2026-12-14.
+- Suggested price: $0.001 per podcast or chart row, $0.0003 per episode. Expected users: 4 to 8 per month.
+
+### 52. Visa Sponsor Company Lookup (UK sponsor register and US H-1B employers)
+- What: check a list of companies, or filter by city, route or industry, against the UK Home Office register of
+  licensed worker sponsors (updated on working days, Open Government Licence) and the US Department of Labor H-1B LCA
+  disclosure data (employer, job title, wage, worksite, case status by year). One row per company with sponsor status,
+  routes and rating (UK) and H-1B filing counts, top job titles and median wages (US). For job seekers, recruiters and
+  relocation services. Employer-level only; attorney and agent names are dropped.
+- Scores: demand 2, competition 5, access 5, legal 5, cost 5.
+- Main competitor: no strong one. haketa/h1b-visa-database-scraper 6 users ($0.005), locaihost/visa-sponsors 5 users
+  ($0.0025); silentflow/jobright-scraper 36 users sells jobs with an H-1B flag.
+- Access: gov.uk links today's CSV (`SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-14.csv`); dol.gov
+  performance data page answers 200. Both are bulk files, so a small daily index keeps runs cheap.
+- Suggested price: $0.0005 per company. Expected users: 3 to 8 per month.
 
 _Niche Scout 2026-12-10. Numbered 43 to 47, after the 2026-12-07 batch (38 to 42). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-10 (about 90 keyword searches plus the top 10,000 Actors by popularity). Ranked by
