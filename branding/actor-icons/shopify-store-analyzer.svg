@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5DADE2"/><stop offset="1" stop-color="#A9D6F5"/></linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1F6F5C"/><stop offset="1" stop-color="#134B3E"/></linearGradient>
+    <clipPath id="c"><rect width="512" height="512" rx="112"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="512" height="512" fill="url(#sky)"/>
+    <path d="M0 436 C 140 418, 300 430, 512 410 L512 512 L0 512 Z" fill="url(#land)"/>
+
+    <path d="M150 168 Q150 82 228 82 Q306 82 306 168" fill="none" stroke="#0B2E4F" stroke-width="22" stroke-linecap="round"/>
+    <path d="M86 150 H370 L392 420 Q392 440 372 440 H84 Q64 440 64 420 Z" fill="#FFFFFF" stroke="#0B2E4F" stroke-width="22" stroke-linejoin="round"/>
+    <circle cx="150" cy="198" r="12" fill="#0B2E4F"/><circle cx="306" cy="198" r="12" fill="#0B2E4F"/>
+    <rect x="120" y="318" width="44" height="80" rx="8" fill="#5DADE2" stroke="#0B2E4F" stroke-width="10"/>
+    <rect x="182" y="270" width="44" height="128" rx="8" fill="#1F6F5C" stroke="#0B2E4F" stroke-width="10"/>
+    <rect x="244" y="294" width="44" height="104" rx="8" fill="#5DADE2" stroke="#0B2E4F" stroke-width="10"/>
+    <line x1="400" y1="396" x2="452" y2="448" stroke="#0B2E4F" stroke-width="30" stroke-linecap="round"/>
+    <circle cx="360" cy="352" r="74" fill="#F6B40E" stroke="#0B2E4F" stroke-width="20"/>
+    <polyline points="322,370 348,344 368,360 398,326" fill="none" stroke="#0B2E4F" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
