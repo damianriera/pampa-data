@@ -1,0 +1,38 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Shopify Store Analyzer output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Stores",
+            "description": "One item per Shopify store: name, country, currency, product count, prices, new products, theme and apps.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "catalog": {
+            "type": "string",
+            "title": "Catalogue and prices",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=catalog"
+        },
+        "marketing": {
+            "type": "string",
+            "title": "Theme, apps and social links",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=marketing"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON with vendors, product types, tags and newest products)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "notShopify": {
+            "type": "string",
+            "title": "Websites that are not Shopify stores (not charged)",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/NOT_SHOPIFY"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Stores that could not be analyzed (not charged)",
+            "description": "Unreachable or bot-protected sites, headless Shopify storefronts without public store data, and invalid addresses.",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

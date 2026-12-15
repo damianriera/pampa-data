@@ -25,6 +25,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | ATS Jobs Search | [`actors/ats-jobs-search`](actors/ats-jobs-search) | One search over the open jobs of thousands of companies on Greenhouse, Lever, Ashby and Workable (daily index): title keywords, location, remote, department, salary and date filters. |
 | Website to Markdown Crawler | [`actors/website-markdown-crawler`](actors/website-markdown-crawler) | Crawl a website, sitemap or URL list into clean main-content Markdown and text for LLMs and RAG, with heading chunks, token counts, llms.txt and llms-full.txt. |
 | Domain Authority Checker | [`actors/domain-authority-checker`](actors/domain-authority-checker) | Open 0-100 authority score, referring domains, harmonic centrality and PageRank ranks of up to 100,000 domains from the Common Crawl web graph (quarterly index), plus Tranco rank. |
+| Shopify Store Analyzer | [`actors/shopify-store-analyzer`](actors/shopify-store-analyzer) | Tells which of up to 5,000 domains run Shopify and returns one row per store: location, currency, ships-to, product count, vendors, price range, new products, theme, installed apps and social profiles. |
 
 ## Working on an Actor
 

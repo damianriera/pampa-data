@@ -77,6 +77,7 @@ You pay per website with at least one social profile, email, phone or address fo
 
 ### Related Actors
 
+- [Shopify Store Analyzer](https://apify.com/pampa-data/shopify-store-analyzer): for the Shopify stores in your list, product count, price range, new products, theme and installed apps.
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): CMS, ecommerce platform, analytics, hosting and e-mail provider of the same websites.
 - [Favicon and Logo Extractor](https://apify.com/pampa-data/favicon-logo-extractor): the logo, high-resolution icon and brand colors of each company.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco top 1M rank and trend for the same domains, to sort your list by size.

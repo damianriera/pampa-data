@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "shopify-store-analyzer",
+    "title": "Shopify Store Analyzer: Apps, Theme, Products & Prices",
+    "description": "Check if a website runs Shopify and get one row per store: name, country, currency, ships-to, product count, vendors, price range, new products, theme, installed apps and social links. $2 per 1,000 stores.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}
