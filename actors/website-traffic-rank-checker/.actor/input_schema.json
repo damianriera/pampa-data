@@ -1,0 +1,49 @@
+{
+    "title": "Website Traffic Rank Checker input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "domains": {
+            "title": "Domains or URLs",
+            "type": "array",
+            "description": "One domain or URL per line (up to 100,000). https://www.example.com/page and blog.example.com are both looked up as example.com; sites on hosting domains such as user.github.io or name.blogspot.com keep their own subdomain.",
+            "editor": "stringList",
+            "prefill": ["github.com", "mercadolibre.com.ar", "bbc.co.uk", "apify.com"]
+        },
+        "historyMonths": {
+            "title": "Months of history",
+            "type": "integer",
+            "description": "How many months of global rank history to return, newest first (1 to 60; data starts in June 2022). The trend compares the newest month with the oldest month of this window.",
+            "minimum": 1,
+            "maximum": 60,
+            "default": 12,
+            "prefill": 12
+        },
+        "countries": {
+            "title": "Countries (optional)",
+            "type": "array",
+            "description": "Two-letter country codes, for example us, gb, de, br, ar, in. Adds the site's rank bucket among the most visited sites in each of these countries (newest month).",
+            "editor": "stringList",
+            "prefill": ["us", "gb", "ar"]
+        },
+        "allCountries": {
+            "title": "All countries where the site ranks",
+            "type": "boolean",
+            "description": "List every country (of 238) where the site is in that country's top list, best first, instead of only the countries above. Every row always has bestCountry and countriesRanked.",
+            "default": false
+        },
+        "includeTrancoRank": {
+            "title": "Include Tranco top 1M rank",
+            "type": "boolean",
+            "description": "Add the exact rank from today's Tranco research list (a top 1M list that averages several traffic sources).",
+            "default": true
+        },
+        "includeOrigins": {
+            "title": "Include top origins",
+            "type": "boolean",
+            "description": "Add how many of the domain's origins (https://www.example.com, https://shop.example.com, ...) are in the global top 1M, and the 10 best with their rank bucket.",
+            "default": true
+        }
+    },
+    "required": ["domains"]
+}

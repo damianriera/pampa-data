@@ -69,6 +69,7 @@ You pay per domain in the results, including domains that are not in the top 1M 
 
 ### Related Actors
 
+- [Website Traffic Rank Checker](https://apify.com/pampa-data/website-traffic-rank-checker): Chrome UX Report traffic rank bucket, monthly history since 2022, rank in 238 countries and an estimated monthly visits range for the same domains.
 - [Domain Authority Checker](https://apify.com/pampa-data/domain-authority-checker): open 0-100 authority score and referring domains of the same domains, from the Common Crawl web graph.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): search interest over time for keywords and brands.
 - [Company Jobs Scraper](https://apify.com/pampa-data/company-jobs-scraper): open jobs of the companies behind the domains you check, from Greenhouse, Lever, Ashby and Workday.

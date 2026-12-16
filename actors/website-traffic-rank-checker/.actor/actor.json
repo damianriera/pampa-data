@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "website-traffic-rank-checker",
+    "title": "Website Traffic Rank Checker: CrUX Rank & Visits Estimate",
+    "description": "Bulk website traffic checker from open data: Chrome UX Report popularity rank (top 1K to 1M), month-by-month history since 2022, rank in 238 countries, Tranco rank and an estimated monthly visits range. A legal Similarweb alternative for up to 100,000 domains per run. $1 per 1,000 domains.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}

@@ -1,0 +1,29 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Traffic ranks",
+            "transformation": {
+                "fields": ["domain", "rank", "estimatedMonthlyVisits", "trend", "rankBucketMonthsAgo", "peakRankBucket", "bestCountryName", "bestCountryRankBucket", "countriesRanked", "trancoRank", "originsInTop1M", "month"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "rank": { "label": "CrUX rank (global)", "format": "text" },
+                    "estimatedMonthlyVisits": { "label": "Est. monthly visits", "format": "text" },
+                    "trend": { "label": "Trend", "format": "text" },
+                    "rankBucketMonthsAgo": { "label": "Bucket at start of window", "format": "number" },
+                    "peakRankBucket": { "label": "Best bucket in window", "format": "number" },
+                    "bestCountryName": { "label": "Best country", "format": "text" },
+                    "bestCountryRankBucket": { "label": "Best country bucket", "format": "number" },
+                    "countriesRanked": { "label": "Countries ranked", "format": "number" },
+                    "trancoRank": { "label": "Tranco rank", "format": "number" },
+                    "originsInTop1M": { "label": "Origins in top 1M", "format": "number" },
+                    "month": { "label": "Month", "format": "text" }
+                }
+            }
+        }
+    }
+}

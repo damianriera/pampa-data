@@ -62,24 +62,8 @@ _Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), b
 Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits for the Google API key and idea 39 waits for PR #49, idea 34 (Shopify Store Analyzer) on 2026-12-14 and idea 35 (App Store Top Charts Tracker) on 2026-12-15; see **Built**._
 
 _Approved by Damián on 2026-12-14 (ideas 43 and 44 from the 2026-12-10 Scout), built after 33 to 35 in this order.
-Ideas 45 to 47 stay in **Proposed**._
-
-### 43. Website Traffic Rank Checker (Chrome CrUX and Tranco, open data)
-- What: for a list of domains, return the Chrome UX Report popularity bucket (top 1K, 10K, 100K or 1M origins,
-  global), its month-by-month history, the Tranco rank we already use in Actor 2, the rank trend, and an "estimated
-  monthly visits" range derived from the bucket (clearly labelled as an estimate). Optional per-country buckets (top 1K
-  to 1M in each country) from the public CrUX BigQuery country table, refreshed monthly into a shared index like the ATS
-  one. Title and README aimed at people who search "website traffic checker" and "Similarweb alternative".
-- Scores: demand 4, competition 3, access 4, legal 5, cost 5.
-- Main competitor: the Similarweb scrapers, about 4,000 users together: tri_angle/fast-similarweb-scraper 1,447 users,
-  5.0 (6 reviews), $0.002; tri_angle/similarweb-scraper 731, 4.6 (9), $0.013; trakk/similarweb-scraper 445, $0.0005;
-  radeance/similarweb-scraper 216, 3.4 (10), $0.008. They depend on data.similarweb.com, which answers 403 to automated
-  requests and whose terms forbid it (our 2026-11-10 rejection), so they break and can be shut down. Ours is legal and
-  stable, but gives ranks, not exact visits.
-- Access: the CrUX global top 1 million is mirrored monthly at raw.githubusercontent.com/zakird/crux-top-lists (200,
-  8.8 MB gzip, tested 2026-12-10); Google publishes CrUX data under CC BY 4.0 (attribution in the README). Country lists
-  need one BigQuery query a month (free tier) with the Google Cloud project Damián creates for idea 38.
-- Suggested price: $0.001 per domain. Expected users: 15 to 30 per month.
+Ideas 45 to 47 stay in **Proposed**. Idea 43 (Website Traffic Rank Checker) was built on 2026-12-16; see **Built**.
+The CrUX mirror already has the country lists, so no BigQuery or Google Cloud project is needed._
 
 ### 44. Company Enrichment by Domain (public website, no LinkedIn)
 - What: for a list of company domains, return one clean row per company from its own public website and open data:
@@ -496,6 +480,7 @@ monthly users. Scores as above (5 is best)._
 | Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
 | Shopify Store Analyzer (store level: catalogue, prices, theme, apps, idea 34) | `actors/shopify-store-analyzer` | 2026-12-14 | https://apify.com/pampa-data/shopify-store-analyzer (private until published) |
 | App Store Top Charts Tracker (Apple official chart feed, idea 35; top free and top paid only, see README) | `actors/app-store-top-charts` | 2026-12-15 | https://apify.com/pampa-data/app-store-top-charts (private until published) |
+| Website Traffic Rank Checker (Chrome UX Report top lists and Tranco, idea 43; monthly index) | `actors/website-traffic-rank-checker` | 2026-12-16 | https://apify.com/pampa-data/website-traffic-rank-checker (private until published) |
 
 ## Rejected
 

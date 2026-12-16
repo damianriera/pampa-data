@@ -1,0 +1,36 @@
+name: Website traffic rank index
+
+# Rebuilds the Website Traffic Rank Checker lookup index when a new month of Chrome UX Report top lists
+# appears in github.com/zakird/crux-top-lists (Google releases CrUX on the second Tuesday of each month)
+# and uploads it to the Apify key-value store "website-traffic-rank-index".
+# Runs weekly and exits in about a minute when the uploaded index already has the newest month.
+# Needs the repository secret APIFY_TOKEN.
+
+on:
+  schedule:
+    - cron: '37 5 * * 3'
+  workflow_dispatch:
+
+concurrency: website-traffic-rank-index
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        working-directory: actors/website-traffic-rank-checker
+    env:
+      APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci --omit=dev
+      - name: Build index
+        id: build
+        run: node tools/build-index.mjs --workdir "$HOME/crux-index" --skip-if-current
+      - name: Upload index
+        if: steps.build.outputs.skip != 'true'
+        run: node tools/build-index.mjs --workdir "$HOME/crux-index" --upload
