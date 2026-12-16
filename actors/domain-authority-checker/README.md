@@ -124,6 +124,7 @@ Web graph: [Common Crawl](https://commoncrawl.org/web-graphs), used under the
 
 ### Related Actors
 
+- [Website Traffic Rank Checker](https://apify.com/pampa-data/website-traffic-rank-checker): Chrome UX Report traffic rank bucket, monthly history since 2022, rank in 238 countries and an estimated monthly visits range for the same domains.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco rank with 30-day history and trend for the same domains.
 - [SEO On-Page Audit and Meta Tag Checker](https://apify.com/pampa-data/seo-on-page-audit): titles, meta descriptions, canonical, noindex, headings and issues of the pages behind a domain.
 - [Bulk Lighthouse Audit](https://apify.com/pampa-data/bulk-lighthouse-audit): performance, SEO and Core Web Vitals scores of a list of URLs.
