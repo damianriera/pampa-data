@@ -142,8 +142,8 @@ Example input:
 ### Speed
 
 The Actor reads a prebuilt monthly index instead of visiting any website. At the default 256 MB, a handful of domains
-takes a few seconds and thousands of domains a few minutes. Most of a small run is the download of the Tranco list;
-turn **Include Tranco top 1M rank** off for the fastest runs. Give big lists 1 GB or more of memory to finish faster.
+takes a few seconds and 5,000 domains about 8 minutes (measured: 458 s for 5,000 random Tranco domains). Give big
+lists 1 GB or more of memory: the run gets more CPU and finishes several times faster.
 
 ### Pricing
 
