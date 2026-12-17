@@ -1,0 +1,23 @@
+{
+  "name": "company-enrichment-by-domain",
+  "version": "0.1.0",
+  "description": "Company enrichment by domain: name, description, logo, role emails, phones, address, social links, tech stack, email provider, Tranco rank and Wikidata facts (founded, HQ, industry, employees, ticker) from public sources.",
+  "type": "module",
+  "main": "src/main.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/*.test.js",
+    "test:live": "LIVE=1 node --test test/live.test.js"
+  },
+  "author": "pampa-data",
+  "license": "ISC",
+  "private": true,
+  "dependencies": {
+    "apify": "^3.8.0",
+    "cheerio": "^1.2.0",
+    "tldts": "^7.0.0"
+  }
+}

@@ -79,6 +79,7 @@ You pay per website checked successfully: **$1.50 per 1,000 websites**. Failed a
 
 ### Related Actors
 
+- [Company Enrichment by Domain](https://apify.com/pampa-data/company-enrichment-by-domain): everything about a company in one row (name, logo, industry, country, employees, founded year, emails, socials, tech, email provider and traffic rank) from its website, DNS and Wikidata.
 - [Shopify Store Analyzer](https://apify.com/pampa-data/shopify-store-analyzer): for the Shopify stores in your list, product count, price range, new products, theme and installed apps.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco top 1M rank and trend for the same domains, to sort your lead list by size.
 - [Company Jobs Scraper](https://apify.com/pampa-data/company-jobs-scraper): open jobs of the companies you track, a strong buying signal next to their tech stack.

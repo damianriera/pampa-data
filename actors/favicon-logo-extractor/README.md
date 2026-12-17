@@ -72,6 +72,7 @@ You pay per website with at least one icon or logo found: **$0.80 per 1,000 webs
 
 ### Related Actors
 
+- [Company Enrichment by Domain](https://apify.com/pampa-data/company-enrichment-by-domain): everything about a company in one row (name, logo, industry, country, employees, founded year, emails, socials, tech, email provider and traffic rank) from its website, DNS and Wikidata.
 - [Website Tech Stack Detector](https://apify.com/pampa-data/website-tech-stack-detector): CMS, ecommerce platform, analytics, hosting and e-mail provider of the same websites.
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco top 1M rank and trend for the same domains, to sort your list by size.
 - [Image Converter and Resizer](https://apify.com/pampa-data/image-converter): turn the downloaded icons and logos into WebP, PNG or JPEG at the size you need.

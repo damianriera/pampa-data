@@ -1,0 +1,33 @@
+{
+    "actorOutputSchemaVersion": 1,
+    "title": "Company Enrichment by Domain output",
+    "properties": {
+        "overview": {
+            "type": "string",
+            "title": "Companies",
+            "description": "One item per company: name, industry, country, size, contacts, socials and popularity.",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+        },
+        "firmographics": {
+            "type": "string",
+            "title": "Firmographics (Wikidata facts)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=firmographics"
+        },
+        "technology": {
+            "type": "string",
+            "title": "Technology and email provider",
+            "template": "{{links.apiDefaultDatasetUrl}}/items?view=technology"
+        },
+        "allResults": {
+            "type": "string",
+            "title": "All results (full JSON)",
+            "template": "{{links.apiDefaultDatasetUrl}}/items"
+        },
+        "failed": {
+            "type": "string",
+            "title": "Domains that could not be enriched",
+            "description": "Unreachable or JavaScript-only websites with no Wikidata entry, and invalid values (not charged).",
+            "template": "{{links.apiDefaultKeyValueStoreUrl}}/records/FAILED"
+        }
+    }
+}

@@ -1,0 +1,80 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["domain", "companyName", "logo", "description", "industries", "country", "city", "employees", "foundedYear", "email", "phone", "linkedin", "twitter", "trancoRank"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "companyName": { "label": "Company", "format": "text" },
+                    "logo": { "label": "Logo", "format": "image" },
+                    "description": { "label": "Description", "format": "text" },
+                    "industries": { "label": "Industries", "format": "array" },
+                    "country": { "label": "Country", "format": "text" },
+                    "city": { "label": "City (HQ)", "format": "text" },
+                    "employees": { "label": "Employees", "format": "number" },
+                    "foundedYear": { "label": "Founded", "format": "number" },
+                    "email": { "label": "Email", "format": "text" },
+                    "phone": { "label": "Phone", "format": "text" },
+                    "linkedin": { "label": "LinkedIn", "format": "link" },
+                    "twitter": { "label": "X (Twitter)", "format": "link" },
+                    "trancoRank": { "label": "Tranco rank", "format": "number" }
+                }
+            }
+        },
+        "firmographics": {
+            "title": "Firmographics",
+            "transformation": {
+                "fields": ["domain", "companyName", "legalName", "legalForm", "foundedYear", "headquarters", "countryName", "industries", "employees", "employeesDate", "stockTicker", "parentCompany", "wikipediaUrl", "wikidataUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "companyName": { "label": "Company", "format": "text" },
+                    "legalName": { "label": "Legal name", "format": "text" },
+                    "legalForm": { "label": "Legal form", "format": "text" },
+                    "foundedYear": { "label": "Founded", "format": "number" },
+                    "headquarters": { "label": "Headquarters", "format": "text" },
+                    "countryName": { "label": "Country", "format": "text" },
+                    "industries": { "label": "Industries", "format": "array" },
+                    "employees": { "label": "Employees", "format": "number" },
+                    "employeesDate": { "label": "Employees as of", "format": "text" },
+                    "stockTicker": { "label": "Ticker", "format": "text" },
+                    "parentCompany": { "label": "Parent company", "format": "text" },
+                    "wikipediaUrl": { "label": "Wikipedia", "format": "link" },
+                    "wikidataUrl": { "label": "Wikidata", "format": "link" }
+                }
+            }
+        },
+        "technology": {
+            "title": "Technology",
+            "transformation": {
+                "fields": ["domain", "cms", "websiteBuilder", "ecommerce", "analytics", "advertising", "marketing", "liveChat", "payments", "cdn", "hosting", "emailProvider", "saasTools"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "domain": { "label": "Domain", "format": "text" },
+                    "cms": { "label": "CMS", "format": "text" },
+                    "websiteBuilder": { "label": "Website builder", "format": "text" },
+                    "ecommerce": { "label": "Ecommerce", "format": "text" },
+                    "analytics": { "label": "Analytics", "format": "array" },
+                    "advertising": { "label": "Ad pixels", "format": "array" },
+                    "marketing": { "label": "Marketing / CRM", "format": "array" },
+                    "liveChat": { "label": "Live chat", "format": "array" },
+                    "payments": { "label": "Payments", "format": "array" },
+                    "cdn": { "label": "CDN", "format": "text" },
+                    "hosting": { "label": "Hosting", "format": "text" },
+                    "emailProvider": { "label": "Email provider", "format": "text" },
+                    "saasTools": { "label": "SaaS tools (DNS)", "format": "array" }
+                }
+            }
+        }
+    }
+}
