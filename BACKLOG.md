@@ -170,6 +170,111 @@ _Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), 
 
 ## Proposed
 
+_Niche Scout 2026-12-17. Numbered 53 to 57, after the 2026-12-14 batch (48 to 52). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-17 (about 70 keyword searches plus the top 10,000 Actors by popularity, with 7-day
+users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
+access, legal safety, cost per result. This batch goes after two large demand pools we could not serve before (Google
+News, about 1,400 users across four Actors, dropped because news.google.com robots.txt disallows the RSS search; and AI
+search answers, about 2,000 users across six Actors) through sources whose terms allow it, plus open company registers
+and AI tooling. Two older ideas have grown and deserve another look: idea 21 (HTTP Request Runner) now has about 550
+users across five Actors (memo23/http-request 218, growing fast) and idea 12 (Prediction Markets) about 285 users across
+six Kalshi and Polymarket Actors. Also checked and dropped: Workday job boards for the ATS index (myworkdayjobs.com
+answers 429 to plain requests from our cloud), Flippa, BizBuySell and Clutch.co (Cloudflare or Akamai 403), Crunchbase
+funding rounds (about 735 users, Crunchbase terms; SEC Form D stays as idea 27), Spotify play counts (244 users, growing,
+but only unofficial endpoints give play counts), container and parcel tracking (carrier sites behind bot protection),
+ImportYeti customs records (terms; the underlying bills of lading are sold, not open), WhatsApp number checkers
+(personal data), eBay sold listings (eBay terms), Google Hotels and Flights (Google), US import records, Base64 and
+code-runner utilities, Arbeitsagentur jobs (licence
+unclear, dropped on 2026-11-30), Canada Job Bank and Ticketmaster events (each under 55 users)._
+
+### 53. Worldwide News Search by Keyword (GDELT open news index, a Google News alternative)
+- What: search recent news articles by keyword, phrase, domain, country of the source, language and date range, or
+  monitor them on a schedule. Returns article URL, title, source domain, source country, language, first-seen time,
+  share image, GDELT themes, organizations and locations mentioned, and tone, with an optional full-text step that
+  reuses our Website to Markdown Crawler code. Source is the GDELT 2.0 Global Knowledge Graph, a free file published
+  every 15 minutes (about 700 English articles per file, about 70,000 a day, every row with a page title, plus a
+  translated stream from 65 languages). A scheduled run keeps a rolling 30-day index in our key-value store, like the
+  ATS Jobs Search index, so user runs never hit GDELT's rate-limited search API. Person names in the GKG are left out.
+- Scores: demand 4, competition 4, access 4, legal 5, cost 4.
+- Main competitors: Google News scrapers data_xplorer/google-news-scraper-fast 588 users (4.9 stars, 5 reviews, $0.004
+  per article, updated 2026-12-15), lhotanova/google-news-scraper 472 users (4.6, 13 reviews, $0.002, updated
+  2026-11-12), automation-lab 276 ($0.0025); both leaders are growing about 2x this month. GDELT Actors are tiny:
+  glitchbound/gdelt-scraper 11 users, dami_studio 5. We will not use Google News (its robots.txt disallows the RSS
+  search), so the listing has to win on "news scraper", "news API" and "news monitoring" searches.
+- Access: data.gdeltproject.org files downloaded fine on 2026-12-17 (lastupdate.txt, 3 MB GKG zip, 719 rows all with
+  `<PAGE_TITLE>`). The DOC search API answered 200 once and then 429 ("one request every 5 seconds"), which is why we
+  index the files instead. GDELT's terms: "unlimited and unrestricted use for any academic, commercial, or governmental
+  use of any kind without fee"; redistribution must cite the GDELT Project with a link (README and every row).
+- Suggested price: $0.0008 per article. Index upkeep about $2 to $3 per month (96 small downloads a day, about 1 GB of
+  storage); cost per article about $0.00002. Expected users: 15 to 30 per month.
+
+### 54. AI Search Answers and Brand Visibility Checker (official Perplexity and OpenAI APIs)
+- What: for a list of prompts (for example "best CRM for small agencies"), ask AI search engines and return the answer
+  text, the cited sources (URL, domain, position) and, for a list of brand names or domains, whether each one is
+  mentioned or cited and in what position: the "GEO / AI visibility" data marketers now track. Engines through official
+  APIs only: Perplexity Sonar (search answers with citations) and OpenAI's Responses API with the web search tool; more
+  can follow. No scraping of the chatgpt.com or perplexity.ai apps. The README says plainly that API answers can differ
+  from what a signed-in consumer sees.
+- Scores: demand 5, competition 3, access 3, legal 4, cost 3.
+- Main competitors: hyperbach/ai-search-answers 556 users (no reviews, $0.01 per answer, created 2026-10-13, scrapes
+  the apps), apify/chatgpt-search-scraper 455 (3.7 stars, 10 reviews, $0.20 per answer), apify/perplexity-search-scraper
+  401 (5.0, 6 reviews, $0.20), apify/gemini-search-scraper 206 ($0.20), AI visibility trackers zaiq 36 ($0.06 per
+  answer) and khadinakbar 39 ($0.08 per brand). All growing about 2x this month.
+- Access: needs Damián to open Perplexity and OpenAI API accounts and load prepaid credit (about $10 each to start);
+  keys go into the Actor as secret environment variables. A Sonar query costs about $0.0054 ($5 per 1,000 requests plus
+  tokens, per Perplexity's worked example); Perplexity moved new builds from Sonar Chat Completions to its Agent API,
+  so the Builder must check the current endpoint and price first. OpenAI web search costs about $0.01 to $0.03 per call
+  with tokens.
+- Suggested price: $0.02 per Perplexity answer and $0.04 per OpenAI answer (one event per engine answer), so cost stays
+  under 50% even on long answers; brand matching is free. Expected users: 10 to 25 per month. Main risk: we pay the
+  API bill before Apify pays us, so set a low default `maxPrompts` and stop on `eventChargeLimitReached`.
+
+### 55. European Company Register Search (official open registers: France, Norway, Finland, Czechia, Estonia)
+- What: search companies by name, activity code (NAF, NACE), city or postcode, legal form, status and registration
+  date, or look up a list of registration numbers, across official registers in one schema: France (SIRENE via
+  recherche-entreprises.api.gouv.fr, Licence Ouverte 2.0), Norway (Brønnøysund Enhetsregisteret, NLOD), Finland (PRH
+  YTJ open data API v3, CC BY 4.0), Czechia (ARES REST API) and Estonia (e-Business Register open data). Returns
+  registration number, VAT number where public, name, legal form, status, founding date, activity code and label,
+  registered address, employee band, and website, email and phone only where the register publishes them for a
+  company. Sole proprietorships (France "entrepreneur individuel", Norway ENK and the like) are skipped by default
+  because their names are people's names; officers and owners are never returned. Pairs with ideas 44, 45, 49 and 50.
+- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
+- Main competitors: North Data scrapers trev0n/northdata-scraper 60 users ($0.002, no reviews) and
+  solidcode/northdata-scraper 58 ($0.00475), memo23/handelsregister-scraper 49 ($0.005), Companies House scrapers
+  scrapesage 47 and pradio 41, KVK scrapers 26, 24 and 19, dltik/pappers-sirene-scraper 21 ($0.008),
+  getascraper/proff-scandinavia-scraper 16. No one covers several registers from official APIs; about 300 users across
+  these Actors.
+- Access: on 2026-12-17 all answered plain requests with JSON: recherche-entreprises (200, 0.7 s), data.brreg.no
+  (200), avoindata.prh.fi v3 (200, 839 results for "leipomo"), ares.gov.cz (200), ariregister.rik.ee autocomplete
+  (200). France allows 7 requests a second; we stay under each register's documented limit.
+- Suggested price: $0.001 per company. Cost about $0.00001 per company. Expected users: 8 to 15 per month.
+
+### 56. Bulk AI Dataset Enricher (run one prompt on every row, bring your own API key)
+- What: take any Apify dataset, CSV or JSON list and run a prompt template on every row with an LLM, returning
+  structured fields the user defines (for example "industry", "is_b2b", "summary", "lead_score") as validated JSON,
+  with retries, concurrency, a per-run cost cap and token counts. The user brings an OpenRouter, OpenAI, Anthropic or
+  Gemini key (a secret input), so we never pay for tokens. Natural next step after our scrapers: Contact Finder,
+  Company Enrichment, ATS Jobs and News Search rows go straight in.
+- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
+- Main competitors: fayoussef/bulk-llm-runner 86 users (5.0, 2 reviews, $0.002 per row plus its own token markup,
+  updated 2026-12-14). apify/openrouter has 1,184 users but is a raw model proxy charged per token, not a row-by-row
+  enricher. Nobody offers a cheap bring-your-own-key enricher.
+- Access: official provider APIs with the user's own key; nothing to scrape.
+- Suggested price: $0.0005 per enriched row. Cost about $0.00001 per row (we only wait on the API). Expected users:
+  6 to 15 per month.
+
+### 57. Hacker News Search and Monitor (stories, comments, Show HN, Who is Hiring)
+- What: search Hacker News stories and comments by keyword, domain, author type, points and date, list front page,
+  Show HN, Ask HN and the monthly "Who is hiring?" job posts (company-level fields: company, role, location, remote,
+  salary when stated), or monitor a keyword or domain on a schedule. Source is the official HN API on Firebase and the
+  public Algolia HN Search API. Usernames are public handles that HN shows on every page; no profiles or emails.
+- Scores: demand 2, competition 4, access 5, legal 4, cost 5.
+- Main competitors: gentle_cloud/hacker-news-scraper 88 users (no reviews, $0.0002, last updated 2026-10-25),
+  ryanclinton/hackernews-search 34 ($0.005). Our 2026-11 Scouts dropped HN for low demand; the leader has grown since.
+- Access: hacker-news.firebaseio.com/v0/topstories.json and hn.algolia.com/api/v1/search both answered 200 to plain
+  requests on 2026-12-17.
+- Suggested price: $0.0003 per item. Cost about $0.000003 per item. Expected users: 4 to 10 per month.
+
 _Niche Scout 2026-12-14. Numbered 48 to 52, after the 2026-12-10 batch (43 to 47). Ideas 48 and 49 were approved on 2026-12-15 and moved to **Approved**. Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-14 (about 110 keyword searches plus the top 10,000 Actors by popularity). Ranked by
 expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
