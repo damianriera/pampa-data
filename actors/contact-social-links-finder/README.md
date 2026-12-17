@@ -73,6 +73,12 @@ You pay per website with at least one social profile, email, phone or address fo
 
 **Can I run it on thousands of websites?** Yes, up to 5,000 per run. Split bigger lists into several runs, or schedule it to refresh your list monthly and send the results to Google Sheets, Airtable or a webhook.
 
+**How do I find a company's email address from its website?** Paste the domain and read the `email` column: the Actor checks the homepage, contact, about and legal notice pages and returns the general company mailbox (info@, sales@, support@ ...). It does not guess or verify personal addresses like name@company.com, which is what email finder tools such as Hunter do.
+
+**Can I send the results to Google Sheets, HubSpot or Clay?** Yes. Use the Apify Google Sheets integration, a webhook, or Make, Zapier or n8n to push each run's rows into your sheet or CRM. In Clay or any tool that can call an HTTP API, call the Actor's run-sync endpoint with a list of domains and read the rows back.
+
+**How much does a test cost?** 100 companies cost $0.20. Apify's free plan includes $5 of monthly credit, which covers about 2,500 websites, so you can try it on a real list before you pay anything.
+
 **Is it legal?** The Actor reads public pages that a company publishes to be contacted, follows robots.txt and returns company data only. How you use the data (for example for email outreach) must follow the laws that apply to you, such as GDPR, CAN-SPAM or CASL.
 
 ### Related Actors
@@ -84,3 +90,4 @@ You pay per website with at least one social profile, email, phone or address fo
 - [Company Jobs Scraper](https://apify.com/pampa-data/company-jobs-scraper): open jobs of the same companies from Greenhouse, Lever, Ashby and Workday, a strong buying signal.
 - [SEO On-Page Audit and Meta Tag Checker](https://apify.com/pampa-data/seo-on-page-audit): titles, meta descriptions, Open Graph and structured data of the same sites.
 - [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): a screenshot of each homepage.
+- [Domain Authority Checker](https://apify.com/pampa-data/domain-authority-checker): an open authority score and referring domains for each company site, to prioritize the biggest accounts.

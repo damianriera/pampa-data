@@ -102,6 +102,12 @@ You pay per page audited: **$2 per 1,000 pages** ($0.002 per page). Pages that a
 
 **How do I get alerted when a page gets `noindex` or breaks?** Schedule the Actor daily on your key pages and send the results to Slack, e-mail, Google Sheets or a webhook with Apify integrations, Make, Zapier or n8n. Filter on `indexable` = false or `issueCount` > 0.
 
+**Can I also check Core Web Vitals and page speed?** This Actor does not load pages in a browser, so it does not measure speed. Run the same URLs through [Bulk Lighthouse Audit](https://apify.com/pampa-data/bulk-lighthouse-audit) for performance, accessibility and Core Web Vitals scores, and join the two datasets on the URL.
+
+**How much does a test audit cost?** A 500-page site costs $1. Apify's free plan includes $5 of monthly credit, which covers about 2,500 pages, so you can audit a real site before you pay anything. Set **Maximum pages** to cap a run.
+
+**Can I use it for a client SEO report?** Yes. Export the dataset to CSV or Excel, or send it to Google Sheets, and group the rows by `issues`. The `SUMMARY` record gives the count of pages per issue and the pages that share a title or meta description, which is usually the first page of an audit report.
+
 ### Related Actors
 
 - [Website Popularity Rank Checker](https://apify.com/pampa-data/website-popularity-rank): Tranco top 1M rank and trend of the same websites, to see how big a site or competitor is.
@@ -109,3 +115,5 @@ You pay per page audited: **$2 per 1,000 pages** ($0.002 per page). Pages that a
 - [Keyword Suggestions Scraper](https://apify.com/pampa-data/keyword-suggestions-scraper): Google, YouTube and Bing autocomplete ideas for the titles and headings you write.
 - [Google Trends Scraper](https://apify.com/pampa-data/google-trends-scraper): interest over time for the keywords your pages target.
 - [Website Screenshot Generator](https://apify.com/pampa-data/website-screenshot-generator): screenshots of the pages you audit, desktop and phone.
+- [Bulk Lighthouse Audit](https://apify.com/pampa-data/bulk-lighthouse-audit): performance, accessibility, best practices and Core Web Vitals of the same pages.
+- [Domain Authority Checker](https://apify.com/pampa-data/domain-authority-checker): an open authority score and referring domains for the sites and competitors you audit.
