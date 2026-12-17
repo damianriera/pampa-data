@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "company-enrichment-by-domain",
+    "title": "Company Enrichment by Domain (Website + Wikidata)",
+    "description": "Enrich a list of company domains: name, description, logo, industry, country, founded year, employees, ticker, role emails, phones, social links, tech stack, email provider and traffic rank. Public sources only, no LinkedIn. $3 per 1,000 companies.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "output": "./output_schema.json"
+}

@@ -62,7 +62,8 @@ _Approved by Damián on 2026-12-09 (ideas 33 to 35 from the 2026-12-03 Scout), b
 Idea 33 (Domain Authority Checker) was built on 2026-12-11 while idea 38 waits for the Google API key and idea 39 waits for PR #49, idea 34 (Shopify Store Analyzer) on 2026-12-14 and idea 35 (App Store Top Charts Tracker) on 2026-12-15; see **Built**._
 
 _Approved by Damián on 2026-12-14 (ideas 43 and 44 from the 2026-12-10 Scout), built after 33 to 35 in this order.
-Ideas 45 to 47 stay in **Proposed**._
+Ideas 45 to 47 stay in **Proposed**. Idea 43 (Website Traffic Rank Checker) was built on 2026-12-16 (PR #57) and idea 44
+(Company Enrichment by Domain) on 2026-12-17; see **Built**._
 
 ### 43. Website Traffic Rank Checker (Chrome CrUX and Tranco, open data)
 - What: for a list of domains, return the Chrome UX Report popularity bucket (top 1K, 10K, 100K or 1M origins,
@@ -80,22 +81,6 @@ Ideas 45 to 47 stay in **Proposed**._
   8.8 MB gzip, tested 2026-12-10); Google publishes CrUX data under CC BY 4.0 (attribution in the README). Country lists
   need one BigQuery query a month (free tier) with the Google Cloud project Damián creates for idea 38.
 - Suggested price: $0.001 per domain. Expected users: 15 to 30 per month.
-
-### 44. Company Enrichment by Domain (public website, no LinkedIn)
-- What: for a list of company domains, return one clean row per company from its own public website and open data:
-  company name (JSON-LD Organization, og:site_name, title), description, logo and favicon, company-level emails and
-  phones, address and country (JSON-LD, imprint, ccTLD), language, social links (LinkedIn company page URL, X,
-  Facebook, Instagram, YouTube, GitHub), tech stack summary, Tranco and CrUX popularity, and for larger companies
-  Wikidata facts (founded, headquarters, industry, employees, stock ticker, parent). Reuses the code of Actors 5, 11
-  and 15. Personal names and personal emails are left out, as in Actor 15.
-- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
-- Main competitor: bestscrapers/linkedin-company-by-domain, 435 users, no reviews, $0.008, not updated since
-  2026-05-14 (it reads LinkedIn, whose terms forbid scraping). foxlabs/company-enrichment 79 users, 5.0 (1 review),
-  $0.001; b2bsearch/domain-to-company 54 users, $0.0065. None returns website, socials, tech and open-data facts in
-  one row.
-- Access: plain GETs on the company's home page and a few linked pages (same as Actors 5, 11 and 15); Wikidata SPARQL
-  answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
-- Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
 
 ## Proposed
 
@@ -496,6 +481,7 @@ monthly users. Scores as above (5 is best)._
 | Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
 | Shopify Store Analyzer (store level: catalogue, prices, theme, apps, idea 34) | `actors/shopify-store-analyzer` | 2026-12-14 | https://apify.com/pampa-data/shopify-store-analyzer (private until published) |
 | App Store Top Charts Tracker (Apple official chart feed, idea 35; top free and top paid only, see README) | `actors/app-store-top-charts` | 2026-12-15 | https://apify.com/pampa-data/app-store-top-charts (private until published) |
+| Company Enrichment by Domain (website, DNS, Tranco and Wikidata, idea 44; CrUX left to the Traffic Rank Checker) | `actors/company-enrichment-by-domain` | 2026-12-17 | https://apify.com/pampa-data/company-enrichment-by-domain (private until published) |
 
 ## Rejected
 

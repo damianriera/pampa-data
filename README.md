@@ -26,6 +26,7 @@ Data tools published on the [Apify Store](https://apify.com/pampa-data) under th
 | Website to Markdown Crawler | [`actors/website-markdown-crawler`](actors/website-markdown-crawler) | Crawl a website, sitemap or URL list into clean main-content Markdown and text for LLMs and RAG, with heading chunks, token counts, llms.txt and llms-full.txt. |
 | Domain Authority Checker | [`actors/domain-authority-checker`](actors/domain-authority-checker) | Open 0-100 authority score, referring domains, harmonic centrality and PageRank ranks of up to 100,000 domains from the Common Crawl web graph (quarterly index), plus Tranco rank. |
 | Shopify Store Analyzer | [`actors/shopify-store-analyzer`](actors/shopify-store-analyzer) | Tells which of up to 5,000 domains run Shopify and returns one row per store: location, currency, ships-to, product count, vendors, price range, new products, theme, installed apps and social profiles. |
+| Company Enrichment by Domain | [`actors/company-enrichment-by-domain`](actors/company-enrichment-by-domain) | One row per company domain: name, description, logo, industries, country and HQ city, founded year, employees, ticker, role emails, phones, social profiles, technologies, email provider, DNS SaaS tools and Tranco rank, from the website, DNS and Wikidata. |
 
 ## Working on an Actor
 

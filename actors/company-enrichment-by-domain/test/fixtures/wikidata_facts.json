@@ -1,0 +1,263 @@
+{
+ "results": {
+  "bindings": [
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q5926631"
+    },
+    "label": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "HubSpot"
+    },
+    "description": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "American marketing software company"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/HubSpot"
+    },
+    "inception": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-01-01T00:00:00Z"
+    },
+    "countries": {
+     "type": "literal",
+     "value": "US@United States"
+    },
+    "headquarters": {
+     "type": "literal",
+     "value": "Cambridge"
+    },
+    "parents": {
+     "type": "literal",
+     "value": ""
+    },
+    "legalForms": {
+     "type": "literal",
+     "value": "public company|corporation|Delaware corporation"
+    },
+    "industries": {
+     "type": "literal",
+     "value": "marketing|automation|cloud computing|software industry|analytics|customer relationship management|email marketing|software as a service"
+    },
+    "employees": {
+     "type": "literal",
+     "value": "8246@2024-01-01T00:00:00Z"
+    },
+    "listings": {
+     "type": "literal",
+     "value": "HUBS@New York Stock Exchange"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7501150"
+    },
+    "label": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Shopify"
+    },
+    "description": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Canadian e-commerce company"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Shopify"
+    },
+    "inception": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2006-01-01T00:00:00Z"
+    },
+    "countries": {
+     "type": "literal",
+     "value": "CA@Canada"
+    },
+    "headquarters": {
+     "type": "literal",
+     "value": "Ottawa"
+    },
+    "parents": {
+     "type": "literal",
+     "value": ""
+    },
+    "legalForms": {
+     "type": "literal",
+     "value": "corporation"
+    },
+    "industries": {
+     "type": "literal",
+     "value": "e-commerce|online marketplace"
+    },
+    "employees": {
+     "type": "literal",
+     "value": "8300@2023-01-01T00:00:00Z|10000@2021-01-01T00:00:00Z"
+    },
+    "listings": {
+     "type": "literal",
+     "value": "SHOP@New York Stock Exchange|SHOP@Toronto Stock Exchange"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q37019245"
+    },
+    "label": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Lemonade"
+    },
+    "description": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Insurance company offering renters and homeowners insurance policies for homes, apartments, co-ops and condos"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Lemonade,_Inc."
+    },
+    "inception": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2015-01-01T00:00:00Z"
+    },
+    "countries": {
+     "type": "literal",
+     "value": "US@United States"
+    },
+    "headquarters": {
+     "type": "literal",
+     "value": "New York City"
+    },
+    "parents": {
+     "type": "literal",
+     "value": ""
+    },
+    "legalForms": {
+     "type": "literal",
+     "value": "Delaware corporation"
+    },
+    "industries": {
+     "type": "literal",
+     "value": "insurance"
+    },
+    "listings": {
+     "type": "literal",
+     "value": "LMND@New York Stock Exchange"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q312"
+    },
+    "label": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Apple Inc."
+    },
+    "description": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "American multinational technology company based in Cupertino, California"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Apple_Inc."
+    },
+    "inception": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "1976-04-01T00:00:00Z"
+    },
+    "countries": {
+     "type": "literal",
+     "value": "US@United States"
+    },
+    "headquarters": {
+     "type": "literal",
+     "value": "Cupertino"
+    },
+    "parents": {
+     "type": "literal",
+     "value": ""
+    },
+    "legalForms": {
+     "type": "literal",
+     "value": "Delaware corporation"
+    },
+    "industries": {
+     "type": "literal",
+     "value": "software industry|consumer electronics industry"
+    },
+    "employees": {
+     "type": "literal",
+     "value": "167000@2026-09-26T00:00:00Z|132000@2018-01-01T00:00:00Z|164000@2022-01-01T00:00:00Z|147000@2020-09-26T00:00:00Z|116000@2016-09-30T00:00:00Z|115000@2015-07-01T00:00:00Z|123000@2017-09-30T00:00:00Z|154000@2021-01-01T00:00:00Z"
+    },
+    "listings": {
+     "type": "literal",
+     "value": "AAPL@Nasdaq|6689@Tokyo Stock Exchange"
+    }
+   },
+   {
+    "item": {
+     "type": "uri",
+     "value": "http://www.wikidata.org/entity/Q7624104"
+    },
+    "label": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Stripe"
+    },
+    "description": {
+     "xml:lang": "en",
+     "type": "literal",
+     "value": "Irish-American payment technology company"
+    },
+    "article": {
+     "type": "uri",
+     "value": "https://en.wikipedia.org/wiki/Stripe,_LLC"
+    },
+    "inception": {
+     "datatype": "http://www.w3.org/2001/XMLSchema#dateTime",
+     "type": "literal",
+     "value": "2010-01-01T00:00:00Z"
+    },
+    "countries": {
+     "type": "literal",
+     "value": "US@United States"
+    },
+    "headquarters": {
+     "type": "literal",
+     "value": "South San Francisco|San Francisco"
+    },
+    "parents": {
+     "type": "literal",
+     "value": ""
+    },
+    "legalForms": {
+     "type": "literal",
+     "value": "limited liability company|corporation"
+    },
+    "industries": {
+     "type": "literal",
+     "value": "financial services|mobile payment industry"
+    },
+    "employees": {
+     "type": "literal",
+     "value": "8000@2022-01-01T00:00:00Z|2500@2020-01-01T00:00:00Z"
+    }
+   }
+  ]
+ }
+}
