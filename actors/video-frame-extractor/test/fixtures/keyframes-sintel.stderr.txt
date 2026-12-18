@@ -1,0 +1,62 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    creation_time   : 1970-01-01T00:00:00.000000Z
+    title           : Sintel Trailer
+    artist          : Durian Open Movie Team
+    encoder         : Lavf52.62.0
+    copyright       : (c) copyright Blender Foundation | durian.blender.org
+    description     : Trailer for the Sintel open movie project
+  Duration: 00:00:52.21, start: 0.000000, bitrate: 669 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 854x480, 537 kb/s, 24 fps, 24 tbr, 24 tbn (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 126 kb/s (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+[Parsed_showinfo_0 @ 0x55715ca422c0] config in time_base: 1/24, frame_rate: 24/1
+[Parsed_showinfo_0 @ 0x55715ca422c0] config out time_base: 0/0, frame_rate: 0/0
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   0 pts:    334 pts_time:13.9167 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:EAFD33CF plane_checksum:[DA32CAA3 2EC96860 892400BD] mean:[29 125 133] stdev:[18.3 5.9 7.8]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    description     : Trailer for the Sintel open movie project
+    title           : Sintel Trailer
+    artist          : Durian Open Movie Team
+    copyright       : (c) copyright Blender Foundation | durian.blender.org
+    encoder         : Lavf60.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(progressive), 854x480, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 wrapped_avframe
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   1 pts:    396 pts_time:16.5    duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:D12238D5 plane_checksum:[45B15FD3 94AB2DD2 7DF2AB21] mean:[124 131 127] stdev:[64.9 1.8 1.1]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   2 pts:    526 pts_time:21.9167 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:F402C575 plane_checksum:[8F750DCE 13EB6428 6DD8537F] mean:[18 127 128] stdev:[1.8 0.6 0.4]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   3 pts:    571 pts_time:23.7917 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:597A966B plane_checksum:[48F428BB 12780592 51AE681E] mean:[75 116 138] stdev:[68.2 12.7 11.4]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   4 pts:    621 pts_time:25.875  duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:6B117B37 plane_checksum:[D595118D D87F7D8D DF95EC0E] mean:[139 106 143] stdev:[79.4 15.1 12.3]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   5 pts:    658 pts_time:27.4167 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:6E436967 plane_checksum:[EA013456 047F6DB8 9A97C74A] mean:[105 108 146] stdev:[64.5 14.0 13.2]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   6 pts:    772 pts_time:32.1667 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:A25E383A plane_checksum:[F998172B 6BEAC0B0 43276050] mean:[20 127 129] stdev:[3.1 0.8 0.9]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   7 pts:   1022 pts_time:42.5833 duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:6E1F38A2 plane_checksum:[0196D123 4D4A33B8 4D4A33B8] mean:[18 128 128] stdev:[20.1 0.0 0.0]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[Parsed_showinfo_0 @ 0x55715ca422c0] n:   8 pts:   1140 pts_time:47.5    duration:      1 duration_time:0.0416667 fmt:yuv420p cl:left sar:0/1 s:854x480 i:P iskey:1 type:I checksum:898D3E6A plane_checksum:[70BAD6EB 4D4A33B8 4D4A33B8] mean:[16 128 128] stdev:[8.9 0.0 0.0]
+[Parsed_showinfo_0 @ 0x55715ca422c0] color_range:unknown color_space:unknown color_primaries:unknown color_trc:unknown
+[out#0/null @ 0x55715c6c9940] video:4kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+frame=    9 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.00 bitrate=N/A speed=   0x    

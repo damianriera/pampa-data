@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "video-frame-extractor",
+    "title": "Video Frame Extractor: Thumbnails, Keyframes, Scenes",
+    "description": "Extract frames from video files: every N seconds, exact times, N evenly spaced thumbnails, keyframes or scene changes. JPEG, PNG or WebP links with time codes, plus an optional contact sheet. MP4, MOV, WebM, MKV and HLS (.m3u8). $1.50 per 1,000 frames.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 1024,
+    "output": "./output_schema.json"
+}
