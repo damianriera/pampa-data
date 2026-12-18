@@ -1,0 +1,215 @@
+{
+    "title": "Video Frame Extractor",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "urls": {
+            "title": "Video URLs",
+            "type": "array",
+            "description": "Direct links to video files: MP4, MOV, WebM, MKV, AVI, M4V, or an HLS playlist (.m3u8). Files in your Apify key-value stores work too (https://api.apify.com/v2/key-value-stores/STORE_ID/records/KEY). Links to YouTube, TikTok, Instagram, Facebook, Vimeo or X pages are not supported: their terms forbid downloading. Up to 1,000 videos per run.",
+            "editor": "stringList",
+            "prefill": [
+                "https://media.w3.org/2010/05/sintel/trailer.mp4"
+            ]
+        },
+        "mode": {
+            "title": "Which frames",
+            "type": "string",
+            "description": "Every N seconds: one frame at each interval. Evenly spaced: N thumbnails spread over the video. Exact times: the times you list. Keyframes: every I-frame stored in the file (fast, no full decode). Scene changes: the first frame of each new shot (decodes the whole range, so it adds a small per-minute fee).",
+            "editor": "select",
+            "enum": [
+                "interval",
+                "count",
+                "timestamps",
+                "keyframes",
+                "scenes"
+            ],
+            "enumTitles": [
+                "Every N seconds",
+                "Evenly spaced (N frames)",
+                "Exact times",
+                "Keyframes",
+                "Scene changes"
+            ],
+            "default": "interval",
+            "prefill": "interval"
+        },
+        "intervalSeconds": {
+            "title": "Every N seconds",
+            "type": "integer",
+            "description": "For 'Every N seconds': the gap between frames. The first frame is at the start time.",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 86400,
+            "prefill": 5
+        },
+        "frameCount": {
+            "title": "Number of frames",
+            "type": "integer",
+            "description": "For 'Evenly spaced': how many frames per video, taken from the middle of equal slices (so never a black first or last frame).",
+            "default": 10,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "timestamps": {
+            "title": "Exact times",
+            "type": "array",
+            "description": "For 'Exact times': seconds (90 or 90.5), minutes:seconds (1:30), hours (1:02:03.250), or a percentage of the duration (50%). Times after the end of a video are skipped and listed in the FAILED record.",
+            "editor": "stringList",
+            "prefill": [
+                "0:05",
+                "0:30",
+                "50%"
+            ]
+        },
+        "sceneThreshold": {
+            "title": "Scene change threshold (%)",
+            "type": "integer",
+            "description": "For 'Scene changes': how different a frame must be from the previous one to count as a new shot. 30 suits most videos; lower (15 to 20) finds soft cuts and fades, higher (40 to 50) only hard cuts.",
+            "default": 30,
+            "minimum": 5,
+            "maximum": 95
+        },
+        "scenePrecision": {
+            "title": "Scene detection",
+            "type": "string",
+            "description": "Fast decodes reference frames only: about half the work, a cut can be found a few frames late or, rarely, missed. Precise decodes every frame and is charged twice per minute.",
+            "editor": "select",
+            "enum": [
+                "fast",
+                "precise"
+            ],
+            "enumTitles": [
+                "Fast",
+                "Precise (2x per-minute fee)"
+            ],
+            "default": "fast"
+        },
+        "maxFramesPerVideo": {
+            "title": "Max frames per video",
+            "type": "integer",
+            "description": "Upper limit of frames saved (and charged) per video. In scene mode, when there are more cuts than this, the strongest ones are kept.",
+            "default": 100,
+            "minimum": 1,
+            "maximum": 5000
+        },
+        "startTime": {
+            "title": "Start time",
+            "type": "string",
+            "description": "Work on part of the video only, from this time (for example 1:30). Empty: from the beginning.",
+            "editor": "textfield"
+        },
+        "endTime": {
+            "title": "End time",
+            "type": "string",
+            "description": "Up to this time (for example 10:00). Empty: to the end.",
+            "editor": "textfield"
+        },
+        "format": {
+            "title": "Image format",
+            "type": "string",
+            "description": "JPEG for photos and AI vision models, PNG for lossless frames (bigger), WebP for small files on the web.",
+            "editor": "select",
+            "enum": [
+                "jpeg",
+                "png",
+                "webp"
+            ],
+            "enumTitles": [
+                "JPEG",
+                "PNG",
+                "WebP"
+            ],
+            "default": "jpeg",
+            "sectionCaption": "Image output"
+        },
+        "quality": {
+            "title": "Quality",
+            "type": "integer",
+            "description": "1 to 100 for JPEG and WebP. 85 looks like the original and keeps files small.",
+            "default": 85,
+            "minimum": 1,
+            "maximum": 100
+        },
+        "width": {
+            "title": "Max width (px)",
+            "type": "integer",
+            "description": "Shrink frames to this width, keeping the aspect ratio (never enlarged). Empty: the video's own size. 512 to 1024 is plenty for most AI vision models.",
+            "minimum": 16,
+            "maximum": 7680
+        },
+        "contactSheet": {
+            "title": "Make a contact sheet",
+            "type": "boolean",
+            "description": "Also save one grid image per video with the frames and their time codes (up to 100 tiles; free).",
+            "default": false,
+            "prefill": true
+        },
+        "contactSheetColumns": {
+            "title": "Contact sheet columns",
+            "type": "integer",
+            "description": "Tiles per row.",
+            "default": 5,
+            "minimum": 1,
+            "maximum": 10
+        },
+        "contactSheetTileWidth": {
+            "title": "Contact sheet tile width (px)",
+            "type": "integer",
+            "description": "Width of each tile in the grid.",
+            "default": 320,
+            "minimum": 80,
+            "maximum": 960
+        },
+        "keyPrefix": {
+            "title": "File name prefix",
+            "type": "string",
+            "description": "Optional text in front of every saved file name, for example 'campaign-12-'. Letters, digits and ! - _ . ' ( ) only.",
+            "editor": "textfield"
+        },
+        "keyValueStoreName": {
+            "title": "Save to a named key-value store",
+            "type": "string",
+            "description": "Optional. Frames are saved to the run's own store by default (kept for your plan's data retention). A named store keeps them until you delete it.",
+            "editor": "textfield"
+        },
+        "datasetId": {
+            "title": "Read video links from a dataset",
+            "type": "string",
+            "description": "Optional: the dataset of another run (for example a scraper that collected video file links). Set 'URL field' too.",
+            "resourceType": "dataset",
+            "sectionCaption": "Input from another Actor"
+        },
+        "urlField": {
+            "title": "URL field",
+            "type": "string",
+            "description": "The dataset field with the video link, for example 'videoUrl' or 'media.url'. Several fields: separate them with commas.",
+            "editor": "textfield"
+        },
+        "maxItems": {
+            "title": "Max videos from the dataset",
+            "type": "integer",
+            "description": "Read at most this many video links from the dataset.",
+            "default": 1000,
+            "minimum": 1,
+            "maximum": 1000
+        },
+        "maxConcurrency": {
+            "title": "Videos in parallel",
+            "type": "integer",
+            "description": "How many videos are processed at the same time. 2 suits the default 1 GB memory; raise memory to use more.",
+            "default": 2,
+            "minimum": 1,
+            "maximum": 10,
+            "sectionCaption": "Advanced"
+        },
+        "timeoutSecs": {
+            "title": "Timeout per FFmpeg step (seconds)",
+            "type": "integer",
+            "description": "Stop a step (one frame, or the keyframe or scene pass over a whole video) that takes longer than this.",
+            "default": 900,
+            "minimum": 30,
+            "maximum": 7200
+        }
+    }
+}

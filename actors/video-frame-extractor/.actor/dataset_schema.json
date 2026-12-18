@@ -1,0 +1,26 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Overview",
+            "transformation": {
+                "fields": ["imageUrl", "timecode", "frameNumber", "videoUrl", "sceneScore", "width", "height", "bytes", "contactSheetUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "imageUrl": { "label": "Frame", "format": "image" },
+                    "timecode": { "label": "Time", "format": "text" },
+                    "frameNumber": { "label": "#", "format": "number" },
+                    "videoUrl": { "label": "Video", "format": "link" },
+                    "sceneScore": { "label": "Scene score", "format": "number" },
+                    "width": { "label": "Width", "format": "number" },
+                    "height": { "label": "Height", "format": "number" },
+                    "bytes": { "label": "Bytes", "format": "number" },
+                    "contactSheetUrl": { "label": "Contact sheet", "format": "link" }
+                }
+            }
+        }
+    }
+}

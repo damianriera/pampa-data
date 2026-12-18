@@ -1,0 +1,56 @@
+Input #0, mov,mp4,m4a,3gp,3g2,mj2, from 'https://download.blender.org/durian/trailer/sintel_trailer-480p.mp4':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    creation_time   : 1970-01-01T00:00:00.000000Z
+    title           : Sintel Trailer
+    artist          : Durian Open Movie Team
+    encoder         : Lavf52.62.0
+    copyright       : (c) copyright Blender Foundation | durian.blender.org
+    description     : Trailer for the Sintel open movie project
+  Duration: 00:00:52.21, start: 0.000000, bitrate: 669 kb/s
+  Stream #0:0[0x1](und): Video: h264 (High) (avc1 / 0x31637661), yuv420p(progressive), 854x480, 537 kb/s, 24 fps, 24 tbr, 24 tbn (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+  Stream #0:1[0x2](und): Audio: aac (LC) (mp4a / 0x6134706D), 48000 Hz, stereo, fltp, 126 kb/s (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : SoundHandler
+      vendor_id       : [0][0][0][0]
+Stream mapping:
+  Stream #0:0 -> #0:0 (h264 (native) -> wrapped_avframe (native))
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:0    pts:396     pts_time:16.5
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=1.000000
+Output #0, null, to 'pipe:':
+  Metadata:
+    major_brand     : isom
+    minor_version   : 512
+    compatible_brands: isomiso2avc1mp41
+    description     : Trailer for the Sintel open movie project
+    title           : Sintel Trailer
+    artist          : Durian Open Movie Team
+    copyright       : (c) copyright Blender Foundation | durian.blender.org
+    encoder         : Lavf60.16.100
+  Stream #0:0(und): Video: wrapped_avframe, yuv420p(tv, progressive), 160x90, q=2-31, 200 kb/s, 24 fps, 24 tbn (default)
+    Metadata:
+      creation_time   : 1970-01-01T00:00:00.000000Z
+      handler_name    : VideoHandler
+      vendor_id       : [0][0][0][0]
+      encoder         : Lavc60.31.102 wrapped_avframe
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:1    pts:420     pts_time:17.5
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=0.342162
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:2    pts:571     pts_time:23.7917
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=0.334187
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:3    pts:621     pts_time:25.875
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=0.664873
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:4    pts:658     pts_time:27.4167
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=0.335817
+[Parsed_metadata_2 @ 0x55bdf906be40] frame:5    pts:672     pts_time:28
+[Parsed_metadata_2 @ 0x55bdf906be40] lavfi.scene_score=0.648723
+[h264 @ 0x55bdf91d1d40] reference picture missing during reorder
+[h264 @ 0x55bdf91d1d40] Missing reference picture, default is 65974
+[out#0/null @ 0x55bdf9377cc0] video:3kB audio:0kB subtitle:0kB other streams:0kB global headers:0kB muxing overhead: unknown
+frame=    6 fps=0.0 q=-0.0 Lsize=N/A time=00:00:00.00 bitrate=N/A speed=   0x    
