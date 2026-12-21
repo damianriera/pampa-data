@@ -1,0 +1,31 @@
+{
+    "actorSpecification": 1,
+    "fields": {},
+    "views": {
+        "overview": {
+            "title": "Companies",
+            "transformation": {
+                "fields": ["state", "name", "entityType", "entityCategory", "status", "formationDate", "street", "city", "addressState", "zip", "county", "naicsCode", "entityId", "detailsUrl"]
+            },
+            "display": {
+                "component": "table",
+                "properties": {
+                    "state": { "label": "Register", "format": "text" },
+                    "name": { "label": "Company", "format": "text" },
+                    "entityType": { "label": "Entity type", "format": "text" },
+                    "entityCategory": { "label": "Category", "format": "text" },
+                    "status": { "label": "Status", "format": "text" },
+                    "formationDate": { "label": "Registered", "format": "date" },
+                    "street": { "label": "Street", "format": "text" },
+                    "city": { "label": "City", "format": "text" },
+                    "addressState": { "label": "State", "format": "text" },
+                    "zip": { "label": "ZIP", "format": "text" },
+                    "county": { "label": "County", "format": "text" },
+                    "naicsCode": { "label": "NAICS", "format": "text" },
+                    "entityId": { "label": "Entity ID", "format": "text" },
+                    "detailsUrl": { "label": "State record", "format": "link" }
+                }
+            }
+        }
+    }
+}

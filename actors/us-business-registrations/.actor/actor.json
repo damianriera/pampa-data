@@ -1,0 +1,15 @@
+{
+    "actorSpecification": 1,
+    "name": "us-business-registrations",
+    "title": "US New Business Registrations & Company Search",
+    "description": "New LLCs and corporations registered in New York, Colorado, Oregon, Connecticut and Texas, from official state open data: name, type, status, formation date, address, county, NAICS. Daily new-business lead lists or company search. $1 per 1,000 companies.",
+    "version": "0.1",
+    "buildTag": "latest",
+    "input": "./input_schema.json",
+    "storages": {
+        "dataset": "./dataset_schema.json"
+    },
+    "dockerfile": "./Dockerfile",
+    "defaultMemoryMbytes": 256,
+    "output": "./output_schema.json"
+}
