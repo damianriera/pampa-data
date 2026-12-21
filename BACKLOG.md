@@ -170,6 +170,103 @@ _Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), 
 
 ## Proposed
 
+_Niche Scout 2026-12-21. Numbered 58 to 62, after the 2026-12-17 batch (53 to 57). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-21 (about 90 keyword searches plus the top 10,000 Actors by popularity, with 7-day
+users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
+access, legal safety, cost per result. This batch goes after the fastest-growing pool in the Store, AI media and AI
+extraction tools, without needing new paid API accounts from Damián for four of the five ideas: Apify's own OpenRouter
+Actor (apify/openrouter, 2,926 users) is an OpenAI-compatible proxy at `https://openrouter.apify.actor/api/v1` that takes
+the running user's `APIFY_TOKEN` and bills the model cost to that user's Apify account at OpenRouter's price (free-plan
+users pay 10x). Our Actor then charges only its own fee. The fast-growing leader fayoussef/bulk-ai-image-generator (511
+users, 448 of them in the last 7 days, "no API key needed", $0.004 per image) appears to work this way. The Builder must
+first confirm with one test run that a run started by another user is billed to that user, and that free-plan pricing
+is acceptable, before building on it. The same proxy would also remove the "bring your own key" step from idea 56.
+Also checked and dropped: Mercado Libre (about 2,000 users across ten Actors, but api.mercadolibre.com search and
+listado pages still answer 403 to plain requests, and the developer terms page answers 403 too, so we could not check
+reuse rules), Argenprop and Zonaprop real estate (Argenprop terms forbid scraping, Zonaprop is behind Cloudflare),
+USPTO trademark search (tmsearch answers plain requests, but USPTO terms forbid high-volume automated searches and point
+to bulk data products; TSDR now needs an API key), Adobe Stock and Resident Advisor (DataDome or Cloudflare 403), UNGM
+tenders (403), Taobao, 1688, JD and Alibaba (bot protection), Keepa (paid API), tennis and betting odds (terms, see the
+2026-12-14 notes), YouTube, TikTok and Instagram transcripts (platform terms), Pexels and Unsplash (API terms forbid
+replicating the service), classifieds such as Kleinanzeigen, Leboncoin and Wallapop (private sellers' listings), and
+AI text detectors, humanizers, vectorizers and plagiarism checkers (each under 30 users)._
+
+### 58. Bulk AI Image Generator and Product Photo Editor (Gemini image models through Apify's OpenRouter)
+- What: generate images from a list of prompts or a CSV/Excel column, or edit uploaded or linked product photos in bulk
+  (new background, lifestyle scene, size variants for marketplaces), with prompt templates such as "{product} on a
+  marble table". Models through Apify's OpenRouter proxy: Gemini 2.5 Flash Image and newer Nano Banana models, plus any
+  other image model OpenRouter exposes. A free "no AI" mode removes or whitens the background locally (rembg U2Net on
+  CPU) for marketplace photos. Output: image files in the key-value store, public links, prompt, model and size.
+- Scores: demand 5, competition 3, access 4, legal 4, cost 4.
+- Main competitors: fayoussef/bulk-ai-image-generator 511 users (5.0 stars, 1 review, $0.004 per image plus the model
+  cost, created 2026-05-30, 448 users in the last 7 days), danitn11/flux2-klein-image-generator 214 ($0.004),
+  newpo/ai-image-generator 196 (no reviews, $0.06 to $0.10 per image with the model included), gazidev/bulk-ai-image-editor
+  149 ($0.003, last updated 2026-11-16), newpo/gpt-image-api 49 ($0.04), pnda/nano-banana-generator 49 ($0.13). About
+  1,200 users in total, most Actors under 3 months old.
+- Access: no account for Damián. OpenRouter documents image output through chat completions with
+  `modalities: ["text", "image"]`. Gemini 2.5 Flash Image costs about $0.039 per image on Google's price list (newer
+  Nano Banana tiers $0.034 to $0.15 depending on size); the user pays it through Apify. Legal: users must own the photos
+  they edit; the README says so and we keep Google's usage policy in the input description.
+- Suggested price: $0.004 per generated or edited image (our fee only, model cost billed separately by Apify, stated
+  at the top of the README) and $0.001 per image in the local "no AI" background mode. Our cost about $0.0003 per AI
+  image (run time while the model works) and about $0.002 per local background removal at 1 GB; measure before pricing that mode.
+  Expected users: 20 to 40 per month.
+
+### 59. Audio and Video Transcriber (Whisper large-v3-turbo, direct files and podcast feeds)
+- What: transcribe audio and video files from direct links, Apify key-value store or dataset links, and podcast RSS
+  feeds (newest N episodes, reusing our RSS Feed Reader code), with language detection, timestamps, SRT and VTT files,
+  plain text, and an optional "only new episodes" monitor mode. FFmpeg extracts and compresses the audio first (16 kHz
+  mono) and splits long files. No YouTube, TikTok, Instagram or Spotify links: their terms forbid downloading media.
+- Scores: demand 5, competition 3, access 3, legal 4, cost 4.
+- Main competitors: memo23/video-audio-transcriber 415 users (4.0 stars, 1 review, per-second billing, created
+  2026-07-23), steadyfetch/media-transcriber 395 (no reviews, $0.012 per audio minute), tidytools/audio-transcriber 376
+  (no reviews, $0.006 per minute), tidydata/audio-video-transcription 218 ($0.005), firsthand 129, zenomastro 27 ($0.015).
+  About 1,500 users in total; all are new and unrated. Much of their traffic comes from social links we will not take.
+- Access: Groq's speech-to-text API runs Whisper large-v3-turbo at $0.04 per audio hour (about $0.00067 per minute,
+  10-second minimum per request, per groq.com/pricing on 2026-12-21). This idea needs Damián to open a Groq account
+  with a card (about $5 of credit to start); the key goes into the Actor as a secret environment variable. Apify's
+  OpenRouter proxy does not expose a transcription endpoint. Our 2026-12 drop of local CPU transcription (30 to 65% of
+  the price) does not apply here.
+- Suggested price: $0.004 per started audio minute (under tidytools and steadyfetch). Cost about $0.0007 per minute for
+  Groq plus about $0.0002 of compute, so about 23% of the price. Expected users: 15 to 30 per month.
+
+### 60. AI Web Data Extractor (any URL to JSON fields you name)
+- What: give a list of URLs (or a start URL and a crawl limit) and the fields you want, in plain words or as a JSON
+  schema ("company name, pricing plans, free trial yes or no"); the Actor fetches each page with our Website to Markdown
+  Crawler code, sends the cleaned Markdown to a small model through Apify's OpenRouter proxy, and returns one validated
+  JSON row per page. Model choice in the input (default Gemini 2.5 Flash-Lite or a similar low-cost model).
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitors: apify/ai-web-scraper 126 users (4.9 stars, 15 reviews, $0.03 per page with the model included),
+  and the generic idea 56 pool. Many users of contact, company and product scrapers want "these 5 fields from any site";
+  this is the cheap general tool for that.
+- Access: OpenRouter proxy as in idea 58; a 5,000-token page costs the user about $0.0005 on Flash-Lite (about $0.005 on
+  Apify's free plan). Same rules as our crawler: robots.txt, no logins, no bypassing.
+- Suggested price: $0.002 per extracted page (our fee). Cost about $0.00002 per page. Expected users: 8 to 15 per month.
+
+### 61. AI Video Analyzer (hook, shot list, script and summary from video files)
+- What: for direct video links or uploaded files, return a transcript, scene list with timestamps and keyframes
+  (reusing our Video Frame Extractor, idea 48), on-screen text, and an AI breakdown: hook of the first 3 seconds, shot
+  list, script, call to action, topics and a short summary, as JSON plus a Markdown report. Vision and text through
+  Apify's OpenRouter proxy (Gemini models take video or frames), speech through the idea 59 transcriber when it exists.
+- Scores: demand 3, competition 4, access 3, legal 4, cost 4.
+- Main competitors: tubetext/video-breakdown-ai 268 users (no reviews, $0.03 per video), apimy/video-breakdown-ai 81
+  (5.0, 3 reviews, $0.022), grizzlygriff/video-llm-analyzer 8. Their pull comes from TikTok and Reels links, which we
+  will not download, so the listing has to target ad creatives, course and brand videos that users already have.
+- Access: no new account if the frames route works; build after idea 59 or ship without speech first.
+- Suggested price: $0.01 per video up to 3 minutes plus $0.003 per extra minute (our fee). Cost about $0.002 per short
+  video at 1 GB. Expected users: 5 to 12 per month.
+
+### 62. Bulk Image Describer: alt text, tags, captions and product attributes
+- What: for image URLs, a dataset column or a website's images, return SEO alt text, a caption, keywords and tags,
+  dominant colors, detected text and, for product photos, attributes (category, color, material, style) in the
+  language the user picks. Vision through Apify's OpenRouter proxy; colors and sizes computed locally with sharp.
+  Fits next to our Image Converter, OCR and SEO On-Page Audit Actors (missing alt text is one of its checks).
+- Scores: demand 2, competition 5, access 4, legal 5, cost 5.
+- Main competitors: seemuapps/image-captioner 25 users, akash9078/analyze-image 14 (5.0, 2 reviews). Small but empty
+  niche, plus the stock contributors who use the Adobe Stock scrapers (about 2,000 users) to research keywords.
+- Access: OpenRouter proxy; a small vision model costs the user about $0.0002 to $0.001 per image.
+- Suggested price: $0.002 per image (our fee). Cost about $0.00003 per image. Expected users: 4 to 10 per month.
+
 _Niche Scout 2026-12-17. Numbered 53 to 57, after the 2026-12-14 batch (48 to 52). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-17 (about 70 keyword searches plus the top 10,000 Actors by popularity, with 7-day
 users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
