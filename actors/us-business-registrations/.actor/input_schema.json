@@ -1,0 +1,103 @@
+{
+    "title": "US New Business Registrations input",
+    "type": "object",
+    "schemaVersion": 1,
+    "properties": {
+        "states": {
+            "title": "States",
+            "type": "array",
+            "description": "Which state registers to read. Each one is the state's own official open data: New York Department of State, Colorado Department of State, Oregon Secretary of State, Connecticut Secretary of the State and the Texas Comptroller (franchise taxpayers).",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["NY", "CO", "OR", "CT", "TX"],
+                "enumTitles": ["New York", "Colorado", "Oregon", "Connecticut", "Texas"]
+            },
+            "prefill": ["NY", "CO", "OR", "CT", "TX"],
+            "default": ["NY", "CO", "OR", "CT", "TX"]
+        },
+        "registeredFrom": {
+            "title": "Registered from",
+            "type": "string",
+            "description": "Only companies formed or registered on or after this date: a date like 2026-12-01 or a period like \"3 days\", \"2 weeks\" or \"6 months\". Leave empty for a plain company search by name, city or ZIP code. If you set no filter at all, the last 7 days are used.",
+            "editor": "textfield",
+            "prefill": "7 days"
+        },
+        "registeredTo": {
+            "title": "Registered up to (optional)",
+            "type": "string",
+            "description": "Only companies registered on or before this date (included). Same formats as above. Default: today.",
+            "editor": "textfield"
+        },
+        "nameKeywords": {
+            "title": "Company name contains (optional)",
+            "type": "array",
+            "description": "Keep companies whose name contains any of these words, for example pizza, roofing, dental, capital. Not case-sensitive.",
+            "editor": "stringList"
+        },
+        "entityCategories": {
+            "title": "Entity types (optional)",
+            "type": "array",
+            "description": "Keep only these kinds of entities. Empty means all. Professional means professional corporations and professional LLCs (doctors, lawyers, accountants).",
+            "editor": "select",
+            "items": {
+                "type": "string",
+                "enum": ["LLC", "Corporation", "Nonprofit", "Partnership", "LLP", "Professional", "Cooperative", "Trust", "Other"],
+                "enumTitles": ["LLC", "Corporation", "Nonprofit", "Partnership (LP, GP, LLLP)", "LLP", "Professional corporation or LLC", "Cooperative", "Trust", "Other"]
+            }
+        },
+        "cities": {
+            "title": "Cities (optional)",
+            "type": "array",
+            "description": "Keep companies whose address is in one of these cities, for example Austin, Denver, Brooklyn. Exact city name, not case-sensitive.",
+            "editor": "stringList"
+        },
+        "zipCodes": {
+            "title": "ZIP codes (optional)",
+            "type": "array",
+            "description": "Keep companies in these ZIP codes. 3 or 4 digits match every ZIP code that starts with them (for example 100 for Manhattan, 787 for Austin).",
+            "editor": "stringList"
+        },
+        "activeOnly": {
+            "title": "Active companies only",
+            "type": "boolean",
+            "description": "Leave out dissolved, withdrawn, revoked or forfeited entities (Colorado, Connecticut and Texas keep them in their registers; the New York and Oregon data has active entities only).",
+            "default": true
+        },
+        "includeForeign": {
+            "title": "Include foreign entities",
+            "type": "boolean",
+            "description": "\"Foreign\" entities were formed in another state or country and registered to do business in this one (for example a Delaware LLC opening in Texas). Turn off for companies formed in the state only.",
+            "default": true
+        },
+        "maxResultsPerState": {
+            "title": "Max companies per state",
+            "type": "integer",
+            "description": "Stop after this many companies in each state (newest first). One week of new registrations is about 4,500 in New York, 3,500 in Colorado, 1,000 in Connecticut, 1,500 in Oregon and about 9,000 in Texas.",
+            "minimum": 1,
+            "maximum": 100000,
+            "prefill": 100,
+            "default": 500
+        },
+        "onlyNew": {
+            "title": "Only companies not returned by an earlier run",
+            "type": "boolean",
+            "description": "Remember the companies returned (in a named key-value store of your account, pampa-data-us-business-registrations) and skip them next time, so a daily schedule with \"Registered from: 3 days\" gives you each new company once and you pay for it once.",
+            "default": false
+        },
+        "stateKey": {
+            "title": "Memory name for \"only new\"",
+            "type": "string",
+            "description": "Use a different name for each schedule or task that should keep its own list of companies already returned.",
+            "editor": "textfield",
+            "default": "default"
+        },
+        "socrataAppToken": {
+            "title": "Socrata app token (optional)",
+            "type": "string",
+            "description": "Not needed. A free app token from any Socrata open data portal raises the request limit for very large runs.",
+            "editor": "textfield",
+            "isSecret": true
+        }
+    }
+}

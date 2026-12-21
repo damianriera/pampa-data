@@ -496,6 +496,7 @@ monthly users. Scores as above (5 is best)._
 | Domain Authority Checker (Common Crawl web graph, idea 33) | `actors/domain-authority-checker` | 2026-12-11 | https://apify.com/pampa-data/domain-authority-checker (private until published) |
 | Shopify Store Analyzer (store level: catalogue, prices, theme, apps, idea 34) | `actors/shopify-store-analyzer` | 2026-12-14 | https://apify.com/pampa-data/shopify-store-analyzer (private until published) |
 | App Store Top Charts Tracker (Apple official chart feed, idea 35; top free and top paid only, see README) | `actors/app-store-top-charts` | 2026-12-15 | https://apify.com/pampa-data/app-store-top-charts (private until published) |
+| US New Business Registrations & Company Search (NY, CO, OR, CT, TX state open data, idea 49; company level only) | `actors/us-business-registrations` | 2026-12-21 | https://apify.com/pampa-data/us-business-registrations (private until published) |
 
 ## Rejected
 
