@@ -97,7 +97,303 @@ Ideas 45 to 47 stay in **Proposed**._
   answered 200 for Stripe's official website (P856) on 2026-12-10. Wikidata is CC0.
 - Suggested price: $0.003 per domain. Expected users: 10 to 20 per month.
 
+_Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), built after 43 and 44 in this order._
+
+### 48. Video Frame Extractor (keyframes, scenes, every N seconds, contact sheet)
+- What: for a list of direct video file links (MP4, MOV, WebM, MKV, M3U8) or a dataset column of them, return frames
+  as JPEG, PNG or WebP image links in the key-value store, chosen by mode: every N seconds, exact timestamps, keyframes
+  only, scene changes, or N evenly spaced thumbnails, plus an optional contact sheet (grid image) and video metadata
+  (duration, resolution, codec, fps). One dataset row per frame with timestamp and image URL, ready for AI vision
+  models. FFmpeg in the Docker image, frames by seeking (`-ss` before `-i`) so only scene mode decodes the whole video.
+  No YouTube, TikTok or Instagram links (their terms forbid downloading); the README points users to their own files,
+  storage links and Actor datasets.
+- Scores: demand 4, competition 3, access 5, legal 4, cost 4.
+- Main competitor: kantolabs/video-frame-extractor, 380 users, no reviews, $0.002 per frame plus $0.005 per platform
+  video, created 2026-09-22 and growing fast. seemuapps/video-frame-extractor 76 users ($0.002), apimy 36 users
+  ($0.0015), automation-lab 18 users ($0.006). Our 2026-11-30 Scout dropped this niche for CPU cost; measured today
+  on a 2-minute 720p H.264 video: keyframes 0.4 s, 24 frames by seeking 8 CPU seconds, scene detection 10 CPU seconds
+  (full decode), so cost is fine when scene mode is charged per video minute. Most of the leader's demand may come
+  from platform links we will not support, so expect fewer users than the leader.
+- Access: direct file links, plain GET with size limits. Needs 1 GB memory rather than 256 MB.
+- Suggested price: $0.0015 per frame, plus $0.003 per started video minute in scene-change mode. Cost about $0.00015
+  per frame. Expected users: 8 to 20 per month.
+
+### 49. US New Business Registrations and Company Search (official state open data)
+- What: search or monitor companies registered with US Secretaries of State, by state, name, entity type, status,
+  city or ZIP, and a "registered since" date for daily new-business lead lists. Returns entity ID, name, type, status,
+  formation date, jurisdiction, principal and mailing address, county and the source link. Sources are the states'
+  official Socrata open data APIs: New York (n9v6-gdp6, filings up to 2026-12-12 on the test day), Colorado
+  (4ykn-tg5h), Oregon (tckn-sxa6), Connecticut (n7gp-d28j) and Texas franchise tax permit holders (9cir-efmm); more
+  states and Florida's public Sunbiz data files can be added later. Company level only: names of registered agents
+  and officers who are private people are left out. Pairs with ideas 44 and 45 and Actor 15 for enrichment.
+- Scores: demand 4, competition 3, access 5, legal 4, cost 5.
+- Main competitor: clearpath/us-business-entity-search, 145 users, no reviews, $0.002 to $0.005 per record plus
+  $0.005 per search and $0.005 per start (it scrapes all 50 state sites and returns officers). Others:
+  shelvick/business-entity-lien-search 71 users ($0.005), pink_comic/us-business-entity-search 41 users ($0.002),
+  lergassy/us-business-filings 40 users ($0.004 per new-business lead), whetstonetools 23, solidcode/sunbiz-scraper
+  22 users ($0.0084).
+- Access: all five endpoints answered plain requests with JSON (200) on 2026-12-14; Socrata allows paging and date
+  filters, and an optional free app token raises rate limits.
+- Suggested price: $0.001 per company. Expected users: 8 to 15 per month.
+
 ## Proposed
+
+_Niche Scout 2026-12-21. Numbered 58 to 62, after the 2026-12-17 batch (53 to 57). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-21 (about 90 keyword searches plus the top 10,000 Actors by popularity, with 7-day
+users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
+access, legal safety, cost per result. This batch goes after the fastest-growing pool in the Store, AI media and AI
+extraction tools, without needing new paid API accounts from Damián for four of the five ideas: Apify's own OpenRouter
+Actor (apify/openrouter, 2,926 users) is an OpenAI-compatible proxy at `https://openrouter.apify.actor/api/v1` that takes
+the running user's `APIFY_TOKEN` and bills the model cost to that user's Apify account at OpenRouter's price (free-plan
+users pay 10x). Our Actor then charges only its own fee. The fast-growing leader fayoussef/bulk-ai-image-generator (511
+users, 448 of them in the last 7 days, "no API key needed", $0.004 per image) appears to work this way. The Builder must
+first confirm with one test run that a run started by another user is billed to that user, and that free-plan pricing
+is acceptable, before building on it. The same proxy would also remove the "bring your own key" step from idea 56.
+Also checked and dropped: Mercado Libre (about 2,000 users across ten Actors, but api.mercadolibre.com search and
+listado pages still answer 403 to plain requests, and the developer terms page answers 403 too, so we could not check
+reuse rules), Argenprop and Zonaprop real estate (Argenprop terms forbid scraping, Zonaprop is behind Cloudflare),
+USPTO trademark search (tmsearch answers plain requests, but USPTO terms forbid high-volume automated searches and point
+to bulk data products; TSDR now needs an API key), Adobe Stock and Resident Advisor (DataDome or Cloudflare 403), UNGM
+tenders (403), Taobao, 1688, JD and Alibaba (bot protection), Keepa (paid API), tennis and betting odds (terms, see the
+2026-12-14 notes), YouTube, TikTok and Instagram transcripts (platform terms), Pexels and Unsplash (API terms forbid
+replicating the service), classifieds such as Kleinanzeigen, Leboncoin and Wallapop (private sellers' listings), and
+AI text detectors, humanizers, vectorizers and plagiarism checkers (each under 30 users)._
+
+### 58. Bulk AI Image Generator and Product Photo Editor (Gemini image models through Apify's OpenRouter)
+- What: generate images from a list of prompts or a CSV/Excel column, or edit uploaded or linked product photos in bulk
+  (new background, lifestyle scene, size variants for marketplaces), with prompt templates such as "{product} on a
+  marble table". Models through Apify's OpenRouter proxy: Gemini 2.5 Flash Image and newer Nano Banana models, plus any
+  other image model OpenRouter exposes. A free "no AI" mode removes or whitens the background locally (rembg U2Net on
+  CPU) for marketplace photos. Output: image files in the key-value store, public links, prompt, model and size.
+- Scores: demand 5, competition 3, access 4, legal 4, cost 4.
+- Main competitors: fayoussef/bulk-ai-image-generator 511 users (5.0 stars, 1 review, $0.004 per image plus the model
+  cost, created 2026-05-30, 448 users in the last 7 days), danitn11/flux2-klein-image-generator 214 ($0.004),
+  newpo/ai-image-generator 196 (no reviews, $0.06 to $0.10 per image with the model included), gazidev/bulk-ai-image-editor
+  149 ($0.003, last updated 2026-11-16), newpo/gpt-image-api 49 ($0.04), pnda/nano-banana-generator 49 ($0.13). About
+  1,200 users in total, most Actors under 3 months old.
+- Access: no account for Damián. OpenRouter documents image output through chat completions with
+  `modalities: ["text", "image"]`. Gemini 2.5 Flash Image costs about $0.039 per image on Google's price list (newer
+  Nano Banana tiers $0.034 to $0.15 depending on size); the user pays it through Apify. Legal: users must own the photos
+  they edit; the README says so and we keep Google's usage policy in the input description.
+- Suggested price: $0.004 per generated or edited image (our fee only, model cost billed separately by Apify, stated
+  at the top of the README) and $0.001 per image in the local "no AI" background mode. Our cost about $0.0003 per AI
+  image (run time while the model works) and about $0.002 per local background removal at 1 GB; measure before pricing that mode.
+  Expected users: 20 to 40 per month.
+
+### 59. Audio and Video Transcriber (Whisper large-v3-turbo, direct files and podcast feeds)
+- What: transcribe audio and video files from direct links, Apify key-value store or dataset links, and podcast RSS
+  feeds (newest N episodes, reusing our RSS Feed Reader code), with language detection, timestamps, SRT and VTT files,
+  plain text, and an optional "only new episodes" monitor mode. FFmpeg extracts and compresses the audio first (16 kHz
+  mono) and splits long files. No YouTube, TikTok, Instagram or Spotify links: their terms forbid downloading media.
+- Scores: demand 5, competition 3, access 3, legal 4, cost 4.
+- Main competitors: memo23/video-audio-transcriber 415 users (4.0 stars, 1 review, per-second billing, created
+  2026-07-23), steadyfetch/media-transcriber 395 (no reviews, $0.012 per audio minute), tidytools/audio-transcriber 376
+  (no reviews, $0.006 per minute), tidydata/audio-video-transcription 218 ($0.005), firsthand 129, zenomastro 27 ($0.015).
+  About 1,500 users in total; all are new and unrated. Much of their traffic comes from social links we will not take.
+- Access: Groq's speech-to-text API runs Whisper large-v3-turbo at $0.04 per audio hour (about $0.00067 per minute,
+  10-second minimum per request, per groq.com/pricing on 2026-12-21). This idea needs Damián to open a Groq account
+  with a card (about $5 of credit to start); the key goes into the Actor as a secret environment variable. Apify's
+  OpenRouter proxy does not expose a transcription endpoint. Our 2026-12 drop of local CPU transcription (30 to 65% of
+  the price) does not apply here.
+- Suggested price: $0.004 per started audio minute (under tidytools and steadyfetch). Cost about $0.0007 per minute for
+  Groq plus about $0.0002 of compute, so about 23% of the price. Expected users: 15 to 30 per month.
+
+### 60. AI Web Data Extractor (any URL to JSON fields you name)
+- What: give a list of URLs (or a start URL and a crawl limit) and the fields you want, in plain words or as a JSON
+  schema ("company name, pricing plans, free trial yes or no"); the Actor fetches each page with our Website to Markdown
+  Crawler code, sends the cleaned Markdown to a small model through Apify's OpenRouter proxy, and returns one validated
+  JSON row per page. Model choice in the input (default Gemini 2.5 Flash-Lite or a similar low-cost model).
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitors: apify/ai-web-scraper 126 users (4.9 stars, 15 reviews, $0.03 per page with the model included),
+  and the generic idea 56 pool. Many users of contact, company and product scrapers want "these 5 fields from any site";
+  this is the cheap general tool for that.
+- Access: OpenRouter proxy as in idea 58; a 5,000-token page costs the user about $0.0005 on Flash-Lite (about $0.005 on
+  Apify's free plan). Same rules as our crawler: robots.txt, no logins, no bypassing.
+- Suggested price: $0.002 per extracted page (our fee). Cost about $0.00002 per page. Expected users: 8 to 15 per month.
+
+### 61. AI Video Analyzer (hook, shot list, script and summary from video files)
+- What: for direct video links or uploaded files, return a transcript, scene list with timestamps and keyframes
+  (reusing our Video Frame Extractor, idea 48), on-screen text, and an AI breakdown: hook of the first 3 seconds, shot
+  list, script, call to action, topics and a short summary, as JSON plus a Markdown report. Vision and text through
+  Apify's OpenRouter proxy (Gemini models take video or frames), speech through the idea 59 transcriber when it exists.
+- Scores: demand 3, competition 4, access 3, legal 4, cost 4.
+- Main competitors: tubetext/video-breakdown-ai 268 users (no reviews, $0.03 per video), apimy/video-breakdown-ai 81
+  (5.0, 3 reviews, $0.022), grizzlygriff/video-llm-analyzer 8. Their pull comes from TikTok and Reels links, which we
+  will not download, so the listing has to target ad creatives, course and brand videos that users already have.
+- Access: no new account if the frames route works; build after idea 59 or ship without speech first.
+- Suggested price: $0.01 per video up to 3 minutes plus $0.003 per extra minute (our fee). Cost about $0.002 per short
+  video at 1 GB. Expected users: 5 to 12 per month.
+
+### 62. Bulk Image Describer: alt text, tags, captions and product attributes
+- What: for image URLs, a dataset column or a website's images, return SEO alt text, a caption, keywords and tags,
+  dominant colors, detected text and, for product photos, attributes (category, color, material, style) in the
+  language the user picks. Vision through Apify's OpenRouter proxy; colors and sizes computed locally with sharp.
+  Fits next to our Image Converter, OCR and SEO On-Page Audit Actors (missing alt text is one of its checks).
+- Scores: demand 2, competition 5, access 4, legal 5, cost 5.
+- Main competitors: seemuapps/image-captioner 25 users, akash9078/analyze-image 14 (5.0, 2 reviews). Small but empty
+  niche, plus the stock contributors who use the Adobe Stock scrapers (about 2,000 users) to research keywords.
+- Access: OpenRouter proxy; a small vision model costs the user about $0.0002 to $0.001 per image.
+- Suggested price: $0.002 per image (our fee). Cost about $0.00003 per image. Expected users: 4 to 10 per month.
+
+_Niche Scout 2026-12-17. Numbered 53 to 57, after the 2026-12-14 batch (48 to 52). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-17 (about 70 keyword searches plus the top 10,000 Actors by popularity, with 7-day
+users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
+access, legal safety, cost per result. This batch goes after two large demand pools we could not serve before (Google
+News, about 1,400 users across four Actors, dropped because news.google.com robots.txt disallows the RSS search; and AI
+search answers, about 2,000 users across six Actors) through sources whose terms allow it, plus open company registers
+and AI tooling. Two older ideas have grown and deserve another look: idea 21 (HTTP Request Runner) now has about 550
+users across five Actors (memo23/http-request 218, growing fast) and idea 12 (Prediction Markets) about 285 users across
+six Kalshi and Polymarket Actors. Also checked and dropped: Workday job boards for the ATS index (myworkdayjobs.com
+answers 429 to plain requests from our cloud), Flippa, BizBuySell and Clutch.co (Cloudflare or Akamai 403), Crunchbase
+funding rounds (about 735 users, Crunchbase terms; SEC Form D stays as idea 27), Spotify play counts (244 users, growing,
+but only unofficial endpoints give play counts), container and parcel tracking (carrier sites behind bot protection),
+ImportYeti customs records (terms; the underlying bills of lading are sold, not open), WhatsApp number checkers
+(personal data), eBay sold listings (eBay terms), Google Hotels and Flights (Google), US import records, Base64 and
+code-runner utilities, Arbeitsagentur jobs (licence
+unclear, dropped on 2026-11-30), Canada Job Bank and Ticketmaster events (each under 55 users)._
+
+### 53. Worldwide News Search by Keyword (GDELT open news index, a Google News alternative)
+- What: search recent news articles by keyword, phrase, domain, country of the source, language and date range, or
+  monitor them on a schedule. Returns article URL, title, source domain, source country, language, first-seen time,
+  share image, GDELT themes, organizations and locations mentioned, and tone, with an optional full-text step that
+  reuses our Website to Markdown Crawler code. Source is the GDELT 2.0 Global Knowledge Graph, a free file published
+  every 15 minutes (about 700 English articles per file, about 70,000 a day, every row with a page title, plus a
+  translated stream from 65 languages). A scheduled run keeps a rolling 30-day index in our key-value store, like the
+  ATS Jobs Search index, so user runs never hit GDELT's rate-limited search API. Person names in the GKG are left out.
+- Scores: demand 4, competition 4, access 4, legal 5, cost 4.
+- Main competitors: Google News scrapers data_xplorer/google-news-scraper-fast 588 users (4.9 stars, 5 reviews, $0.004
+  per article, updated 2026-12-15), lhotanova/google-news-scraper 472 users (4.6, 13 reviews, $0.002, updated
+  2026-11-12), automation-lab 276 ($0.0025); both leaders are growing about 2x this month. GDELT Actors are tiny:
+  glitchbound/gdelt-scraper 11 users, dami_studio 5. We will not use Google News (its robots.txt disallows the RSS
+  search), so the listing has to win on "news scraper", "news API" and "news monitoring" searches.
+- Access: data.gdeltproject.org files downloaded fine on 2026-12-17 (lastupdate.txt, 3 MB GKG zip, 719 rows all with
+  `<PAGE_TITLE>`). The DOC search API answered 200 once and then 429 ("one request every 5 seconds"), which is why we
+  index the files instead. GDELT's terms: "unlimited and unrestricted use for any academic, commercial, or governmental
+  use of any kind without fee"; redistribution must cite the GDELT Project with a link (README and every row).
+- Suggested price: $0.0008 per article. Index upkeep about $2 to $3 per month (96 small downloads a day, about 1 GB of
+  storage); cost per article about $0.00002. Expected users: 15 to 30 per month.
+
+### 54. AI Search Answers and Brand Visibility Checker (official Perplexity and OpenAI APIs)
+- What: for a list of prompts (for example "best CRM for small agencies"), ask AI search engines and return the answer
+  text, the cited sources (URL, domain, position) and, for a list of brand names or domains, whether each one is
+  mentioned or cited and in what position: the "GEO / AI visibility" data marketers now track. Engines through official
+  APIs only: Perplexity Sonar (search answers with citations) and OpenAI's Responses API with the web search tool; more
+  can follow. No scraping of the chatgpt.com or perplexity.ai apps. The README says plainly that API answers can differ
+  from what a signed-in consumer sees.
+- Scores: demand 5, competition 3, access 3, legal 4, cost 3.
+- Main competitors: hyperbach/ai-search-answers 556 users (no reviews, $0.01 per answer, created 2026-10-13, scrapes
+  the apps), apify/chatgpt-search-scraper 455 (3.7 stars, 10 reviews, $0.20 per answer), apify/perplexity-search-scraper
+  401 (5.0, 6 reviews, $0.20), apify/gemini-search-scraper 206 ($0.20), AI visibility trackers zaiq 36 ($0.06 per
+  answer) and khadinakbar 39 ($0.08 per brand). All growing about 2x this month.
+- Access: needs Damián to open Perplexity and OpenAI API accounts and load prepaid credit (about $10 each to start);
+  keys go into the Actor as secret environment variables. A Sonar query costs about $0.0054 ($5 per 1,000 requests plus
+  tokens, per Perplexity's worked example); Perplexity moved new builds from Sonar Chat Completions to its Agent API,
+  so the Builder must check the current endpoint and price first. OpenAI web search costs about $0.01 to $0.03 per call
+  with tokens.
+- Suggested price: $0.02 per Perplexity answer and $0.04 per OpenAI answer (one event per engine answer), so cost stays
+  under 50% even on long answers; brand matching is free. Expected users: 10 to 25 per month. Main risk: we pay the
+  API bill before Apify pays us, so set a low default `maxPrompts` and stop on `eventChargeLimitReached`.
+
+### 55. European Company Register Search (official open registers: France, Norway, Finland, Czechia, Estonia)
+- What: search companies by name, activity code (NAF, NACE), city or postcode, legal form, status and registration
+  date, or look up a list of registration numbers, across official registers in one schema: France (SIRENE via
+  recherche-entreprises.api.gouv.fr, Licence Ouverte 2.0), Norway (Brønnøysund Enhetsregisteret, NLOD), Finland (PRH
+  YTJ open data API v3, CC BY 4.0), Czechia (ARES REST API) and Estonia (e-Business Register open data). Returns
+  registration number, VAT number where public, name, legal form, status, founding date, activity code and label,
+  registered address, employee band, and website, email and phone only where the register publishes them for a
+  company. Sole proprietorships (France "entrepreneur individuel", Norway ENK and the like) are skipped by default
+  because their names are people's names; officers and owners are never returned. Pairs with ideas 44, 45, 49 and 50.
+- Scores: demand 3, competition 4, access 5, legal 4, cost 5.
+- Main competitors: North Data scrapers trev0n/northdata-scraper 60 users ($0.002, no reviews) and
+  solidcode/northdata-scraper 58 ($0.00475), memo23/handelsregister-scraper 49 ($0.005), Companies House scrapers
+  scrapesage 47 and pradio 41, KVK scrapers 26, 24 and 19, dltik/pappers-sirene-scraper 21 ($0.008),
+  getascraper/proff-scandinavia-scraper 16. No one covers several registers from official APIs; about 300 users across
+  these Actors.
+- Access: on 2026-12-17 all answered plain requests with JSON: recherche-entreprises (200, 0.7 s), data.brreg.no
+  (200), avoindata.prh.fi v3 (200, 839 results for "leipomo"), ares.gov.cz (200), ariregister.rik.ee autocomplete
+  (200). France allows 7 requests a second; we stay under each register's documented limit.
+- Suggested price: $0.001 per company. Cost about $0.00001 per company. Expected users: 8 to 15 per month.
+
+### 56. Bulk AI Dataset Enricher (run one prompt on every row, bring your own API key)
+- What: take any Apify dataset, CSV or JSON list and run a prompt template on every row with an LLM, returning
+  structured fields the user defines (for example "industry", "is_b2b", "summary", "lead_score") as validated JSON,
+  with retries, concurrency, a per-run cost cap and token counts. The user brings an OpenRouter, OpenAI, Anthropic or
+  Gemini key (a secret input), so we never pay for tokens. Natural next step after our scrapers: Contact Finder,
+  Company Enrichment, ATS Jobs and News Search rows go straight in.
+- Scores: demand 3, competition 4, access 5, legal 5, cost 5.
+- Main competitors: fayoussef/bulk-llm-runner 86 users (5.0, 2 reviews, $0.002 per row plus its own token markup,
+  updated 2026-12-14). apify/openrouter has 1,184 users but is a raw model proxy charged per token, not a row-by-row
+  enricher. Nobody offers a cheap bring-your-own-key enricher.
+- Access: official provider APIs with the user's own key; nothing to scrape.
+- Suggested price: $0.0005 per enriched row. Cost about $0.00001 per row (we only wait on the API). Expected users:
+  6 to 15 per month.
+
+### 57. Hacker News Search and Monitor (stories, comments, Show HN, Who is Hiring)
+- What: search Hacker News stories and comments by keyword, domain, author type, points and date, list front page,
+  Show HN, Ask HN and the monthly "Who is hiring?" job posts (company-level fields: company, role, location, remote,
+  salary when stated), or monitor a keyword or domain on a schedule. Source is the official HN API on Firebase and the
+  public Algolia HN Search API. Usernames are public handles that HN shows on every page; no profiles or emails.
+- Scores: demand 2, competition 4, access 5, legal 4, cost 5.
+- Main competitors: gentle_cloud/hacker-news-scraper 88 users (no reviews, $0.0002, last updated 2026-10-25),
+  ryanclinton/hackernews-search 34 ($0.005). Our 2026-11 Scouts dropped HN for low demand; the leader has grown since.
+- Access: hacker-news.firebaseio.com/v0/topstories.json and hn.algolia.com/api/v1/search both answered 200 to plain
+  requests on 2026-12-17.
+- Suggested price: $0.0003 per item. Cost about $0.000003 per item. Expected users: 4 to 10 per month.
+
+_Niche Scout 2026-12-14. Numbered 48 to 52, after the 2026-12-10 batch (43 to 47). Ideas 48 and 49 were approved on 2026-12-15 and moved to **Approved**. Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-14 (about 110 keyword searches plus the top 10,000 Actors by popularity). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+This batch adds files (video) and official open registries (US states, Brazil, UK and US visa sponsors), where we
+can serve company-level data from open APIs or bulk files instead of scraping. Also checked and dropped: tennis and
+football live data (crawlstone/tennis-scraper 677 users, extractify-labs/flashscore-tennis-matches 608, SofaScore 108;
+the sources are Flashscore, SofaScore and ESPN, whose terms forbid automated access), Twitch (automation-lab 187 users;
+the Helix API needs an app login and the Twitch developer agreement forbids selling its data), Google Sheets import and
+export (lukaskrivka/google-sheets 887 users, free, 4.8 stars), Keepa (paid API), FMCSA truck carriers (about 40 users,
+data.transportation.gov answered 429 to our shared IP, and many carriers are one-person owner operators), NPI healthcare
+providers (about 60 users, individuals' data), Patreon, YouTube trending and Product Hunt (terms), Copart and IAAI
+auctions (bot protection), Excel to JSON, ads.txt, hreflang, font and robots.txt checkers, Billboard charts, Wikipedia
+pageviews, SEC Form 4 and government tenders (each niche under 40 users in total)._
+
+### 50. Brazil Company Search by CNAE and City (Receita Federal CNPJ open data)
+- What: find active Brazilian companies by CNAE activity code, state, city, size (porte), legal nature and opening
+  date (for example "opened in the last 30 days"), or look up a list of CNPJs. Returns CNPJ, company and trade name,
+  status, opening date, main and secondary CNAE with descriptions, size, legal nature, address and the business phone
+  and email from the registry. Built on the monthly Receita Federal open data files, preprocessed into a compact
+  index (as with idea 33). Partners (QSA) and individual entrepreneurs (MEI and EI, whose company name is a person's
+  name) are left out to stay clear of LGPD issues.
+- Scores: demand 3, competition 4, access 4, legal 3, cost 4.
+- Main competitor: rowfinch/brazil-cnpj-leads, 48 users, no reviews, $0.0015 per company plus $0.0005 for partners;
+  jeffev/leads-empresas-brasil-cnpj 40 users ($0.005), epicscrapers/brazil-cnpj-scraper 22 users ($0.0009),
+  johnatan029 19 users, jungle_synthesizer 19 users ($0.002).
+- Access: the Receita Federal file share (arquivos.receitafederal.gov.br, Nextcloud) answers 200; the old
+  `dados_abertos_cnpj` path now gives 404, so the build must follow the new share link. minhareceita.org and BrasilAPI
+  answer single lookups (useful for tests). Monthly index storage of a few GB, about $1 to $2 per month.
+- Suggested price: $0.001 per company. Expected users: 4 to 10 per month.
+
+### 51. Apple Podcasts Scraper (search, top charts, show details and episodes)
+- What: search podcasts by keyword, read Apple Podcasts top charts by country and genre, and get show details
+  (publisher, genres, episode count, feed URL, artwork, explicit flag, last release) plus the episode list from the
+  public RSS feed. Uses the iTunes Search and Lookup API (as Actor 6 does), Apple's marketing RSS charts
+  (rss.marketingtools.apple.com, as idea 35 does) and our RSS Feed Reader code for episodes. No reviews (reviewer
+  names) and no host emails.
+- Scores: demand 2, competition 4, access 5, legal 5, cost 5.
+- Main competitor: sourabhbgp/apple-podcast-scraper, 43 users, no reviews, $0.003 per result (ten modes including
+  reviews). automation-lab/podcast-scraper 26 users ($0.0023, sells host emails), logiover 7 users ($0.0025).
+- Access: iTunes Search API and the charts feed answered 200 with JSON on 2026-12-14.
+- Suggested price: $0.001 per podcast or chart row, $0.0003 per episode. Expected users: 4 to 8 per month.
+
+### 52. Visa Sponsor Company Lookup (UK sponsor register and US H-1B employers)
+- What: check a list of companies, or filter by city, route or industry, against the UK Home Office register of
+  licensed worker sponsors (updated on working days, Open Government Licence) and the US Department of Labor H-1B LCA
+  disclosure data (employer, job title, wage, worksite, case status by year). One row per company with sponsor status,
+  routes and rating (UK) and H-1B filing counts, top job titles and median wages (US). For job seekers, recruiters and
+  relocation services. Employer-level only; attorney and agent names are dropped.
+- Scores: demand 2, competition 5, access 5, legal 5, cost 5.
+- Main competitor: no strong one. haketa/h1b-visa-database-scraper 6 users ($0.005), locaihost/visa-sponsors 5 users
+  ($0.0025); silentflow/jobright-scraper 36 users sells jobs with an H-1B flag.
+- Access: gov.uk links today's CSV (`SP_-_Worker_and_Temporary_Worker_Web_Register_-_2026-12-14.csv`); dol.gov
+  performance data page answers 200. Both are bulk files, so a small daily index keeps runs cheap.
+- Suggested price: $0.0005 per company. Expected users: 3 to 8 per month.
 
 _Niche Scout 2026-12-10. Numbered 43 to 47, after the 2026-12-07 batch (38 to 42). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-10 (about 90 keyword searches plus the top 10,000 Actors by popularity). Ranked by
