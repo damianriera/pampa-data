@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 
-import { InputError, normalizeInput, toUrl } from '../src/input.js';
+import { concurrencyForMemory, InputError, normalizeInput, toUrl } from '../src/input.js';
 
 test('toUrl accepts domains and URLs, rejects junk and private hosts', () => {
     assert.equal(toUrl('Example.com').href, 'https://example.com/');
@@ -27,4 +27,12 @@ test('normalizeInput rejects bad options', () => {
     assert.throws(() => normalizeInput({ websites: ['a.com'], maxPagesPerSite: 0 }), InputError);
     assert.throws(() => normalizeInput({ websites: ['a.com'], maxPagesPerSite: 11 }), InputError);
     assert.throws(() => normalizeInput({ websites: ['a.com'], maxConcurrency: 50 }), InputError);
+});
+
+test('concurrencyForMemory caps parallel websites to what fits in memory', () => {
+    assert.equal(concurrencyForMemory(30, 256), 12);
+    assert.equal(concurrencyForMemory(5, 256), 5);
+    assert.equal(concurrencyForMemory(30, 512), 30);
+    assert.equal(concurrencyForMemory(30, 128), 1);
+    assert.equal(concurrencyForMemory(30, undefined), 30);
 });

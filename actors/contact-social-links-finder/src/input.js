@@ -2,6 +2,16 @@ export class InputError extends Error {}
 
 export const MAX_WEBSITES = 5000;
 
+/**
+ * Parallel websites that fit in the run's memory. Each website in flight holds up to 10 pages of HTML
+ * (measured ~6-8 MB at peak) on top of a ~100 MB baseline, so 256 MB fits about 12 and 512 MB fits 30.
+ */
+export function concurrencyForMemory(requested, memoryMbytes) {
+    const mb = Number(memoryMbytes);
+    if (!Number.isFinite(mb) || mb <= 0) return requested;
+    return Math.max(1, Math.min(requested, Math.floor((mb - 130) / 10)));
+}
+
 /** "Example.com/shop" -> URL("https://example.com/shop"). Returns null for values that are not public web addresses. */
 export function toUrl(value) {
     if (typeof value !== 'string') return null;

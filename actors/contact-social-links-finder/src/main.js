@@ -1,7 +1,7 @@
 import { Actor, log } from 'apify';
 
 import { FetchError } from './fetch.js';
-import { InputError, normalizeInput } from './input.js';
+import { concurrencyForMemory, InputError, normalizeInput } from './input.js';
 import { NothingFoundError, processWebsite } from './site.js';
 
 await Actor.init();
@@ -12,6 +12,12 @@ try {
 } catch (err) {
     if (err instanceof InputError) await Actor.fail(`Invalid input: ${err.message}`);
     throw err;
+}
+
+const memoryMbytes = Actor.getEnv().memoryMbytes;
+const concurrency = concurrencyForMemory(input.maxConcurrency, memoryMbytes);
+if (concurrency < input.maxConcurrency) {
+    log.warning(`Checking ${concurrency} websites at a time instead of ${input.maxConcurrency}: more would not fit in ${memoryMbytes} MB of memory. Give the run more memory to go faster.`);
 }
 
 const failures = input.invalid.map((value) => ({ input: value, error: 'Not a valid public website address' }));
@@ -46,7 +52,7 @@ async function processTarget(target) {
 }
 
 const queue = [...input.targets];
-await Promise.all(Array.from({ length: Math.min(input.maxConcurrency, queue.length) }, async () => {
+await Promise.all(Array.from({ length: Math.min(concurrency, queue.length) }, async () => {
     while (queue.length && !chargeLimitReached) await processTarget(queue.shift());
 }));
 
