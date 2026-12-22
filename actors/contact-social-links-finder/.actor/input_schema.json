@@ -8,6 +8,7 @@
             "type": "array",
             "description": "Company websites to check, one per line. Domains (example.com) or full URLs. Up to 5,000 per run.",
             "editor": "stringList",
+            "minItems": 1,
             "prefill": [
                 "stripe.com",
                 "lemonade.com",
@@ -50,7 +51,7 @@
         "maxConcurrency": {
             "title": "Parallel websites",
             "type": "integer",
-            "description": "How many websites to check at the same time. Higher values help only with more memory: at the default 256 MB, 5 is fastest.",
+            "description": "How many websites to check at the same time. Higher values help only with more memory: the Actor lowers this automatically to what fits (about 12 at 256 MB, 30 at 512 MB).",
             "default": 5,
             "minimum": 1,
             "maximum": 30
