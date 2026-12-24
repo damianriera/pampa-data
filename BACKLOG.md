@@ -170,6 +170,107 @@ _Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), 
 
 ## Proposed
 
+_Niche Scout 2026-12-24. Numbered 63 to 67, after the 2026-12-21 batch (58 to 62). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-24 (the top 10,000 Actors by popularity with 7-day users, plus about 150 keyword
+searches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal
+safety, cost per result. Ten ideas from the last two batches (53 to 62) still wait for approval, so this batch favours
+ideas that reuse code we already have (Google Trends, US registrations, App Store charts, Image Converter) and need no
+new account from Damián. Key finding: AI search answers is now the fastest-growing data niche we can legally serve
+(hyperbach/ai-search-answers 972 users, 601 of them in the last 7 days), and Apify's OpenRouter proxy exposes
+Perplexity Sonar, OpenAI GPT-5.6, Gemini 3.x Flash and Grok 4.x with built-in web search, so idea 54 can be built
+without Perplexity or OpenAI keys (idea 63 below replaces it). Also checked and dropped: Arbeitsagentur jobs again (the
+v6 API answers with the website's public key, but arbeitsagentur.de Nutzungsbedingungen 2a forbid robots and reading
+interfaces for data collection), AutoScout24 and mobile.de (about 700 users; pages answer plain requests, but AutoScout24
+terms name automated database queries as misuse), ClickBank marketplace (accounts.clickbank.com answers 403), idealo,
+Chrono24, Welcome to the Jungle, Bayt and Machinery Trader (403), Dice (robots.txt disallows /jobs?q), StepStone
+(robots.txt disallows its result lists), Olive Young (403), TikTok Creative Center and trending sounds (about 1,500
+users, TikTok terms), Pinterest and X trends (platform terms), Keepa (paid API), Google Flights, Hotels, Shopping and
+Lens (Google blocks plain requests), India MCA company data (mca.gov.in 403; data.gov.in needs an API key and the
+leader sells director names), Shazam (unofficial API), email verifiers and WhatsApp checkers (personal data), and
+Wikipedia pageviews, Billboard, Steam charts and Discogs (each under 15 users)._
+
+### 63. AI Search Visibility Checker: Perplexity, ChatGPT, Gemini and Grok answers with web search (no API keys)
+- What: give a list of questions or keywords ("best CRM for small business") plus your brand, domain and competitors;
+  the Actor asks each selected engine with web search on, and returns the full answer, cited URLs and domains, whether
+  and where your brand and each competitor are mentioned (position, count, sentence), share of voice per engine, and an
+  optional sentiment line. Scheduled runs build a visibility history. Engines through Apify's OpenRouter proxy
+  (`https://openrouter.apify.actor/api/v1`, the running user's `APIFY_TOKEN`): `perplexity/sonar` and `sonar-pro`,
+  `openai/gpt-5.6-luna` with the web search plugin, `google/gemini-3.7-flash` and `x-ai/grok-4.5`. The README states
+  that API answers with web search are close to, but not the same as, what the chat apps show a logged-in person.
+- Scores: demand 5, competition 3, access 4, legal 4, cost 4.
+- Main competitors: hyperbach/ai-search-answers 972 users (no reviews, created 2026-10-13, 601 users in 7 days,
+  $0.01 to $0.13 per answer), apify/chatgpt-search-scraper 458 ($0.20 per result), apify/perplexity-search-scraper
+  394, apify/gemini-search-scraper 209, zaiq/ai-answer-tracker 28 ($0.06 per answer), khadinakbar and fayoussef brand
+  visibility trackers 10 to 14. About 2,500 users in total; the official apify Actors scrape the chat apps one engine at
+  a time and none of them computes brand share of voice across engines.
+- Access: no account for Damián. OpenRouter's public model list on 2026-12-24 shows web search at $0.005 per request
+  for Sonar and Grok, $0.01 for OpenAI and $0.014 for Gemini, plus tokens (about $0.001). The user pays that through
+  Apify. Same Builder check as idea 58: confirm with one test run that a run started by another user is billed to that
+  user. Legal: official APIs, no logins, no personal data (questions and brands only).
+- Suggested price: $0.006 per engine answer (our fee; model cost billed separately by Apify, stated at the top of the
+  README) and $0.002 per brand report row. Our cost about $0.0003 per answer of run time. Expected users: 15 to 30 per
+  month. This replaces idea 54, which needed Damián's Perplexity and OpenAI keys.
+
+### 64. Google Trends Trending Now Tracker (daily trending searches by country, with news links)
+- What: a dedicated Actor for the Trending Now part of our Google Trends Scraper: trending searches for one or many
+  countries (about 125 geos), with approximate search volume, start time, related queries, and the news articles Google
+  links to each trend (title, source, URL, picture), plus "only new since last run" for alerts. Optional extra signal:
+  Wikipedia most-read articles for the same day from the official Wikimedia pageviews API (CC0). Same code as
+  `actors/google-trends-scraper`, own Store listing so it can rank for "Google Trends Trending Now".
+- Scores: demand 5, competition 3, access 5, legal 4, cost 5.
+- Main competitors: automationnation/google-trends-scraper 1,206 users (titled "Trending Now", no reviews, $0.0012 per
+  trending search, updated 2026-12-24), scrapesage/google-trends-scraper 446 ($0.0015 per trend), data_xplorer/
+  google-trends-trending-now 274 (5.0 stars, 2 reviews, $0.001 plus $0.02 per run), vnx0 35. Warning sign: five newer
+  "Trending Now" clones have 1 user each, so the Store listing matters more than the code.
+- Access: `https://trends.google.com/trending/rss?geo=US` answers plain requests (200, 21 KB) and trends.google.com
+  robots.txt only disallows `/explore?`; our scraper already reads Trending Now in production. Wikimedia
+  `metrics/pageviews/top` answers 200.
+- Suggested price: $0.0008 per trending search row (news articles included). Cost about $0.000005 per row (no proxy,
+  a few requests per country). Expected users: 10 to 25 per month.
+
+### 65. US Business Entity Search: more states and entity lookups (upgrade of idea 49 before it is published)
+- What: turn the private US New Business Registrations Actor (idea 49, PR #63) into a Secretary of State style entity
+  search: look up companies by name, entity ID, type or ZIP, return status, type, formation date,
+  jurisdiction, registered agent company, principal address and status history, and keep the "new this week" feed.
+  Add the extra official open datasets the Socrata catalog lists: New York status history and address tables
+  (`3gg2-jgnp`, `2tms-hftb`), Colorado trade names and true names (`u7sb-g482`, `qpft-q492`), Oregon nonprofits
+  (`8kyv-b2kw`) and Delaware business licenses (`5zy2-grhr`), plus Florida Sunbiz from its official public bulk files
+  if the Builder confirms access. Registered agents and officers that are private people stay out.
+- Scores: demand 3, competition 4, access 4, legal 4, cost 5.
+- Main competitors: clearpath/us-business-entity-search 146 users (no reviews, $0.002 per record, $0.005 per detailed
+  record and $0.005 per run, updated 2026-12-24), shelvick/business-entity-lien-search 68 ($0.005 per record),
+  lergassy/us-business-filings 36 (5.0 stars, $0.004 per lead), scrapebench Florida 9.
+- Access: api.us.socrata.com catalog search answers plain requests and lists the datasets above, all updated
+  2026-12-22 to 12-24. Same SoQL client as idea 49.
+- Suggested price: $0.001 per entity (half of clearpath). Cost about $0.000001 per entity. Expected users: 8 to 15 per
+  month.
+
+### 66. App and Media Top Charts: Google Play charts plus Apple Music, Podcasts and Books (upgrade of idea 35)
+- What: extend the App Store Top Charts Tracker with Google Play top free, paid and grossing charts by country and
+  category (from the public store pages our Google Play Scraper already parses) and with Apple's other official RSS
+  charts: most played songs and albums, top podcasts and episodes, top free and paid books. One input, one schema
+  (rank, title, artist or developer, genre, link, artwork, chart date), with daily snapshots and rank-change fields.
+- Scores: demand 2, competition 4, access 4, legal 4, cost 5.
+- Main competitors: slothtechlabs/ios-android-app-rankings-scraper 43 users (iOS and Google Play charts), our idea 35
+  competitors on iOS, automation-lab/shazam-charts-scraper 12, trovevault Spotify Top 200 12, Billboard scrapers 11.
+  Small pool, but nobody covers apps, music, podcasts and books in one Actor.
+- Access: `rss.marketingtools.apple.com/api/v2/us/{music,podcasts,books}/...` answers 200 with JSON; Google Play
+  `/store/games` shows Top free, Top paid and Top grossing and `/store/apps/collection/topselling_free` answers 200;
+  Google Play robots.txt only blocks `/store/search` and music and book pages, not apps.
+- Suggested price: $0.0003 per chart row, like idea 35. Cost about $0.000003 per row. Expected users: 3 to 8 per month.
+
+### 67. File to Base64 and Data URI Converter (and back, for AI agents and no-code tools)
+- What: convert files from URLs, key-value store records or uploads to Base64 strings or data URIs (with MIME type
+  detection, size, hash and optional resize for images via our Image Converter code), convert Base64 back to files
+  with public links, and encode or decode plain text. Made for n8n, Make, Zapier and MCP agents that need inline files.
+- Scores: demand 2, competition 4, access 5, legal 5, cost 5.
+- Main competitors: gazidev/base64-file-converter 126 users (no reviews, $0.0008 per file, $0.0002 per text, last
+  updated 2026-11-24), eliai/excel-to-json 20 ($0.03 per file). This was dropped on 2026-12-17 as a small utility; the
+  leader has since grown to 126 users with 38 in the last 7 days, so it is listed here for a cheap one-day build.
+- Access: no external site; files come from the user's own links. Legal: users must own the files.
+- Suggested price: $0.0005 per file and $0.0001 per text item, plus $0.001 per extra 10 MB. Cost about $0.00002 per
+  file at 256 MB. Expected users: 3 to 8 per month.
+
 _Niche Scout 2026-12-21. Numbered 58 to 62, after the 2026-12-17 batch (53 to 57). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-21 (about 90 keyword searches plus the top 10,000 Actors by popularity, with 7-day
 users to spot growing niches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition,
