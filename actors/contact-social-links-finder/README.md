@@ -14,6 +14,39 @@ Use it to:
 - **check competitors' social presence**: which networks they use and where their contact and legal pages are,
 - **audit your own sites** for missing or broken social links and schema.org Organization data.
 
+### Enrich a Google Maps, directory or CRM export
+
+Most people start with a list that already has a **website** column: a Google Maps or Yelp scrape, a trade show exhibitor list, a CRM export or a Crunchbase-style table. Copy that column into **Websites** (duplicates, `www.` and full URLs are fine), run the Actor, then join the result back to your list on `domain`. You get one row per company, with one column per social network, so it drops straight into a spreadsheet, HubSpot, Pipedrive or Clay without any cleanup.
+
+From the API, Make, Zapier or n8n, pass the same list as `websites` and read the dataset when the run ends.
+
+### Example output
+
+A real row for `buffer.com` (shortened):
+
+```json
+{
+    "domain": "buffer.com",
+    "companyName": "Buffer",
+    "linkedin": "https://www.linkedin.com/company/bufferapp",
+    "twitter": "https://x.com/buffer",
+    "facebook": "https://www.facebook.com/bufferapp",
+    "instagram": "https://www.instagram.com/buffer",
+    "youtube": "https://www.youtube.com/bufferapp",
+    "threads": "https://www.threads.net/@buffer",
+    "socialLinks": [{ "network": "linkedin", "url": "https://www.linkedin.com/company/bufferapp", "handle": "bufferapp" }]
+}
+```
+
+And for `ghost.org`, where the site links the GitHub organization and a support mailbox: `"email": "support@ghost.org"`, `"github": "https://github.com/TryGhost"`, `"contactPageUrl": "https://ghost.org/contact/"`, and `"personalProfilesDropped": 11` (the staff and author accounts linked on its pages, left out on purpose).
+
+### Why this and not a generic contact scraper
+
+- **One clean row per company**, not one row per page or per link, so there is nothing to deduplicate.
+- **Company data only**: personal emails and personal profiles are dropped and counted, which keeps your list GDPR-friendlier.
+- **You pay only for results**: offline, blocked, JavaScript-only and empty websites are free.
+- **Fast and light**: plain HTTP at 256 MB, about 100 to 150 websites a minute.
+
 ### What data you get
 
 One row per website:
