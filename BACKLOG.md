@@ -170,6 +170,117 @@ _Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), 
 
 ## Proposed
 
+_Niche Scout 2026-12-28. Numbered 68 to 72, after the 2026-12-24 batch (63 to 67). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-28 (the top 10,000 Actors by popularity with 7-day users, plus about 120 keyword
+searches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal
+safety, cost per result. Fifteen ideas from the last four batches (53 to 67) still wait for approval, and our 20 public
+Actors had 12 users in total in the last 30 days (5 of them on the Contact Finder, the rest Apify's own tester), so the
+bottleneck is Store visibility, not the backlog. This batch therefore favours upgrades of Actors we already have (ATS
+Jobs Search, Shopify Store Analyzer) and AI ideas that need no new account from Damián. Key finding: Gemini models on
+OpenRouter take audio and video input (`google/gemini-3.1-flash-lite` at $0.50 per million audio tokens, about $0.001
+per audio minute), so idea 59 can be built without a Groq key (idea 68 below replaces it). The Apify OpenRouter proxy
+answered 403 "Monthly usage hard limit exceeded" today because the FREE plan cap is reached until 2027-01-02, so the
+Builder must test every OpenRouter idea after that date. Also checked and dropped: TrustMRR startup revenue listings
+(about 95 users across five Actors; trustmrr.com terms forbid scraping and copying listings at scale), Redbubble and
+Skool (403 from our cloud), India GeM tenders (403), Shopee (about 1,900 users, bot protection and terms), G2 and
+Capterra reviews (reviewer names), Overture Maps and OpenStreetMap places as a Google Maps alternative (five Overture
+Actors exist with 1 to 4 users each), Google Scholar, Google Flights, Hotels and AI Overviews (Google blocks plain
+requests), Moz and Ahrefs domain rating copies (third-party paid data; our Domain Authority Checker already serves
+this, about 700 users search for it), Unsplash, Pexels and Pixabay (API terms forbid replicating the service), EU VAT,
+IBAN and LEI validators (each under 5 users), Argentina CUIT and Boletin Oficial lookups (under 3 users), stock
+screeners, ETF holdings and SEC insider trades (each under 30 users), AI music generation (Suno and Lyria, under 20
+users) and HLS or m3u8 stream downloaders (about 50 users, many targets forbid downloads)._
+
+### 68. Audio and Video Transcriber with Gemini (through Apify's OpenRouter, no API keys; replaces idea 59)
+- What: same Actor as idea 59 (direct audio and video links, Apify key-value store or dataset links, podcast RSS feeds
+  with "only new episodes", language detection, timestamps, plain text, SRT and VTT files, FFmpeg to 16 kHz mono and
+  chunking of long files), but the speech model is a Gemini audio model called through Apify's OpenRouter proxy
+  (`https://openrouter.apify.actor/api/v1`, the running user's `APIFY_TOKEN`), so Damián needs no Groq account.
+  Options: speaker labels, translation of the transcript into another language, and a short summary with chapters.
+  No YouTube, TikTok, Instagram, Spotify, Vimeo or Loom links: their terms forbid downloading media.
+- Scores: demand 5, competition 3, access 3, legal 5, cost 4.
+- Main competitors: memo23/video-audio-transcriber 435 users (4.0 stars, 1 review, $0.05 per minute plus $0.03 per
+  run), steadyfetch/media-transcriber 404 (no reviews, $0.012 per minute), tidytools/audio-transcriber 368 (no reviews,
+  $0.006 per minute, $0.015 with speakers), tidydata/audio-video-transcription 287 ($0.005), firsthand 188 ($0.005),
+  invideoiq/video-transcriber 128 (4.6 stars, 23 reviews, $0.035 per 10 minutes), kaz_kakyo 47, spokentext 64.
+  About 1,900 users in total, up from about 1,500 on 2026-12-21; almost none have reviews.
+- Access: OpenRouter's public model list on 2026-12-28 shows audio input for `google/gemini-3.1-flash-lite` ($0.50 per
+  million audio tokens), `google/gemini-2.5-flash-lite` ($0.30) and `google/gemini-3.7-flash` ($0.75). At 32 audio
+  tokens per second that is about $0.0006 to $0.0015 per minute plus about $0.0003 of text output, billed to the
+  running user through Apify. Builder checks after 2027-01-02: that the proxy accepts `input_audio` content, that a run
+  by another user is billed to that user (same check as ideas 58 and 63), and word accuracy on 3 test files against
+  Whisper. If the proxy refuses audio, fall back to idea 59 (Groq key).
+- Suggested price: $0.003 per started audio minute (our fee) plus the model cost, stated at the top of the README
+  (about $0.004 per minute in total, under tidytools, tidydata and steadyfetch); $0.002 per minute for translation or
+  summary. Our cost about $0.0002 per minute of compute at 1 GB. Expected users: 15 to 30 per month.
+
+### 69. ATS Jobs Search: add Personio, Teamtailor, Breezy HR and Rippling (upgrade of Damián's priority Actor)
+- What: extend the shared ATS jobs index (`actors/ats-jobs-search`, today Greenhouse, Lever, Ashby and Workable) and
+  the Company Jobs Scraper with four more applicant tracking systems that publish public job feeds: Personio (strong in
+  Germany, Austria, Spain and the Netherlands), Teamtailor (Nordics, UK, France), Breezy HR (US small businesses) and
+  Rippling (US). Same output schema, alerts, seniority and salary fields; new filter "ATS". More European jobs is the
+  gap: the index today is mostly US tech.
+- Scores: demand 5, competition 2, access 4, legal 4, cost 3.
+- Main competitors: fantastic-jobs/career-site-job-listing-api 1,646 users (4.1 stars, 14 reviews, $0.012 per job),
+  jobo.world/ats-jobs-api 516 (4.6, $0.004), yugenox/ats-jobs-search 276, factpipe/ats-jobs-feed 265 ($0.007 per job,
+  covers Teamtailor), fantastic-jobs feed 254, hirebase 195, jtpalms/ats-jobs-index 162 ($0.003, covers Breezy and
+  Teamtailor), openclawai 81. About 3,400 users in total; single-ATS Personio Actors have under 20 users, so the value
+  is in one index, not in separate Actors.
+- Access: `https://{company}.jobs.personio.de/xml` answers 200 with an XML feed (Personio's own job multiposting feed;
+  robots.txt allows all). `https://{company}.teamtailor.com/jobs.rss` answers 200 and teamtailor.com robots.txt says
+  all public pages may be crawled. `https://{company}.breezy.hr/json` answers 200 with JSON (robots.txt allows all
+  except AhrefsBot). Rippling's public job board API `https://api.rippling.com/platform/api/ats/v1/board/{slug}/jobs`
+  answers 200 with JSON; the ats.rippling.com pages sit behind Cloudflare and must not be used. Company slugs come from
+  the same discovery as today (Common Crawl and public lists). No personal data: recruiter names are dropped.
+- Cost note: the daily index refresh costs about $2.1 per month today; four sources may roughly double it, which
+  matters while the account is on the FREE plan ($5 per month cap). Builder should refresh the new sources weekly
+  until revenue covers a daily refresh.
+- Suggested price: keep $0.0015 per job (ATS Jobs Search). Expected users: 10 to 20 per month for the upgraded Actor.
+
+### 70. Shopify Store Analyzer: product and variant export mode (upgrade before publishing; supersedes idea 2)
+- What: add a "products" output mode to the private Shopify Store Analyzer (Actor 21): one row per product or per
+  variant with title, vendor, type, tags, price, compare-at price, discount percent, availability, SKU, images, created
+  and updated dates, plus "only changed since last run" for price monitoring. Store-level rows stay as today. This
+  covers idea 2 (Shopify Store Products Scraper, proposed 2026-11-10 and never approved) inside an Actor we already own.
+- Scores: demand 3, competition 3, access 5, legal 4, cost 5.
+- Main competitors: trovevault/shopify-products-scraper 194 users (5.0 stars, 9 reviews, $0.0009 per product plus
+  $0.001 per run), autofacts/shopify 178 (4.2 stars, 6 reviews, $0.001 per product), clearpath 46 ($0.0025),
+  usefulapi 31, bovi 17. About 470 users, up from about 240 on 2026-11-10.
+- Access: `/products.json` answers 200 to a plain request (tested on allbirds.com today); the Analyzer already reads
+  it. Legal: public catalogue data, no customer data.
+- Suggested price: $0.0005 per product row (cheapest of the leaders) and $0.0002 per unchanged product in monitor
+  mode. Cost about $0.000003 per product. Expected users: 8 to 15 per month.
+
+### 71. AI Video Generator: text or image to short video (Gemini Omni through Apify's OpenRouter, no API keys)
+- What: give prompts (and optional start images) and get short MP4 clips saved to the key-value store with public
+  links, in bulk from a list or a dataset, with aspect ratio, duration and seed options. Same pattern as idea 58 (image
+  generator): Apify's OpenRouter proxy, the user pays the model cost through Apify, we charge a small fee per clip.
+- Scores: demand 3, competition 4, access 2, legal 4, cost 3.
+- Main competitors: danitn11/minimax-h3-video-generator 230 users (no reviews, $0.04 to $0.06 per second of video, 128
+  users in the last 7 days), danitn11/wan22-lightning-image-to-video 93 ($0.02 per second), pnda/ai-video-generator 40
+  (5.0, 5 reviews, $0.075 to $0.40 per second), pnda/wan-video-generator 38. About 400 users and growing fast.
+- Access: OpenRouter lists `google/gemini-omni-1.2-flash` and `1.1-flash` with video output ($1.50 per million input
+  and $9 per million output tokens). Unknown until tested: tokens per second of video, the output format, and whether
+  Apify's proxy passes video output. Builder tests one 5-second clip after 2027-01-02 and drops the idea if a clip
+  costs more than about $0.25. Legal: OpenRouter and Google usage policies apply; the README forbids real people's
+  likeness and the Actor passes the provider's safety refusals through as failed items (not charged).
+- Suggested price: $0.01 per clip (our fee) plus the model cost, stated at the top of the README. Cost about $0.001 of
+  compute per clip. Expected users: 5 to 15 per month.
+
+### 72. Bulk Text to Speech: MP3 and WAV with SRT subtitles (OpenAI gpt-audio-mini through Apify's OpenRouter)
+- What: convert a list of texts, a dataset field, or a long article (split by paragraph) into speech files with a
+  chosen voice, speed and language, plus SRT subtitles from the input text and an optional single combined file.
+- Scores: demand 3, competition 3, access 3, legal 5, cost 2.
+- Main competitors: speakvela/elevenlabs-text-to-speech 283 users (no reviews, $0.01 per 1,000 characters),
+  fayoussef/bulk-text-to-speech 152 (no reviews, $0.00475 per 1,000 characters plus $0.01 per combined file,
+  "no API key"). About 435 users, 204 of them in the last 7 days.
+- Access: OpenRouter lists `openai/gpt-audio-mini` with audio output at $2.40 per million audio tokens. Our 2026-12
+  drop of TTS was for local CPU models; this one is a hosted model. Risk: at about 1,500 to 3,000 audio tokens per
+  minute the model cost is about $0.004 to $0.007 per 1,000 characters, so we would not beat fayoussef on price, only
+  on voices, subtitles and bulk handling. Builder measures tokens per minute first and drops the idea if the model
+  cost is above $0.005 per 1,000 characters.
+- Suggested price: $0.002 per 1,000 characters (our fee) plus the model cost. Expected users: 3 to 8 per month.
+
 _Niche Scout 2026-12-24. Numbered 63 to 67, after the 2026-12-21 batch (58 to 62). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-24 (the top 10,000 Actors by popularity with 7-day users, plus about 150 keyword
 searches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal
