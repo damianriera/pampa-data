@@ -170,6 +170,109 @@ _Approved by Damián on 2026-12-15 (ideas 48 and 49 from the 2026-12-14 Scout), 
 
 ## Proposed
 
+_Niche Scout 2026-12-31. Numbered 73 to 77, after the 2026-12-28 batch (68 to 72). Competitor numbers are 30-day users
+from the Apify Store API on 2026-12-31 (the top 8,000 Actors by popularity, plus about 90 keyword searches). Ranked by
+expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal safety, cost per result.
+The **Approved** list is now empty except idea 38 (which still waits for a Google API key), so the Builder has nothing
+to build until Damián approves something. Twenty ideas from the last five batches (53 to 72) are still waiting. The
+open niches left on the Store are mostly blocked (portals, marketplaces, Google) or forbidden by terms, so this batch
+is three cheap upgrades of Actors that are already public (they reuse existing Store pages, which is what our
+visibility needs), one AI idea that needs no new account, and one official-API idea. Demand changes worth knowing:
+kantolabs/video-frame-extractor grew from 380 to 582 users (our Video Frame Extractor, PR #61, is built but not
+published), petersutarik/aso-keyword-intel has 213 users at $0.002 per row (idea 32, App Store Keyword Rank Tracker),
+hyperbach/ai-search-answers has 1,120 (idea 63), automationnation's Google Trends Actor with trending searches 1,577
+(idea 64), bulk HTTP request runners about 490 in total (idea 21) and phone validators about 400 (idea 46). Also
+checked and dropped: Openverse and Wikimedia Commons image search (Openverse terms forbid scraping its catalog and may
+charge commercial users; the anonymous API throttles shared IPs), Adobe Stock (still 403, about 2,000 users), Gumroad
+(terms forbid scrapers), Shopify product reviews through Judge.me, Yotpo or Okendo (reviewer names, and the review
+widgets need each shop's key), Pinterest Trends (Pinterest terms), USPTO trademark bulk data (moved to an API that
+needs a key, under 100 users), vector database loaders (Pinecone and Qdrant, under 15 users), 17TRACK and carrier
+tracking, sports odds, Google Images and Google Lens, and username OSINT checkers (they profile people)._
+
+### 73. Website Screenshot Generator: low-cost fast mode (upgrade of our public Actor)
+- What: a new "fast" mode in `actors/website-screenshot-generator` for the most common job, one viewport screenshot
+  (PNG, JPEG or WebP) per URL: one browser with several tabs at once, images and fonts loaded but video, ads and
+  trackers blocked, no full-page scrolling, 1 GB memory instead of 2 GB, and a short wait. Full page, mobile, element,
+  PDF and the cookie banner remover stay in the normal mode at today's price. Also accept raw HTML input ("HTML to
+  image"), which moonweil and cheapapi both offer.
+- Scores: demand 5, competition 2, access 5, legal 5, cost 2.
+- Main competitors: apify/screenshot-url 10,013 users (free, 3.9 stars, 20 reviews), cheapapi/website-screenshot-api
+  557 (+205 in 7 days, 5.0 stars, 1 review, $0.00089 per screenshot, updated 2026-12-24), moonweil/url-screenshot-api
+  118 ($0.004 plus $0.001 per run), i-scraper/website-screenshot 60 ($0.006). Our Actor charges $0.003 and costs about
+  $0.0016 per screenshot, so it cannot win on price today.
+- Access: no new source; the Actor already works on the sites people screenshot.
+- Cost note: the Builder must measure first. The mode is only worth shipping if a viewport shot costs under about
+  $0.0004 at 1 GB (several tabs per browser, no scroll). If it does not, reject the idea.
+- Suggested price: $0.0012 per fast screenshot (undercuts moonweil and i-scraper, close to cheapapi with more
+  options), keep $0.003 for full page, mobile and PDF. Expected users: 10 to 20 per month.
+
+### 74. Bulk AI Prompt Runner for datasets (any model through Apify's OpenRouter, no API keys; replaces idea 56)
+- What: same Actor as idea 56 (run one prompt template on every row of a dataset, CSV or list of texts, with
+  `{{field}}` placeholders, and get the answer as text or as JSON fields you name), but every model is called through
+  Apify's OpenRouter proxy with the running user's `APIFY_TOKEN`, so nobody needs their own OpenAI or Anthropic key.
+  Use cases: classify leads or companies by industry, tag and summarise reviews, write product descriptions, translate
+  rows, clean and normalise names and addresses, score jobs. Options: model picker (cheap default), JSON schema
+  output with validation and one retry, temperature, max tokens, concurrency, and "skip rows already done" for reruns.
+- Scores: demand 3, competition 4, access 3, legal 5, cost 5.
+- Main competitors: fayoussef/bulk-llm-runner 97 users (5.0 stars, 2 reviews, $0.002 per row plus model cost, updated
+  2026-12-25), saliga/bulk-llm-runner 8 ($0.001), rod_analytics/bulk-llm-runner 3 ($0.003). apify/openrouter itself
+  has 3,574 users, which shows how many Apify users already pay for models inside Apify.
+- Access: same proxy and the same checks as ideas 58, 63 and 68 (it answered 403 "Monthly usage hard limit exceeded"
+  until the FREE plan resets on 2027-01-02). The Builder verifies after that date that a run by another user is billed
+  to that user, then tests 20 rows with a cheap model.
+- Suggested price: $0.001 per row (our fee; model cost billed by Apify to the user, shown at the top of the README).
+  Our compute cost about $0.00002 per row at 256 MB. Expected users: 8 to 15 per month.
+
+### 75. Bulk File Downloader: "all images from web pages" mode (upgrade of our public Actor)
+- What: give page URLs instead of file links and the Actor finds every image on each page (`img` `src` and `srcset`,
+  `picture` sources, `og:image` and `twitter:image`, icons, CSS `background-image` in inline styles), keeps the largest
+  `srcset` version, filters by minimum width, height or file size and by type (JPEG, PNG, WebP, AVIF, SVG, GIF),
+  removes duplicates by SHA-256, and saves them to storage or one ZIP with a folder per page. Optional: follow links
+  on the same site up to N pages (reuse the Markdown Crawler's link logic) and respect robots.txt. Output adds
+  `pageUrl`, `alt`, `width` and `height` to today's fields.
+- Scores: demand 3, competition 3, access 5, legal 4, cost 5.
+- Main competitors: lukaskrivka/images-download-upload 579 users (free, 5.0 stars, 2 reviews; downloads images from a
+  dataset, not from pages), cybermax/bulk-image-downloader 37 ($0.0008 per image plus $0.0005 per run, updated
+  2026-11-24), onescales/bulk-image-downloader 54, sste/website-image-downloader 12 ($0.0002 per page plus $0.0002 per
+  image). General file downloaders (chris_elder 168, automa-flow 187, rationalistic 141) do not read pages.
+- Access: plain HTTP on the pages the user gives; no browser for most sites. Copyright stays with the user (README
+  says so); no login pages.
+- Suggested price: keep $0.001 per downloaded image (same event as files) plus $0.0003 per page read. Our cost about
+  $0.00005 per image. Expected users: 5 to 10 per month.
+
+### 76. SEO On-Page Audit: AI search (GEO and AEO) readiness checks (upgrade of our public Actor)
+- What: add an "AI search readiness" section and score to `actors/seo-on-page-audit`: robots.txt rules for the main AI
+  crawlers (GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended,
+  CCBot, Bytespider), `llms.txt` and `llms-full.txt` presence and size, Cloudflare or other blocks that answer AI user
+  agents with 403, structured data types found (Organization, Product, FAQPage, Article, BreadcrumbList), whether the
+  main text is in the HTML without JavaScript, heading and FAQ structure, author and date signals, and a short list of
+  fixes. Same price event; new SEO title "SEO and AI Search (GEO) Audit".
+- Scores: demand 2, competition 4, access 5, legal 5, cost 5.
+- Main competitors: fayoussef/seo-geo-aeo-audit 54 users (5.0 stars, 1 review, $0.0045 per page, last updated
+  2026-11-21), smart-digital/complete-seo-audit-tool 53 (5.0 stars, 4 reviews, $0.04 per page), tidytools/seo-audit-
+  crawler 33 ($0.004), tidytools/ai-crawler-access-checker and locomint/ai-crawler-checker 1 each. "GEO" and "AI
+  search" are rising keywords and our Actor has no users, so a new angle on the same Store page is cheap.
+- Access: robots.txt, llms.txt and the page itself, which the Actor already fetches; one extra request per site
+  with each AI user agent string from the documented list (no spoofing of browsers).
+- Suggested price: keep $0.002 per page. Our cost stays about $0.00002 per page. Expected users: 5 to 10 per month.
+
+### 77. UK Company Search (Companies House official API, company level only)
+- What: search UK companies by name, number, SIC code, incorporation date range, status and registered postcode, or
+  look up a list of company numbers, and get name, number, status, type, incorporation and dissolution dates, SIC codes
+  with labels, registered office address (a business address), accounts and confirmation statement due dates,
+  last accounts type, insolvency and charges flags, and the previous names. Also a "new companies" mode (incorporated
+  in the last N days, by SIC code), like idea 49 for the UK. No officers, no persons with significant control and no
+  personal names, so no personal data. Could later join idea 55 (European registers) as one Actor.
+- Scores: demand 2, competition 3, access 3, legal 5, cost 5.
+- Main competitors: pradio/companies-house 48 users (5.0 stars, 1 review, $0.0032 per profile), scrapesage/companies-
+  house-scraper 44 ($0.004 per company, sells officers, last updated 2026-11-02), saliga/uk-companies-house 4 ($0.002),
+  blueskyscraper/europe-company-registry-scraper 32. About 130 users in total, none with more than 1 review.
+- Access: `https://api.company-information.service.gov.uk/search/companies` answers 401 without a key, as documented.
+  The key is free and instant but needs a Companies House developer account, so Damián must create one (5 minutes,
+  email only) and store it as an Actor secret. Limit 600 requests per 5 minutes per key; the Actor queues to stay
+  under it. Companies House data is public and its developer terms allow commercial reuse.
+- Suggested price: $0.002 per company. Our cost about $0.00001 per company. Expected users: 3 to 8 per month.
+
 _Niche Scout 2026-12-28. Numbered 68 to 72, after the 2026-12-24 batch (63 to 67). Competitor numbers are 30-day users
 from the Apify Store API on 2026-12-28 (the top 10,000 Actors by popularity with 7-day users, plus about 120 keyword
 searches). Ranked by expected monthly users. Scores as below (5 is best): demand, weak competition, access, legal
